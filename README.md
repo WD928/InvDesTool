@@ -6,25 +6,25 @@ InvDesTool is a Python toolkit for inverse materials design. It provides a commo
 
 ## Install from PyPI
 
-InvDesTool requires Python 3.10 or later. Use `--pre` to install the latest alpha release, or pin a version for reproducibility. [PyPI project page](https://pypi.org/project/InvDesTool/)
+InvDesTool requires Python 3.10 or later. Pin a version for reproducibility. [PyPI project page](https://pypi.org/project/InvDesTool/)
 
 ```bash
-python -m pip install --pre InvDesTool
+python -m pip install InvDesTool
 # Or pin a version for reproducibility.
-python -m pip install "InvDesTool==0.1.0a13"
+python -m pip install "InvDesTool==0.1.0"
 
 python -c "import invdestool; print(invdestool.__version__)"
 invdestool models --runnable
 ```
 
-On a CPU-only machine, you can browse models, preview generation requests, and manage downloads. To generate structures, set up the selected model's source code, weights, and runtime environment. [Runtime setup](docs/environments.md)
+On a CPU-only machine, you can browse models, preview generation requests, and manage downloads. To generate structures, set up the selected model's source code, weights, and runtime environment. [Runtime setup][environments]
 
 ## Features
 
-- **Run models through a common interface.** InvDesTool provides 58 integrated configurations (28 CSP and 30 DNG) and lists nine additional DNG research candidates. Model cards document papers, DOIs, input conditions, and default parameters. [Model reference](docs/models.md)
-- **Use your own datasets.** Generate candidates in batches from JSON files or Python lists, with optional per-sample candidate counts. Include reference crystal structures to evaluate structural matches. [Dataset format](docs/datasets.md)
-- **Manage weights and runtime environments.** Use a local model library, download assets on demand, resume interrupted transfers, and reuse shared files. You can select a separate Python interpreter for each model. [Runtime configuration](docs/environments.md)
-- **Trace generation results.** Each run records its configuration, exports successful structures as CIF files, and logs every candidate attempt. [Release validation](docs/validation.md)
+- **Run models through a common interface.** InvDesTool provides 58 integrated configurations (28 CSP and 30 DNG) and lists nine additional DNG research candidates. Model cards document papers, DOIs, input conditions, and default parameters. [Model reference][models]
+- **Use your own datasets.** Generate candidates in batches from JSON files or Python lists, with optional per-sample candidate counts. Include reference crystal structures to evaluate structural matches. [Dataset format][datasets]
+- **Manage weights and runtime environments.** Use a local model library, download assets on demand, resume interrupted transfers, and reuse shared files. You can select a separate Python interpreter for each model. [Runtime configuration][environments]
+- **Trace generation results.** Each run records its configuration, exports successful structures as CIF files, and logs every candidate attempt. [Release validation][validation]
 
 ## Python Quickstart
 
@@ -46,7 +46,7 @@ crystaldit_plan = idt.generate("dng_crystaldit_mp20", num_samples=4, dry_run=Tru
 guided_plan = idt.generate("dao_mp20_guided", "Li2O", dry_run=True)
 ```
 
-To run generation, use the model's runtime environment or pass its Python interpreter with `python=`. Set `download=True` to fetch missing weights and source code from the locations listed in the model card. Use `model_path=` and `source_path=` for local assets. [Runtime setup](docs/environments.md)
+To run generation, use the model's runtime environment or pass its Python interpreter with `python=`. Set `download=True` to fetch missing weights and source code from the locations listed in the model card. Use `model_path=` and `source_path=` for local assets. [Runtime setup][environments]
 
 ```python
 result = idt.generate("crystalite_mp20", "Li2O", num_samples=4, gpu=0, download=True)
@@ -68,7 +68,7 @@ print(result.samples[0]["candidates"])
 
 The bundled `invdestool-demo` dataset has three ICTS samples. `num_samples=2` allocates two candidates per sample for a total of six attempts. `batch_size=2` sends at most two candidates to the model per batch. To use your own dataset, replace the dataset name with a JSON file path or a Python list of samples.
 
-If any sample specifies `num_samples`, samples without a count use the largest explicit count in the dataset. If every sample omits the count, the call-level `num_samples` applies to all samples. [Dataset format, examples, and metrics](docs/datasets.md)
+If any sample specifies `num_samples`, samples without a count use the largest explicit count in the dataset. If every sample omits the count, the call-level `num_samples` applies to all samples. [Dataset format, examples, and metrics][datasets]
 
 ## Explore Models and Parameters
 
@@ -81,7 +81,7 @@ invdestool info dng_omatg_Linear-ODE --json
 invdestool envs
 ```
 
-Each configuration has a model card with authors, papers, DOIs, inputs and units, adjustable and fixed parameters, runtime requirements, and file layout. The cards label verified arXiv DOIs separately and link to the EquiCSP proceedings. `Con-CDVAE` and `cond-CDVAE` have separate model cards. [Model reference](docs/models.md)
+Each configuration has a model card with authors, papers, DOIs, inputs and units, adjustable and fixed parameters, runtime requirements, and file layout. The cards label verified arXiv DOIs separately and link to the EquiCSP proceedings. `Con-CDVAE` and `cond-CDVAE` have separate model cards. [Model reference][models]
 
 ## Use Local Weights
 
@@ -134,7 +134,7 @@ Assets for 42 configurations can be downloaded automatically. The other 16 integ
 
 Configurations that use the same cache reuse release archives, weights, configuration files, and data by SHA-256. They also reuse source archives by pinned download URL. Each configuration directory contains the files it needs.
 
-Install runtime dependencies in separate environments. Run `invdestool envs --export ./runtime-recipes` to export the requirements for two candidate environments. Use `configure-runtime` to save a Python interpreter for a group or `configure MODEL --python` to override it for one model. You can also point InvDesTool to an existing compatible environment. [Runtime setup](docs/environments.md)
+Install runtime dependencies in separate environments. Run `invdestool envs --export ./runtime-recipes` to export the requirements for two candidate environments. Use `configure-runtime` to save a Python interpreter for a group or `configure MODEL --python` to override it for one model. You can also point InvDesTool to an existing compatible environment. [Runtime setup][environments]
 
 On Linux x86_64, use a matching Python interpreter with `invdestool download MODEL --with-deps` or `model.download(with_deps=True)` to download prebuilt wheels for the shared runtime. InvDesTool saves the wheels and `requirements.txt` under `runtimes/<profile>/` in the cache for later installation. Follow the model card for model-specific source dependencies. On macOS, you can download model assets and inspect the runtime requirements offline with `invdestool download MODEL --dry-run`.
 
@@ -203,7 +203,7 @@ Use `num_samples` to set the number of attempts for CrystalDiT MP20. The model d
 
 ## Runtime and Outputs
 
-The core package uses the Python standard library, so you can install it directly in a model environment. A dependency survey of nine runtime entry points identified two proposed shared environments, with a three-environment option that keeps JAX separate. The proposed environments are pending validation. [Compatibility notes and installation recipes](docs/environments.md)
+The core package uses the Python standard library, so you can install it directly in a model environment. A dependency survey of nine runtime entry points identified two proposed shared environments, with a three-environment option that keeps JAX separate. The proposed environments are pending validation. [Compatibility notes and installation recipes][environments]
 
 Each model call runs in a separate subprocess with the selected Python interpreter. For GPU runs, you select the physical device and manage scheduling. InvDesTool sets `CUDA_DEVICE_ORDER=PCI_BUS_ID` and `CUDA_VISIBLE_DEVICES` for the child process, where the selected GPU is available as `cuda:0`. The parent process enforces the wall-clock limit set by `--timeout`.
 
@@ -224,10 +224,18 @@ When reporting an issue, include your InvDesTool and Python versions, operating 
 
 ## Citation and Licensing
 
-For research use, record the InvDesTool version and cite the papers for the models you run. [Model reference](docs/models.md)
+For research use, record the InvDesTool version and cite the papers for the models you run. [Model reference][models]
 
-The toolkit code is distributed under the MIT License. [LICENSE](LICENSE)
+The toolkit code is distributed under the MIT License. [LICENSE][license]
 
-The bundled demonstration data are licensed under CC BY 4.0. The notice documents their source and modifications. [NOTICE](NOTICE)
+The bundled demonstration data are licensed under CC BY 4.0. The notice documents their source and modifications. [NOTICE][notice]
 
-Third-party model source code, weights, and datasets are subject to their upstream licenses. [Adapter provenance](docs/adapter_provenance.json)
+Third-party model source code, weights, and datasets are subject to their upstream licenses. [Adapter provenance][provenance]
+
+[datasets]: https://github.com/WD928/InvDesTool/blob/main/docs/datasets.md
+[environments]: https://github.com/WD928/InvDesTool/blob/main/docs/environments.md
+[license]: https://github.com/WD928/InvDesTool/blob/main/LICENSE
+[models]: https://github.com/WD928/InvDesTool/blob/main/docs/models.md
+[notice]: https://github.com/WD928/InvDesTool/blob/main/NOTICE
+[provenance]: https://github.com/WD928/InvDesTool/blob/main/docs/adapter_provenance.json
+[validation]: https://github.com/WD928/InvDesTool/blob/main/docs/validation.md
