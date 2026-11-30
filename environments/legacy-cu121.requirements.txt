@@ -1,0 +1,23 @@
+# Candidate shared core stack; not a full model lock.
+--extra-index-url https://download.pytorch.org/whl/cu121
+--find-links https://data.pyg.org/whl/torch-2.4.0+cu121.html
+torch==2.4.1+cu121
+numpy==1.26.4
+scipy==1.13.1
+pandas==2.2.3
+pymatgen==2023.8.10
+pytorch-lightning==1.9.5
+lightning==2.4.0
+torchmetrics==0.11.4
+torch-geometric==2.5.3
+torch-scatter==2.1.2+pt24cu121
+torch-sparse==0.6.18+pt24cu121
+torch-cluster==1.6.3+pt24cu121
+ase==3.29.0
+hydra-core==1.3.2
+omegaconf==2.3.1
+python-dotenv
+PyYAML
+tqdm
+einops
+joblib

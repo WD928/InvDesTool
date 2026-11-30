@@ -1,0 +1,65 @@
+[
+  {
+    "source": "scripts/csp_classic_adapters_v1.py",
+    "original_sha256": "f2b92cb8a6c1b255683cccbe0401cfe34f26f970ca7fa1862a24308442cf222a",
+    "snapshot": "csp_classic_adapters_v1.py",
+    "packaged_sha256": "aca24659bedf190220d2bb0a4f13a4b8526b9e3ba5f622c048f6fa2d44fea172",
+    "changes": "Remove queue main; bind explicit paths; expose supported native sampler parameters. See prepare_adapters.py."
+  },
+  {
+    "source": "scripts/csp_extension_adapters_v1.py",
+    "original_sha256": "b753e55fe8c793ed9559b1ab1dc77f32a994e631399edaeda619905f6c528ef7",
+    "snapshot": "csp_extension_adapters_v1.py",
+    "packaged_sha256": "241237efc83c3df1da3d8f6aace72a56202e26c50258f08a694fa39d43a48001",
+    "changes": "Remove queue main; bind explicit paths; expose supported native sampler parameters. See prepare_adapters.py."
+  },
+  {
+    "source": "scripts/csp_extension_uni3dar.py",
+    "original_sha256": "8dca40fd5539281f6c21a4a957df7908d3fa698da1eeb948b336681ac1f90745",
+    "snapshot": "csp_extension_uni3dar.py",
+    "packaged_sha256": "75dadc0cd79eb8a4787cab0625c743b1be5a1c8a9d18794a5e6b28d1c602b4db",
+    "changes": "Remove queue main; bind explicit paths; expose supported native sampler parameters. See prepare_adapters.py."
+  },
+  {
+    "source": "scripts/csp_conditional_adapters_v1.py",
+    "original_sha256": "c5df36e4bcdf42b690f7bc1a2e31d452febd7d6661ab2c35c6089622620f8856",
+    "snapshot": "csp_conditional_adapters_v1.py",
+    "packaged_sha256": "3f71bae62484c3469bf3dbbed243f89887ddcd43e219160337e5801510eacbb4",
+    "changes": "Remove queue main; bind explicit paths; expose supported native sampler parameters. See prepare_adapters.py."
+  },
+  {
+    "source": "scripts/csp_crystallm_inference_v2.py",
+    "original_sha256": "a0c9dd4924c1ecf1a23dccba0b9675ec34cb8381497db69ef27e617831b88ca0",
+    "snapshot": "csp_crystallm_inference_v2.py",
+    "packaged_sha256": "a0c9dd4924c1ecf1a23dccba0b9675ec34cb8381497db69ef27e617831b88ca0",
+    "changes": "Remove queue main; bind explicit paths; expose supported native sampler parameters. See prepare_adapters.py."
+  },
+  {
+    "source": "scripts/csp_crystallm_postprocess_v2.py",
+    "original_sha256": "ff5eb7e01525ce47db87d62c9b6a48f5848f6634133670db21238b4eaeaf5f2a",
+    "snapshot": "csp_crystallm_postprocess_v2.py",
+    "packaged_sha256": "ff5eb7e01525ce47db87d62c9b6a48f5848f6634133670db21238b4eaeaf5f2a",
+    "changes": "Remove queue main; bind explicit paths; expose supported native sampler parameters. See prepare_adapters.py."
+  },
+  {
+    "source": "scripts/mat2seq_recovered_v1.py",
+    "original_sha256": "cff4adb86f27c715af916817cbf075ec7aec2b4479a8ee3db156dd550c9f9f6d",
+    "snapshot": "mat2seq_recovered_v1.py",
+    "packaged_sha256": "ae0416b40d606c30340880a1fe1df31b6bdb9c27ae9da185c2bbba39e749b7d8",
+    "changes": "Remove queue main; bind explicit paths; expose supported native sampler parameters. See prepare_adapters.py."
+  },
+  {
+    "source": "scripts/dng_multimodel_generate_v3_2026_10_21.py",
+    "original_sha256": "b6c4eb6a97cc977a4a8defca08a25575fb53d8e952cfb9006754c254c0f2b6be",
+    "snapshot": "dng_multimodel_generate_v3_2026_10_21.py",
+    "packaged_sha256": "cf14e8794756f8086b9b05d554d82e185bae0a12c5a367077402573dd2e4080b",
+    "changes": "Remove queue main; bind explicit paths; expose supported native sampler parameters. See prepare_adapters.py."
+  },
+  {
+    "source": "scripts/benchmark_generation_v2.py",
+    "original_sha256": "61fd3d9c4884cbc1ee9c048fe8af05928f09bd95526bfac4a1d0a054f4dbfcd3",
+    "snapshot": "benchmark_generation_v2.py",
+    "packaged_sha256": "3337ba7049a785411490ec86b55bdf6e5415c3dea13f7a675da6ac1ef0e5a821",
+    "changes": "Remove queue main; bind explicit paths; expose supported native sampler parameters. See prepare_adapters.py."
+  }
+]

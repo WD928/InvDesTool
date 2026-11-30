@@ -1,0 +1,7 @@
+include README.md
+include docs/adapter_provenance.json docs/architecture.md docs/datasets.md
+include docs/environment_inventory.json docs/environments.md docs/models.md docs/validation.md
+recursive-include environments *.txt
+include examples/con_full_inputs.json examples/csp_inputs.json examples/dng_inputs.json examples/discover_and_plan.py
+include tools/write_model_docs.py
+recursive-include tests *.py

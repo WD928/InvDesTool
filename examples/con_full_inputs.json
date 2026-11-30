@@ -1,0 +1,4 @@
+{
+  "compositions": ["Li2O"],
+  "conditions": [{"formation_energy_per_atom": -2.0, "band_gap": 1.0, "e_above_hull": 0.0, "spacegroup": 1, "crystal_system": 0}]
+}

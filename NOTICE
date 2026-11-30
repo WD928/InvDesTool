@@ -1,0 +1,12 @@
+The bundled invdestool-demo dataset includes three structures derived from
+the JARVIS-DFT 3D dataset (jdft_3d.json), 2022-12-12 snapshot, by Kamal Choudhary.
+Source DOI 10.6084/m9.figshare.6815699
+https://doi.org/10.6084/m9.figshare.6815699
+
+These data are licensed under Creative Commons Attribution 4.0 International.
+https://creativecommons.org/licenses/by/4.0/
+
+InvDesTool selected the records and exported their exact compositions and
+normalized reference-cell geometries. The record IDs are JVASP-135435,
+JVASP-30047, and JVASP-8204. The bundled JSON includes the source IDs and
+the correspondence to the demonstration case IDs.

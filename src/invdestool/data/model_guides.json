@@ -1,0 +1,750 @@
+{
+  "families": {
+    "ADiT": {
+      "papers": [
+        {
+          "title": "All-atom Diffusion Transformers: Unified generative modelling of molecules and materials",
+          "authors": [
+            "Chaitanya K. Joshi",
+            "Xiang Fu",
+            "Yi-Lun Liao",
+            "Vahe Gharakhanyan",
+            "Benjamin Kurt Miller",
+            "Anuroop Sriram",
+            "Zachary W. Ulissi"
+          ],
+          "doi": "10.48550/arXiv.2503.03965",
+          "doi_type": "preprint",
+          "url": "https://doi.org/10.48550/arXiv.2503.03965"
+        }
+      ]
+    },
+    "CDVAE": {
+      "papers": [
+        {
+          "title": "Crystal Diffusion Variational Autoencoder for Periodic Material Generation",
+          "authors": [
+            "Tian Xie",
+            "Xiang Fu",
+            "Octavian-Eugen Ganea",
+            "Regina Barzilay",
+            "Tommi Jaakkola"
+          ],
+          "doi": "10.48550/arXiv.2110.06197",
+          "doi_type": "preprint",
+          "url": "https://doi.org/10.48550/arXiv.2110.06197"
+        }
+      ]
+    },
+    "Chemeleon": {
+      "papers": [
+        {
+          "title": "Exploration of crystal chemical space using text-guided generative artificial intelligence",
+          "authors": [
+            "Hyunsoo Park",
+            "Anthony Onwuli",
+            "Aron Walsh"
+          ],
+          "doi": "10.1038/s41467-025-59636-y",
+          "doi_type": "publication",
+          "url": "https://doi.org/10.1038/s41467-025-59636-y"
+        }
+      ],
+      "runtime_reference": "csp-extension",
+      "download_filename": "chemeleon-dng_ckpts.tar.gz"
+    },
+    "Con-CDVAE": {
+      "papers": [
+        {
+          "title": "Con-CDVAE: A method for the conditional generation of crystal structures",
+          "authors": [
+            "Cai-Yuan Ye",
+            "Hong-Ming Weng",
+            "Quan-Sheng Wu"
+          ],
+          "doi": "10.1016/j.commt.2024.100003",
+          "doi_type": "publication",
+          "url": "https://doi.org/10.1016/j.commt.2024.100003"
+        }
+      ],
+      "runtime_notes": [
+        "Use legacy PyTorch Lightning. Keep the released checkpoint and author TRAIN tables paired with the selected conditioning variant."
+      ],
+      "runtime_reference": "csp-conditional-cdvae"
+    },
+    "cond-CDVAE": {
+      "papers": [
+        {
+          "title": "Deep learning generative model for crystal structure prediction",
+          "authors": [
+            "Xiaoshan Luo",
+            "Zhenyu Wang",
+            "Pengyue Gao",
+            "Jian Lv",
+            "Yanchao Wang",
+            "Changfeng Chen",
+            "Yanming Ma"
+          ],
+          "doi": "10.1038/s41524-024-01443-y",
+          "doi_type": "publication",
+          "url": "https://doi.org/10.1038/s41524-024-01443-y"
+        }
+      ],
+      "runtime_notes": [
+        "Use the original cdvae package in the source checkout, with the legacy PyTorch Lightning runtime and the scalers from the same release configuration."
+      ],
+      "source": {
+        "repository": "https://github.com/ixsluo/cond-cdvae",
+        "revision": "6e8a2d5a5cb8ef6b13248b320fd984e2a2c91d4a",
+        "archive_url": "https://codeload.github.com/ixsluo/cond-cdvae/zip/6e8a2d5a5cb8ef6b13248b320fd984e2a2c91d4a",
+        "manual_url": "https://github.com/ixsluo/cond-cdvae/tree/6e8a2d5a5cb8ef6b13248b320fd984e2a2c91d4a",
+        "download_filename": "cond-cdvae-6e8a2d5a5cb8ef6b13248b320fd984e2a2c91d4a.zip"
+      },
+      "release_bundle": {
+        "url": "https://github.com/ixsluo/cond-cdvae/releases/download/v1.0.0/condcdvae-4m-v1.0.0.tar.gz",
+        "sha256": "b322905a0013712d93cc4481d6d14e39df599864389d99f6da0c0b143769023a",
+        "bytes": 97191203,
+        "member_prefixes": {
+          "cond_mp20": "condcdvae-4m-v1.0.0/mp20",
+          "cond_mp60_calypso": "condcdvae-4m-v1.0.0/mp60+calypso"
+        }
+      },
+      "runtime_reference": "csp-conditional-cdvae"
+    },
+    "CrysBFN": {
+      "papers": [
+        {
+          "title": "A Periodic Bayesian Flow for Material Generation",
+          "authors": [
+            "Hanlin Wu",
+            "Yuxuan Song",
+            "Jingjing Gong",
+            "Ziyao Cao",
+            "Yawen Ouyang",
+            "Jianbing Zhang",
+            "Hao Zhou",
+            "Wei-Ying Ma",
+            "Jingjing Liu"
+          ],
+          "doi": "10.48550/arXiv.2502.02016",
+          "doi_type": "preprint",
+          "url": "https://doi.org/10.48550/arXiv.2502.02016"
+        }
+      ],
+      "manual_weights": {
+        "url": "https://drive.google.com/drive/folders/1W5kGiZYFRJZiyKyTwCdcPk9lbjTsTCO-",
+        "archive_filename": "mp20_csp_s10.zip"
+      },
+      "runtime_notes": [
+        "Use the matching CrysBFN EMA state dict and hparams.yaml in the legacy PyTorch runtime."
+      ],
+      "runtime_reference": "csp-legacy"
+    },
+    "CrystalDiT": {
+      "papers": [
+        {
+          "title": "CrystalDiT: Simple Diffusion Transformers for Crystal Generation",
+          "authors": [
+            "Xiaohan Yi",
+            "Guikun Xu",
+            "Zhong Zhang",
+            "Liu Liu",
+            "Yatao Bian",
+            "Xi Xiao",
+            "Peilin Zhao"
+          ],
+          "doi": "10.1609/aaai.v40i2.37121",
+          "doi_type": "publication",
+          "url": "https://doi.org/10.1609/aaai.v40i2.37121"
+        }
+      ],
+      "runtime_notes": [
+        "Install timm, matplotlib, scipy and tqdm in the runtime. The doctor command checks their presence. The CrystalDiT a3 GPU smoke used a separate author runtime."
+      ],
+      "runtime_reference": "dng-crystaldit"
+    },
+    "CrystalFlow": {
+      "papers": [
+        {
+          "title": "CrystalFlow: a flow-based generative model for crystalline materials",
+          "authors": [
+            "Xiaoshan Luo",
+            "Zhenyu Wang",
+            "Qingchang Wang",
+            "Xuechen Shao",
+            "Jian Lv",
+            "Lei Wang",
+            "Yanchao Wang",
+            "Yanming Ma"
+          ],
+          "doi": "10.1038/s41467-025-64364-4",
+          "doi_type": "publication",
+          "url": "https://doi.org/10.1038/s41467-025-64364-4"
+        }
+      ],
+      "runtime_reference": "crystalflow"
+    },
+    "CrystalFormer": {
+      "papers": [
+        {
+          "title": "Space group informed transformer for crystalline materials generation",
+          "authors": [
+            "Zhendong Cao",
+            "Xiaoshan Luo",
+            "Jian Lv",
+            "Lei Wang"
+          ],
+          "doi": "10.1016/j.scib.2025.09.035",
+          "doi_type": "publication",
+          "url": "https://doi.org/10.1016/j.scib.2025.09.035"
+        }
+      ],
+      "runtime_notes": [
+        "Requires GPU-enabled JAX and dm-haiku in the selected interpreter. Match the JAX CUDA build with the runtime driver."
+      ],
+      "source": {
+        "repository": "https://github.com/deepmodeling/CrystalFormer",
+        "revision": "31bb734a3fd006af49a021921839061e6184cbf1",
+        "archive_url": "https://codeload.github.com/deepmodeling/CrystalFormer/zip/31bb734a3fd006af49a021921839061e6184cbf1",
+        "manual_url": "https://github.com/deepmodeling/CrystalFormer/tree/31bb734a3fd006af49a021921839061e6184cbf1",
+        "download_filename": "CrystalFormer-31bb734a3fd006af49a021921839061e6184cbf1.zip"
+      },
+      "related_csp_papers": [
+        {
+          "title": "CrystalFormer-CSP: Thinking Fast and Slow for Crystal Structure Prediction",
+          "authors": [
+            "Zhendong Cao",
+            "Shigang Ou",
+            "Lei Wang"
+          ],
+          "doi": "10.48550/arXiv.2512.18251",
+          "doi_type": "preprint",
+          "url": "https://doi.org/10.48550/arXiv.2512.18251"
+        }
+      ],
+      "runtime_reference": "csp-crystalformer"
+    },
+    "Crystalite": {
+      "papers": [
+        {
+          "title": "Crystalite: A Lightweight Transformer for Efficient Crystal Modeling",
+          "authors": [
+            "Tin Hadži Veljković",
+            "Joshua Rosenthal",
+            "Ivor Lončarić",
+            "Jan-Willem van de Meent"
+          ],
+          "doi": "10.48550/arXiv.2604.02270",
+          "doi_type": "preprint",
+          "url": "https://doi.org/10.48550/arXiv.2604.02270"
+        }
+      ],
+      "runtime_reference": "csp-modern"
+    },
+    "CrystaLLM": {
+      "papers": [
+        {
+          "title": "Crystal structure generation with autoregressive large language modeling",
+          "authors": [
+            "Luis M. Antunes",
+            "Keith T. Butler",
+            "Ricardo Grau-Crespo"
+          ],
+          "doi": "10.1038/s41467-024-54639-7",
+          "doi_type": "publication",
+          "url": "https://doi.org/10.1038/s41467-024-54639-7"
+        }
+      ],
+      "release_bundle": {
+        "url": "https://zenodo.org/records/10642388/files/crystallm_mp_20_small.tar.gz?download=1",
+        "sha256": "3f88d0899dbf34fe6413c04720bec59c65349ee68f9171d55ec60057101aad34",
+        "bytes": 284283398,
+        "member_prefixes": {
+          "crystallm": "cif_model_mp_20_b"
+        }
+      },
+      "runtime_reference": "csp-legacy"
+    },
+    "DAO-G": {
+      "papers": [
+        {
+          "title": "Siamese foundation models for crystal structure prediction",
+          "authors": [
+            "Liming Wu",
+            "Wenbing Huang",
+            "Rui Jiao",
+            "Jianxing Huang",
+            "Liwei Liu",
+            "Yipeng Zhou",
+            "Hao Sun",
+            "Yang Liu",
+            "Fuchun Sun",
+            "Yuxiang Ren",
+            "Ji-Rong Wen"
+          ],
+          "doi": "10.1038/s41467-026-72362-3",
+          "doi_type": "publication",
+          "url": "https://doi.org/10.1038/s41467-026-72362-3"
+        }
+      ],
+      "manual_weights": {
+        "url": "https://drive.google.com/drive/folders/1msp-D3uWD0fJrwE7qrbRXok1u-FoOAdc"
+      },
+      "runtime_notes": [
+        "Use the released DAO checkout and legacy PyTorch Lightning. Guided variants additionally require the selected DAO-P checkpoint."
+      ],
+      "runtime_reference": "csp-legacy"
+    },
+    "DiffCSP": {
+      "papers": [
+        {
+          "title": "Crystal Structure Prediction by Joint Equivariant Diffusion",
+          "authors": [
+            "Rui Jiao",
+            "Wenbing Huang",
+            "Peijia Lin",
+            "Jiaqi Han",
+            "Pin Chen",
+            "Yutong Lu",
+            "Yang Liu"
+          ],
+          "doi": "10.52202/075280-0767",
+          "doi_type": "publication",
+          "url": "https://doi.org/10.52202/075280-0767"
+        }
+      ],
+      "manual_weights": {
+        "url": "https://drive.google.com/drive/folders/11WOc9lTZN4hkIY7SKLCIrbsTMGy9TsoW?usp=sharing"
+      },
+      "runtime_reference": "diffcsp"
+    },
+    "EquiCSP": {
+      "papers": [
+        {
+          "title": "Equivariant Diffusion for Crystal Structure Prediction",
+          "authors": [
+            "Peijia Lin",
+            "Pin Chen",
+            "Rui Jiao",
+            "Qing Mo",
+            "Cen Jianhuan",
+            "Wenbing Huang",
+            "Yang Liu",
+            "Dan Huang",
+            "Yutong Lu"
+          ],
+          "doi": null,
+          "doi_type": null,
+          "url": "https://proceedings.mlr.press/v235/lin24b.html"
+        }
+      ],
+      "manual_weights": {
+        "url": "https://drive.google.com/drive/folders/1Dw945rCLCT3jbQ8FZsAxCCVMjeo-PByc"
+      },
+      "runtime_reference": "csp-legacy"
+    },
+    "FlowLLM": {
+      "papers": [
+        {
+          "title": "FlowLLM: Flow Matching for Material Generation with Large Language Models as Base Distributions",
+          "authors": [
+            "Anuroop Sriram",
+            "Benjamin Kurt Miller",
+            "Ricky T. Q. Chen",
+            "Brandon M. Wood"
+          ],
+          "doi": "10.48550/arXiv.2410.23405",
+          "doi_type": "preprint",
+          "url": "https://doi.org/10.48550/arXiv.2410.23405"
+        }
+      ]
+    },
+    "FlowMM": {
+      "papers": [
+        {
+          "title": "FlowMM: Generating Materials with Riemannian Flow Matching",
+          "authors": [
+            "Benjamin Kurt Miller",
+            "Ricky T. Q. Chen",
+            "Anuroop Sriram",
+            "Brandon M Wood"
+          ],
+          "doi": "10.48550/arXiv.2406.04713",
+          "doi_type": "preprint",
+          "url": "https://doi.org/10.48550/arXiv.2406.04713"
+        }
+      ]
+    },
+    "GemsDiff": {
+      "papers": [
+        {
+          "title": "Vector Field Oriented Diffusion Model for Crystal Material Generation",
+          "authors": [
+            "Astrid Klipfel",
+            "Yaël Fregier",
+            "Adlane Sayede",
+            "Zied Bouraoui"
+          ],
+          "doi": "10.1609/aaai.v38i20.30224",
+          "doi_type": "publication",
+          "url": "https://doi.org/10.1609/aaai.v38i20.30224"
+        }
+      ],
+      "runtime_reference": "csp-gems"
+    },
+    "Mat2Seq": {
+      "papers": [
+        {
+          "title": "Invariant Tokenization of Crystalline Materials for Language Model Enabled Generation",
+          "authors": [
+            "Keqiang Yan",
+            "Xiner Li",
+            "Hongyi Ling",
+            "Kenna Ashen",
+            "Carl Edwards",
+            "Raymundo Arróyave",
+            "Marinka Zitnik",
+            "Heng Ji",
+            "Xiaofeng Qian",
+            "Xiaoning Qian",
+            "Shuiwang Ji"
+          ],
+          "doi": "10.48550/arXiv.2503.00152",
+          "doi_type": "preprint",
+          "url": "https://doi.org/10.48550/arXiv.2503.00152"
+        }
+      ],
+      "manual_weights": {
+        "url": "https://github.com/divelab/AIRS/blob/594e8bad8cd0b24a207c818e09b39ccc0aebcd4d/OpenMat/Mat2Seq/README.md"
+      },
+      "runtime_notes": [
+        "Use the author Mat2Seq subdirectory as the source root. InvDesTool supports the recovered-tokenizer configuration listed in this card."
+      ],
+      "source": {
+        "repository": "https://github.com/divelab/AIRS/tree/594e8bad8cd0b24a207c818e09b39ccc0aebcd4d/OpenMat/Mat2Seq",
+        "revision": "594e8bad8cd0b24a207c818e09b39ccc0aebcd4d",
+        "archive_url": null
+      },
+      "runtime_reference": "csp-legacy"
+    },
+    "MatterGen": {
+      "papers": [
+        {
+          "title": "A generative model for inorganic materials design",
+          "authors": [
+            "Claudio Zeni",
+            "Robert Pinsler",
+            "Daniel Zügner",
+            "Andrew Fowler",
+            "Matthew Horton",
+            "Xiang Fu",
+            "Zilong Wang",
+            "Aliaksandra Shysheya",
+            "Jonathan Crabbé",
+            "Shoko Ueda",
+            "Roberto Sordillo",
+            "Lixin Sun",
+            "Jake Smith",
+            "Bichlien Nguyen",
+            "Hannes Schulz",
+            "Sarah Lewis",
+            "Chin-Wei Huang",
+            "Ziheng Lu",
+            "Yichi Zhou",
+            "Han Yang",
+            "Hongxia Hao",
+            "Jielan Li",
+            "Chunlei Yang",
+            "Wenjie Li",
+            "Ryota Tomioka",
+            "Tian Xie"
+          ],
+          "doi": "10.1038/s41586-025-08628-5",
+          "doi_type": "publication",
+          "url": "https://doi.org/10.1038/s41586-025-08628-5"
+        }
+      ],
+      "runtime_notes": [
+        "Use the pinned MatterGen author checkout and its inference dependencies. Keep the selected checkpoint and its config.yaml together."
+      ],
+      "runtime_reference": "csp-extension"
+    },
+    "OMatG": {
+      "papers": [
+        {
+          "title": "Open Materials Generation with Stochastic Interpolants",
+          "authors": [
+            "Philipp Hoellmer",
+            "Thomas Egg",
+            "Maya M. Martirossyan",
+            "Eric Fuemmeler",
+            "Zeren Shui",
+            "Amit Gupta",
+            "Pawan Prakash",
+            "Adrian Roitberg",
+            "Mingjie Liu",
+            "George Karypis",
+            "Mark Transtrum",
+            "Richard G. Hennig",
+            "Ellad B. Tadmor",
+            "Stefano Martiniani"
+          ],
+          "doi": "10.48550/arXiv.2502.02582",
+          "doi_type": "preprint",
+          "url": "https://doi.org/10.48550/arXiv.2502.02582"
+        }
+      ],
+      "runtime_notes": [
+        "Use the selected OMatG variant’s own train.yaml and checkpoint. The inference dependencies come from the author checkout."
+      ],
+      "runtime_reference": "csp-extension"
+    },
+    "SymmCD": {
+      "papers": [
+        {
+          "title": "SymmCD: Symmetry-Preserving Crystal Generation with Diffusion Models",
+          "authors": [
+            "Daniel Levy",
+            "Siba Smarak Panigrahi",
+            "Sékou-Oumar Kaba",
+            "Qiang Zhu",
+            "Kin Long Kelvin Lee",
+            "Mikhail Galkin",
+            "Santiago Miret",
+            "Siamak Ravanbakhsh"
+          ],
+          "doi": "10.48550/arXiv.2502.03638",
+          "doi_type": "preprint",
+          "url": "https://doi.org/10.48550/arXiv.2502.03638"
+        }
+      ]
+    },
+    "uFlowCSP": {
+      "papers": [
+        {
+          "title": "uFlowCSP: Crystal Structure Prediction using Mean flow generative models",
+          "authors": [
+            "Sourin Dey",
+            "Dipannoy Das Gupta",
+            "Lai Wei",
+            "Sadman Sadeed Omee",
+            "Jianjun Hu"
+          ],
+          "doi": "10.48550/arXiv.2609.09799",
+          "doi_type": "preprint",
+          "url": "https://doi.org/10.48550/arXiv.2609.09799"
+        }
+      ],
+      "runtime_notes": [
+        "The author code imports lightning.pytorch. Other legacy models use pytorch_lightning, so keep both distributions in the candidate shared environment."
+      ],
+      "source": {
+        "repository": "https://github.com/usccolumbia/uFlowCSP",
+        "revision": "9063033c160d25cea248645d9d6af993ff471478",
+        "archive_url": "https://codeload.github.com/usccolumbia/uFlowCSP/zip/9063033c160d25cea248645d9d6af993ff471478",
+        "manual_url": "https://github.com/usccolumbia/uFlowCSP/tree/9063033c160d25cea248645d9d6af993ff471478",
+        "download_filename": "uFlowCSP-9063033c160d25cea248645d9d6af993ff471478.zip"
+      },
+      "runtime_reference": "csp-uflow",
+      "download_filename": "meanflow_mp20benchmark.ckpt"
+    },
+    "Uni-3DAR": {
+      "papers": [
+        {
+          "title": "Unified Cross-Scale 3D Generation and Understanding via Autoregressive Modeling",
+          "authors": [
+            "Shuqi Lu",
+            "Haowei Lin",
+            "Lin Yao",
+            "Zhifeng Gao",
+            "Xiaohong Ji",
+            "Yitao Liang",
+            "Weinan E",
+            "Linfeng Zhang",
+            "Guolin Ke"
+          ],
+          "doi": "10.48550/arXiv.2503.16278",
+          "doi_type": "preprint",
+          "url": "https://doi.org/10.48550/arXiv.2503.16278"
+        }
+      ],
+      "runtime_notes": [
+        "Install the author Uni-Core runtime for the selected PyTorch/CUDA version. This is additional to the shared pip requirements."
+      ],
+      "runtime_reference": "csp-extension"
+    }
+  },
+  "training_dataset_overrides": {
+    "cond_mp60_calypso": "MP60+CALYPSO",
+    "dao_mp20_guided": "MP20",
+    "dao_mp20_guided_dedup": "MP20",
+    "dao_mpts52_guided": "MPTS52",
+    "dao_mpts52_guided_dedup": "MPTS52",
+    "gemsdiff": "Author MP dataset",
+    "mat2seq_recovered": "Large-corpus pretraining"
+  },
+  "manual_instructions": {
+    "crysbfn_mp20": "Extract the EMA state dictionary and hparams.yaml from mp20_csp_s10.zip.",
+    "mat2seq_recovered": "Follow the pretrained checkpoint link in the author README and select carl_500000_ckpt.pt. Set the source path to OpenMat/Mat2Seq inside the pinned AIRS checkout.",
+    "diffcsp": "Choose the MP-20 structure prediction checkpoint and its own hparams.yaml.",
+    "diffcsp_carbon_csp": "Choose the Carbon-24 structure prediction checkpoint and its own hparams.yaml.",
+    "dng_diffcsp_mp20": "Choose the MP-20 ab initio generation checkpoint and its own hparams.yaml.",
+    "dng_diffcsp_carbon": "Choose the Carbon-24 ab initio generation checkpoint and its own hparams.yaml.",
+    "dng_diffcsp_perov": "Choose the Perov-5 ab initio generation checkpoint and its own hparams.yaml.",
+    "equicsp_mp20": "Choose the author MP-20 checkpoint and its matching hparams.yaml.",
+    "equicsp_mpts52": "Choose the author MPTS-52 checkpoint and its matching hparams.yaml.",
+    "dng_crystaldit_mp20": "Put the author CrystalDiT checkout in the source directory. Use doctor --verify-hashes to match the listed inference files to the reference tree.",
+    "dao_mp20": "Choose the author finetune_mp_20 files. Copy its last.ckpt and hparams.yaml to the bundle root.",
+    "dao_mp20_guided": "Choose the author finetune_mp_20 files. Also use the DAO-P checkpoint under dao_p/. Preserve the directory layout shown below.",
+    "dao_mp20_guided_dedup": "Choose the author finetune_mp_20 files. Also use the deduplicated DAO-P checkpoint under dao_p_dedup/. Preserve the directory layout shown below.",
+    "dao_mpts52": "Choose the author finetune_mpts_52 files. Copy its last.ckpt and hparams.yaml to the bundle root.",
+    "dao_mpts52_guided": "Choose the author finetune_mpts_52 files. Also use the DAO-P checkpoint under dao_p/. Preserve the directory layout shown below.",
+    "dao_mpts52_guided_dedup": "Choose the author finetune_mpts_52 files. Also use the deduplicated DAO-P checkpoint under dao_p_dedup/. Preserve the directory layout shown below."
+  },
+  "parameter_descriptions": {
+    "step_lr": "Step size used by the native diffusion sampler.",
+    "min_sigma": "Minimum noise level included in the Langevin schedule.",
+    "n_step_each": "Number of Langevin updates per noise level.",
+    "samp_acc_factor": "Accuracy multiplier passed to the CrysBFN sampling schedule.",
+    "sample_steps": "Number of steps used by the native sampler.",
+    "strategy": "Native CrysBFN sampling strategy.",
+    "N": "Number of integration steps in the native sampling schedule.",
+    "anneal_coords": "Enable coordinate annealing.",
+    "anneal_lattice": "Enable lattice annealing.",
+    "anneal_offset": "Offset for the annealing schedule.",
+    "anneal_slope": "Slope for the annealing schedule.",
+    "anneal_type": "Native annealing schedule family.",
+    "temperature": "Sampling temperature. The selected model applies it in its native sampler.",
+    "top_K_spacegroups": "Limit space-group sampling to the K highest-scored groups.",
+    "top_p": "Cumulative probability threshold for nucleus sampling.",
+    "S_churn": "Stochastic noise injection strength.",
+    "S_max": "Upper noise bound for stochastic churn.",
+    "S_min": "Lower noise bound for stochastic churn.",
+    "S_noise": "Noise multiplier for stochastic churn.",
+    "aa_frac_max_scale": "Maximum scale for fractional coordinates in the native sampler.",
+    "aa_rho_coords": "Schedule exponent for fractional coordinates.",
+    "aa_rho_lattice": "Schedule exponent for the lattice.",
+    "aa_rho_types": "Schedule exponent for atom types.",
+    "rho": "Noise schedule exponent.",
+    "num_steps": "Number of sampling steps.",
+    "max_new_tokens": "Maximum number of generated tokens.",
+    "top_k": "Restrict each token choice to the K highest-scored tokens.",
+    "aug": "Native DAO augmentation strength.",
+    "diffusion_steps": "Number of diffusion steps.",
+    "integration_time_steps": "Number of integration steps in the native flow solver.",
+    "noise_scale": "Noise scale passed to the native flow sampler.",
+    "atom_temperature": "Atom token sampling temperature.",
+    "count_temperature": "Atom count token sampling temperature.",
+    "tree_temperature": "Tree token sampling temperature.",
+    "xyz_temperature": "Coordinate token sampling temperature."
+  },
+  "runtime_references": {
+    "crystalflow": {
+      "python": "3.10.19",
+      "packages": {
+        "torch": "2.4.1",
+        "numpy": "1.26.4",
+        "pymatgen": "2023.8.10",
+        "pytorch-lightning": "1.9.5",
+        "torch-geometric": "2.5.3",
+        "torch-scatter": "2.1.2+pt24cu121"
+      }
+    },
+    "csp-conditional-cdvae": {
+      "python": "3.10.19",
+      "packages": {
+        "torch": "2.4.1",
+        "numpy": "1.26.4",
+        "pymatgen": "2023.8.10",
+        "pytorch-lightning": "1.9.5",
+        "torch-geometric": "2.5.3",
+        "torch-scatter": "2.1.2+pt24cu121"
+      }
+    },
+    "csp-crystalformer": {
+      "python": "3.11.15",
+      "packages": {
+        "torch": "2.8.0+cu126",
+        "numpy": "2.4.4",
+        "pymatgen": "2026.5.4",
+        "jax": "0.6.2",
+        "jaxlib": "0.6.2",
+        "dm-haiku": "0.0.15"
+      }
+    },
+    "csp-extension": {
+      "python": "3.11.15",
+      "packages": {
+        "torch": "2.8.0+cu126",
+        "numpy": "2.4.4",
+        "pymatgen": "2026.5.4",
+        "pytorch-lightning": "2.6.0",
+        "lightning": "2.5.5",
+        "torch-geometric": "2.7.0",
+        "torch-scatter": "2.1.2+pt28cu126"
+      }
+    },
+    "csp-gems": {
+      "python": "3.10.19",
+      "packages": {
+        "torch": "2.4.1",
+        "numpy": "1.26.4",
+        "pymatgen": "2023.8.10",
+        "pytorch-lightning": "1.9.5",
+        "torch-geometric": "2.5.3",
+        "torch-scatter": "2.1.2+pt24cu121"
+      }
+    },
+    "csp-legacy": {
+      "python": "3.10.19",
+      "packages": {
+        "torch": "2.4.1",
+        "numpy": "1.26.4",
+        "pymatgen": "2023.8.10",
+        "pytorch-lightning": "1.9.5",
+        "torch-geometric": "2.5.3",
+        "torch-scatter": "2.1.2+pt24cu121"
+      }
+    },
+    "csp-modern": {
+      "python": "3.11.15",
+      "packages": {
+        "torch": "2.8.0+cu126",
+        "numpy": "2.4.4",
+        "pymatgen": "2026.5.4",
+        "pytorch-lightning": "2.6.0",
+        "torch-geometric": "2.7.0"
+      }
+    },
+    "csp-uflow": {
+      "python": "3.10.19",
+      "packages": {
+        "torch": "2.4.1",
+        "numpy": "1.26.4",
+        "pymatgen": "2023.8.10",
+        "pytorch-lightning": "1.9.5",
+        "lightning": "2.4.0",
+        "torch-geometric": "2.5.3",
+        "torch-scatter": "2.1.2+pt24cu121"
+      }
+    },
+    "diffcsp": {
+      "python": "3.10.19",
+      "packages": {
+        "torch": "2.4.1",
+        "numpy": "1.26.4",
+        "pymatgen": "2023.8.10",
+        "pytorch-lightning": "1.9.5",
+        "torch-geometric": "2.5.3",
+        "torch-scatter": "2.1.2+pt24cu121"
+      }
+    },
+    "dng-crystaldit": {
+      "python": "3.11",
+      "packages": {
+        "torch": "2.8.0+cu126",
+        "timm": "1.0.15"
+      }
+    }
+  }
+}

@@ -1,0 +1,5003 @@
+{
+  "schema_version": 1,
+  "source_date": "2026-11-20",
+  "models": [
+    {
+      "id": "chemeleon",
+      "family": "Chemeleon",
+      "task": "CSP",
+      "runnable": true,
+      "backend": "extension_csp",
+      "native_model": "chemeleon",
+      "variant": "MP20",
+      "checkpoint": "chemeleon_csp_mp_20_v0.0.2.ckpt",
+      "config": null,
+      "batch_size": 64,
+      "parameters": {
+        "step_lr": {
+          "type": "number",
+          "default": 1e-05,
+          "description": "Native sampler parameter; see the pinned author source.",
+          "exclusive_minimum": 0
+        }
+      },
+      "fixed_parameters": {},
+      "strategy": null,
+      "inputs": {
+        "composition": true,
+        "num_atoms": false,
+        "required_conditions": [],
+        "optional_conditions": [],
+        "units": {
+          "formation_energy_per_atom": "eV/atom",
+          "band_gap": "eV",
+          "e_above_hull": "eV/atom",
+          "pressure_GPa": "GPa",
+          "crystal_system": "author integer encoding 0..6"
+        }
+      },
+      "source": {
+        "repository": "https://github.com/hspark1212/chemeleon-dng",
+        "revision": "1f1fc6d2f84a790e821d36d25ef2cc76c9254a5f",
+        "archive_url": "https://codeload.github.com/hspark1212/chemeleon-dng/zip/1f1fc6d2f84a790e821d36d25ef2cc76c9254a5f",
+        "license_file": null,
+        "required_files": [
+          "chemeleon_dng/diffusion/diffusion_module.py"
+        ]
+      },
+      "files": [
+        {
+          "path": "chemeleon_csp_mp_20_v0.0.2.ckpt",
+          "sha256": "50dfbb4bf102f675c37740a6c2e893859d6d1cf49da91a1cc16236c015dcc220",
+          "bytes": 147634564,
+          "role": "checkpoint",
+          "hash_provenance": "benchmark receipt / verified local bytes; not necessarily an author-published digest",
+          "bundle": {
+            "url": "https://ndownloader.figshare.com/files/54966305",
+            "sha256": "ccbe78df811cdf7451dbafe7c0c5fef7985b4f9502f328e0ddab44bc6896ea1e",
+            "bytes": 548874535,
+            "member_suffix": "ckpts/chemeleon_csp_mp_20_v0.0.2.ckpt"
+          }
+        }
+      ],
+      "data_files": [],
+      "data_assets": [],
+      "notes": [
+        "Adapter extracted from benchmark-tested inference code; this package revision has not yet had a new GPU smoke test."
+      ],
+      "validation": {
+        "upstream_adapter": "benchmark-tested",
+        "package_gpu_smoke": false
+      },
+      "aliases": [],
+      "download_status": "automatic",
+      "environment_profile": "modern-cu126"
+    },
+    {
+      "id": "chemeleon_alex",
+      "family": "Chemeleon",
+      "task": "CSP",
+      "runnable": true,
+      "backend": "extension_csp",
+      "native_model": "chemeleon",
+      "variant": "Alex-MP20",
+      "checkpoint": "chemeleon_csp_alex_mp_20_v0.0.2.ckpt",
+      "config": null,
+      "batch_size": 64,
+      "parameters": {
+        "step_lr": {
+          "type": "number",
+          "default": 1e-05,
+          "description": "Native sampler parameter; see the pinned author source.",
+          "exclusive_minimum": 0
+        }
+      },
+      "fixed_parameters": {},
+      "strategy": null,
+      "inputs": {
+        "composition": true,
+        "num_atoms": false,
+        "required_conditions": [],
+        "optional_conditions": [],
+        "units": {
+          "formation_energy_per_atom": "eV/atom",
+          "band_gap": "eV",
+          "e_above_hull": "eV/atom",
+          "pressure_GPa": "GPa",
+          "crystal_system": "author integer encoding 0..6"
+        }
+      },
+      "source": {
+        "repository": "https://github.com/hspark1212/chemeleon-dng",
+        "revision": "1f1fc6d2f84a790e821d36d25ef2cc76c9254a5f",
+        "archive_url": "https://codeload.github.com/hspark1212/chemeleon-dng/zip/1f1fc6d2f84a790e821d36d25ef2cc76c9254a5f",
+        "license_file": null,
+        "required_files": [
+          "chemeleon_dng/diffusion/diffusion_module.py"
+        ]
+      },
+      "files": [
+        {
+          "path": "chemeleon_csp_alex_mp_20_v0.0.2.ckpt",
+          "sha256": "602a261d67a95094312d214ddcb7f46e7c8315cf58c986dbc57b8a642d7f5bc0",
+          "bytes": 147634564,
+          "role": "checkpoint",
+          "hash_provenance": "benchmark receipt / verified local bytes; not necessarily an author-published digest",
+          "bundle": {
+            "url": "https://ndownloader.figshare.com/files/54966305",
+            "sha256": "ccbe78df811cdf7451dbafe7c0c5fef7985b4f9502f328e0ddab44bc6896ea1e",
+            "bytes": 548874535,
+            "member_suffix": "ckpts/chemeleon_csp_alex_mp_20_v0.0.2.ckpt"
+          }
+        }
+      ],
+      "data_files": [],
+      "data_assets": [],
+      "notes": [
+        "Adapter extracted from benchmark-tested inference code; this package revision has not yet had a new GPU smoke test."
+      ],
+      "validation": {
+        "upstream_adapter": "benchmark-tested",
+        "package_gpu_smoke": false
+      },
+      "aliases": [],
+      "download_status": "automatic",
+      "environment_profile": "modern-cu126"
+    },
+    {
+      "id": "con_default_material_conditions",
+      "family": "Con-CDVAE",
+      "task": "CSP",
+      "runnable": true,
+      "backend": "con_conditions",
+      "native_model": "con_default",
+      "variant": "MP20",
+      "checkpoint": "epoch=330-step=17543.ckpt",
+      "config": "hparams.yaml",
+      "batch_size": 32,
+      "parameters": {
+        "n_step_each": {
+          "type": "integer",
+          "default": 100,
+          "description": "Native sampler parameter; see the pinned author source.",
+          "minimum": 1
+        },
+        "step_lr": {
+          "type": "number",
+          "default": 0.0001,
+          "description": "Native sampler parameter; see the pinned author source.",
+          "exclusive_minimum": 0
+        },
+        "min_sigma": {
+          "type": "number",
+          "default": 0.0,
+          "description": "Native sampler parameter; see the pinned author source.",
+          "minimum": 0
+        }
+      },
+      "fixed_parameters": {},
+      "strategy": "default",
+      "inputs": {
+        "composition": true,
+        "num_atoms": false,
+        "required_conditions": [
+          "formation_energy_per_atom"
+        ],
+        "optional_conditions": [],
+        "units": {
+          "formation_energy_per_atom": "eV/atom",
+          "band_gap": "eV",
+          "e_above_hull": "eV/atom",
+          "pressure_GPa": "GPa",
+          "crystal_system": "author integer encoding 0..6"
+        }
+      },
+      "source": {
+        "repository": "https://github.com/cyye001/Con-CDVAE",
+        "revision": "a83bd863b8beee6427493a45ead73dfb7b5f7a10",
+        "archive_url": "https://codeload.github.com/cyye001/Con-CDVAE/zip/a83bd863b8beee6427493a45ead73dfb7b5f7a10",
+        "license_file": "LICENSE",
+        "required_files": [
+          "concdvae/common/data_utils.py"
+        ]
+      },
+      "files": [
+        {
+          "path": "epoch=330-step=17543.ckpt",
+          "sha256": "35dd9c15d3f61912c45d481889991e4892ac3902e8126f7278da5ec840b50a92",
+          "bytes": 60230966,
+          "role": "checkpoint",
+          "url": "https://raw.githubusercontent.com/cyye001/Con-CDVAE/a83bd863b8beee6427493a45ead73dfb7b5f7a10/src/model/mp20_format/epoch%3D330-step%3D17543.ckpt",
+          "hash_provenance": "benchmark receipt / verified local bytes; not necessarily an author-published digest"
+        },
+        {
+          "path": "hparams.yaml",
+          "sha256": "d81b31ba12da39fad8a778a82fc4a2724b915c641e148a2aa6401b95f824374f",
+          "bytes": 6022,
+          "role": "configuration",
+          "url": "https://raw.githubusercontent.com/cyye001/Con-CDVAE/a83bd863b8beee6427493a45ead73dfb7b5f7a10/src/model/mp20_format/hparams.yaml",
+          "hash_provenance": "benchmark receipt / verified local bytes; not necessarily an author-published digest"
+        },
+        {
+          "path": "lattice_scaler.pt",
+          "sha256": "12df02658da00904e321f0c54f2fb5e467eaebabd6ef199efced58a0e882c2fe",
+          "bytes": 1538,
+          "role": "configuration",
+          "url": "https://raw.githubusercontent.com/cyye001/Con-CDVAE/a83bd863b8beee6427493a45ead73dfb7b5f7a10/src/model/mp20_format/lattice_scaler.pt",
+          "hash_provenance": "benchmark receipt / verified local bytes; not necessarily an author-published digest"
+        },
+        {
+          "path": "prior_default-epoch=95-step=10176.ckpt",
+          "sha256": "d3be2f3b30029fbb4572a632f67932c7fbb779a4ff6e1b12995a6e1fbfeb1997",
+          "bytes": 26223368,
+          "role": "configuration",
+          "url": "https://raw.githubusercontent.com/cyye001/Con-CDVAE/a83bd863b8beee6427493a45ead73dfb7b5f7a10/src/model/mp20_format/prior_default-epoch%3D95-step%3D10176.ckpt",
+          "hash_provenance": "benchmark receipt / verified local bytes; not necessarily an author-published digest"
+        },
+        {
+          "path": "hparams_prior_default.yaml",
+          "sha256": "dcec825bed25f3b45c4a942f4719c18a234085a0dcdf6f28f319e2adb77980e5",
+          "bytes": 6533,
+          "role": "configuration",
+          "url": "https://raw.githubusercontent.com/cyye001/Con-CDVAE/a83bd863b8beee6427493a45ead73dfb7b5f7a10/src/model/mp20_format/hparams_prior_default.yaml",
+          "hash_provenance": "benchmark receipt / verified local bytes; not necessarily an author-published digest"
+        }
+      ],
+      "data_files": [
+        "data/mp4conz/train.csv"
+      ],
+      "data_assets": [
+        {
+          "path": "mp4conz/train.csv",
+          "bytes": 36982083,
+          "sha256": "0246259ec055c599019bc03493e0877360a3ddf48dc12074457fd655911cc9ec",
+          "url": "https://raw.githubusercontent.com/cyye001/Con-CDVAE/a83bd863b8beee6427493a45ead73dfb7b5f7a10/data/mp4conz/train.csv"
+        }
+      ],
+      "notes": [
+        "Adapter extracted from benchmark-tested inference code; this package revision has not yet had a new GPU smoke test.",
+        "Author TRAIN property table required for the native prior; data_path is the directory containing mp4conz/train.csv."
+      ],
+      "validation": {
+        "upstream_adapter": "benchmark-tested",
+        "package_gpu_smoke": false
+      },
+      "aliases": [],
+      "download_status": "automatic",
+      "environment_profile": "legacy-cu121"
+    },
+    {
+      "id": "con_full_material_conditions",
+      "family": "Con-CDVAE",
+      "task": "CSP",
+      "runnable": true,
+      "backend": "con_conditions",
+      "native_model": "con_full",
+      "variant": "MP20",
+      "checkpoint": "epoch=330-step=17543.ckpt",
+      "config": "hparams.yaml",
+      "batch_size": 32,
+      "parameters": {
+        "n_step_each": {
+          "type": "integer",
+          "default": 100,
+          "description": "Native sampler parameter; see the pinned author source.",
+          "minimum": 1
+        },
+        "step_lr": {
+          "type": "number",
+          "default": 0.0001,
+          "description": "Native sampler parameter; see the pinned author source.",
+          "exclusive_minimum": 0
+        },
+        "min_sigma": {
+          "type": "number",
+          "default": 0.0,
+          "description": "Native sampler parameter; see the pinned author source.",
+          "minimum": 0
+        }
+      },
+      "fixed_parameters": {},
+      "strategy": "full",
+      "inputs": {
+        "composition": true,
+        "num_atoms": false,
+        "required_conditions": [
+          "formation_energy_per_atom",
+          "band_gap",
+          "e_above_hull",
+          "spacegroup",
+          "crystal_system",
+          "n_atom"
+        ],
+        "optional_conditions": [],
+        "units": {
+          "formation_energy_per_atom": "eV/atom",
+          "band_gap": "eV",
+          "e_above_hull": "eV/atom",
+          "pressure_GPa": "GPa",
+          "crystal_system": "author integer encoding 0..6"
+        }
+      },
+      "source": {
+        "repository": "https://github.com/cyye001/Con-CDVAE",
+        "revision": "a83bd863b8beee6427493a45ead73dfb7b5f7a10",
+        "archive_url": "https://codeload.github.com/cyye001/Con-CDVAE/zip/a83bd863b8beee6427493a45ead73dfb7b5f7a10",
+        "license_file": "LICENSE",
+        "required_files": [
+          "concdvae/common/data_utils.py"
+        ]
+      },
+      "files": [
+        {
+          "path": "epoch=330-step=17543.ckpt",
+          "sha256": "35dd9c15d3f61912c45d481889991e4892ac3902e8126f7278da5ec840b50a92",
+          "bytes": 60230966,
+          "role": "checkpoint",
+          "url": "https://raw.githubusercontent.com/cyye001/Con-CDVAE/a83bd863b8beee6427493a45ead73dfb7b5f7a10/src/model/mp20_format/epoch%3D330-step%3D17543.ckpt",
+          "hash_provenance": "benchmark receipt / verified local bytes; not necessarily an author-published digest"
+        },
+        {
+          "path": "hparams.yaml",
+          "sha256": "d81b31ba12da39fad8a778a82fc4a2724b915c641e148a2aa6401b95f824374f",
+          "bytes": 6022,
+          "role": "configuration",
+          "url": "https://raw.githubusercontent.com/cyye001/Con-CDVAE/a83bd863b8beee6427493a45ead73dfb7b5f7a10/src/model/mp20_format/hparams.yaml",
+          "hash_provenance": "benchmark receipt / verified local bytes; not necessarily an author-published digest"
+        },
+        {
+          "path": "lattice_scaler.pt",
+          "sha256": "12df02658da00904e321f0c54f2fb5e467eaebabd6ef199efced58a0e882c2fe",
+          "bytes": 1538,
+          "role": "configuration",
+          "url": "https://raw.githubusercontent.com/cyye001/Con-CDVAE/a83bd863b8beee6427493a45ead73dfb7b5f7a10/src/model/mp20_format/lattice_scaler.pt",
+          "hash_provenance": "benchmark receipt / verified local bytes; not necessarily an author-published digest"
+        },
+        {
+          "path": "prior_full-epoch=95-step=10176.ckpt",
+          "sha256": "788c6ac1eee90d4c6949f6e0d34c20a18b9a2fdb31141c073aab8a325466feae",
+          "bytes": 27853100,
+          "role": "configuration",
+          "url": "https://raw.githubusercontent.com/cyye001/Con-CDVAE/a83bd863b8beee6427493a45ead73dfb7b5f7a10/src/model/mp20_format/prior_full-epoch%3D95-step%3D10176.ckpt",
+          "hash_provenance": "benchmark receipt / verified local bytes; not necessarily an author-published digest"
+        },
+        {
+          "path": "hparams_prior_full.yaml",
+          "sha256": "e9fd5f1417d5e227b887de95ae442f6209fb0e0423e75bea7fcff5500bcb7da4",
+          "bytes": 8267,
+          "role": "configuration",
+          "url": "https://raw.githubusercontent.com/cyye001/Con-CDVAE/a83bd863b8beee6427493a45ead73dfb7b5f7a10/src/model/mp20_format/hparams_prior_full.yaml",
+          "hash_provenance": "benchmark receipt / verified local bytes; not necessarily an author-published digest"
+        }
+      ],
+      "data_files": [
+        "data/mp4conz/train.csv"
+      ],
+      "data_assets": [
+        {
+          "path": "mp4conz/train.csv",
+          "bytes": 36982083,
+          "sha256": "0246259ec055c599019bc03493e0877360a3ddf48dc12074457fd655911cc9ec",
+          "url": "https://raw.githubusercontent.com/cyye001/Con-CDVAE/a83bd863b8beee6427493a45ead73dfb7b5f7a10/data/mp4conz/train.csv"
+        }
+      ],
+      "notes": [
+        "Adapter extracted from benchmark-tested inference code; this package revision has not yet had a new GPU smoke test.",
+        "Author TRAIN property table required for the native prior; data_path is the directory containing mp4conz/train.csv."
+      ],
+      "validation": {
+        "upstream_adapter": "benchmark-tested",
+        "package_gpu_smoke": false
+      },
+      "aliases": [],
+      "download_status": "automatic",
+      "environment_profile": "legacy-cu121"
+    },
+    {
+      "id": "con_less_material_conditions",
+      "family": "Con-CDVAE",
+      "task": "CSP",
+      "runnable": true,
+      "backend": "con_conditions",
+      "native_model": "con_less",
+      "variant": "MP20",
+      "checkpoint": "epoch=330-step=17543.ckpt",
+      "config": "hparams.yaml",
+      "batch_size": 32,
+      "parameters": {
+        "n_step_each": {
+          "type": "integer",
+          "default": 100,
+          "description": "Native sampler parameter; see the pinned author source.",
+          "minimum": 1
+        },
+        "step_lr": {
+          "type": "number",
+          "default": 0.0001,
+          "description": "Native sampler parameter; see the pinned author source.",
+          "exclusive_minimum": 0
+        },
+        "min_sigma": {
+          "type": "number",
+          "default": 0.0,
+          "description": "Native sampler parameter; see the pinned author source.",
+          "minimum": 0
+        }
+      },
+      "fixed_parameters": {},
+      "strategy": "less",
+      "inputs": {
+        "composition": true,
+        "num_atoms": false,
+        "required_conditions": [
+          "formation_energy_per_atom",
+          "n_atom"
+        ],
+        "optional_conditions": [
+          "band_gap",
+          "e_above_hull",
+          "spacegroup",
+          "crystal_system"
+        ],
+        "units": {
+          "formation_energy_per_atom": "eV/atom",
+          "band_gap": "eV",
+          "e_above_hull": "eV/atom",
+          "pressure_GPa": "GPa",
+          "crystal_system": "author integer encoding 0..6"
+        }
+      },
+      "source": {
+        "repository": "https://github.com/cyye001/Con-CDVAE",
+        "revision": "a83bd863b8beee6427493a45ead73dfb7b5f7a10",
+        "archive_url": "https://codeload.github.com/cyye001/Con-CDVAE/zip/a83bd863b8beee6427493a45ead73dfb7b5f7a10",
+        "license_file": "LICENSE",
+        "required_files": [
+          "concdvae/common/data_utils.py"
+        ]
+      },
+      "files": [
+        {
+          "path": "epoch=330-step=17543.ckpt",
+          "sha256": "35dd9c15d3f61912c45d481889991e4892ac3902e8126f7278da5ec840b50a92",
+          "bytes": 60230966,
+          "role": "checkpoint",
+          "url": "https://raw.githubusercontent.com/cyye001/Con-CDVAE/a83bd863b8beee6427493a45ead73dfb7b5f7a10/src/model/mp20_format/epoch%3D330-step%3D17543.ckpt",
+          "hash_provenance": "benchmark receipt / verified local bytes; not necessarily an author-published digest"
+        },
+        {
+          "path": "hparams.yaml",
+          "sha256": "d81b31ba12da39fad8a778a82fc4a2724b915c641e148a2aa6401b95f824374f",
+          "bytes": 6022,
+          "role": "configuration",
+          "url": "https://raw.githubusercontent.com/cyye001/Con-CDVAE/a83bd863b8beee6427493a45ead73dfb7b5f7a10/src/model/mp20_format/hparams.yaml",
+          "hash_provenance": "benchmark receipt / verified local bytes; not necessarily an author-published digest"
+        },
+        {
+          "path": "lattice_scaler.pt",
+          "sha256": "12df02658da00904e321f0c54f2fb5e467eaebabd6ef199efced58a0e882c2fe",
+          "bytes": 1538,
+          "role": "configuration",
+          "url": "https://raw.githubusercontent.com/cyye001/Con-CDVAE/a83bd863b8beee6427493a45ead73dfb7b5f7a10/src/model/mp20_format/lattice_scaler.pt",
+          "hash_provenance": "benchmark receipt / verified local bytes; not necessarily an author-published digest"
+        },
+        {
+          "path": "prior_full-epoch=95-step=10176.ckpt",
+          "sha256": "788c6ac1eee90d4c6949f6e0d34c20a18b9a2fdb31141c073aab8a325466feae",
+          "bytes": 27853100,
+          "role": "configuration",
+          "url": "https://raw.githubusercontent.com/cyye001/Con-CDVAE/a83bd863b8beee6427493a45ead73dfb7b5f7a10/src/model/mp20_format/prior_full-epoch%3D95-step%3D10176.ckpt",
+          "hash_provenance": "benchmark receipt / verified local bytes; not necessarily an author-published digest"
+        },
+        {
+          "path": "hparams_prior_full.yaml",
+          "sha256": "e9fd5f1417d5e227b887de95ae442f6209fb0e0423e75bea7fcff5500bcb7da4",
+          "bytes": 8267,
+          "role": "configuration",
+          "url": "https://raw.githubusercontent.com/cyye001/Con-CDVAE/a83bd863b8beee6427493a45ead73dfb7b5f7a10/src/model/mp20_format/hparams_prior_full.yaml",
+          "hash_provenance": "benchmark receipt / verified local bytes; not necessarily an author-published digest"
+        }
+      ],
+      "data_files": [
+        "data/mp4conz/train.csv"
+      ],
+      "data_assets": [
+        {
+          "path": "mp4conz/train.csv",
+          "bytes": 36982083,
+          "sha256": "0246259ec055c599019bc03493e0877360a3ddf48dc12074457fd655911cc9ec",
+          "url": "https://raw.githubusercontent.com/cyye001/Con-CDVAE/a83bd863b8beee6427493a45ead73dfb7b5f7a10/data/mp4conz/train.csv"
+        }
+      ],
+      "notes": [
+        "Adapter extracted from benchmark-tested inference code; this package revision has not yet had a new GPU smoke test.",
+        "Author TRAIN property table required for the native prior; data_path is the directory containing mp4conz/train.csv."
+      ],
+      "validation": {
+        "upstream_adapter": "benchmark-tested",
+        "package_gpu_smoke": false
+      },
+      "aliases": [],
+      "download_status": "automatic",
+      "environment_profile": "legacy-cu121"
+    },
+    {
+      "id": "cond_mp20",
+      "family": "cond-CDVAE",
+      "task": "CSP",
+      "runnable": true,
+      "backend": "cond_pressure",
+      "native_model": "cond_mp20",
+      "variant": "MP20",
+      "checkpoint": "epoch=569-step=60420.ckpt",
+      "config": "hparams.yaml",
+      "batch_size": 32,
+      "parameters": {
+        "n_step_each": {
+          "type": "integer",
+          "default": 100,
+          "description": "Native sampler parameter; see the pinned author source.",
+          "minimum": 1
+        },
+        "step_lr": {
+          "type": "number",
+          "default": 0.0001,
+          "description": "Native sampler parameter; see the pinned author source.",
+          "exclusive_minimum": 0
+        },
+        "min_sigma": {
+          "type": "number",
+          "default": 0.0,
+          "description": "Native sampler parameter; see the pinned author source.",
+          "minimum": 0
+        }
+      },
+      "fixed_parameters": {},
+      "strategy": null,
+      "inputs": {
+        "composition": true,
+        "num_atoms": false,
+        "required_conditions": [
+          "pressure_GPa"
+        ],
+        "optional_conditions": [],
+        "units": {
+          "formation_energy_per_atom": "eV/atom",
+          "band_gap": "eV",
+          "e_above_hull": "eV/atom",
+          "pressure_GPa": "GPa",
+          "crystal_system": "author integer encoding 0..6"
+        }
+      },
+      "source": {
+        "license_file": "LICENSE",
+        "required_files": [
+          "cdvae/common/data_utils.py"
+        ]
+      },
+      "files": [
+        {
+          "path": "epoch=569-step=60420.ckpt",
+          "sha256": "1fbc710b9d883688e09e589482d3018f3325bd627308d4695dd0b0abc7d3fa9b",
+          "bytes": 47490828,
+          "role": "checkpoint",
+          "hash_provenance": "benchmark receipt / verified local bytes; not necessarily an author-published digest"
+        },
+        {
+          "path": "hparams.yaml",
+          "sha256": "26261f9402fe8a668b9e52b68344b2e56a5f87cddce1294b79668a53bd4f3f79",
+          "bytes": 8565,
+          "role": "configuration",
+          "hash_provenance": "benchmark receipt / verified local bytes; not necessarily an author-published digest"
+        },
+        {
+          "path": "lattice_scaler.pt",
+          "sha256": "789c51f0794291a06433ac7692aa5fdd428c806853c9a4f484e1d7fd4636822a",
+          "bytes": 1091,
+          "role": "configuration",
+          "hash_provenance": "benchmark receipt / verified local bytes; not necessarily an author-published digest"
+        },
+        {
+          "path": "prop_scalers.pt",
+          "sha256": "4f9b1bcf91c1de1be4bf7fef0f514a0b3f02ffed38ecf4b75755be3d34e21826",
+          "bytes": 1083,
+          "role": "configuration",
+          "hash_provenance": "benchmark receipt / verified local bytes; not necessarily an author-published digest"
+        }
+      ],
+      "data_files": [],
+      "data_assets": [],
+      "notes": [
+        "Adapter extracted from benchmark-tested inference code; this package revision has not yet had a new GPU smoke test.",
+        "MP20 pressure scaler maps 10 GPa to about 1e6; large extrapolation is not silently clipped."
+      ],
+      "validation": {
+        "upstream_adapter": "benchmark-tested",
+        "package_gpu_smoke": false
+      },
+      "aliases": [],
+      "download_status": "partial_or_manual",
+      "environment_profile": "legacy-cu121"
+    },
+    {
+      "id": "cond_mp60_calypso",
+      "family": "cond-CDVAE",
+      "task": "CSP",
+      "runnable": true,
+      "backend": "cond_pressure",
+      "native_model": "cond_mp60_calypso",
+      "variant": "MP20",
+      "checkpoint": "epoch=154-step=216845.ckpt",
+      "config": "hparams.yaml",
+      "batch_size": 32,
+      "parameters": {
+        "n_step_each": {
+          "type": "integer",
+          "default": 100,
+          "description": "Native sampler parameter; see the pinned author source.",
+          "minimum": 1
+        },
+        "step_lr": {
+          "type": "number",
+          "default": 0.0001,
+          "description": "Native sampler parameter; see the pinned author source.",
+          "exclusive_minimum": 0
+        },
+        "min_sigma": {
+          "type": "number",
+          "default": 0.0,
+          "description": "Native sampler parameter; see the pinned author source.",
+          "minimum": 0
+        }
+      },
+      "fixed_parameters": {},
+      "strategy": null,
+      "inputs": {
+        "composition": true,
+        "num_atoms": false,
+        "required_conditions": [
+          "pressure_GPa"
+        ],
+        "optional_conditions": [],
+        "units": {
+          "formation_energy_per_atom": "eV/atom",
+          "band_gap": "eV",
+          "e_above_hull": "eV/atom",
+          "pressure_GPa": "GPa",
+          "crystal_system": "author integer encoding 0..6"
+        }
+      },
+      "source": {
+        "license_file": "LICENSE",
+        "required_files": [
+          "cdvae/common/data_utils.py"
+        ]
+      },
+      "files": [
+        {
+          "path": "epoch=154-step=216845.ckpt",
+          "sha256": "2f8c27adb2268b2ce86a6f2976c6957c0a44b5fd1d7f4c8c345c9c71f5f271ea",
+          "bytes": 47491020,
+          "role": "checkpoint",
+          "hash_provenance": "benchmark receipt / verified local bytes; not necessarily an author-published digest"
+        },
+        {
+          "path": "hparams.yaml",
+          "sha256": "738034171848982daa0e8a43c9f96d668aa1f85fc7344ff12c5f9e5c4e23b9bb",
+          "bytes": 8604,
+          "role": "configuration",
+          "hash_provenance": "benchmark receipt / verified local bytes; not necessarily an author-published digest"
+        },
+        {
+          "path": "lattice_scaler.pt",
+          "sha256": "6c492d3bdd6dc1e7de56a559309015c53e71ab343c33c015fc45f2b6afa2efed",
+          "bytes": 1091,
+          "role": "configuration",
+          "hash_provenance": "benchmark receipt / verified local bytes; not necessarily an author-published digest"
+        },
+        {
+          "path": "prop_scalers.pt",
+          "sha256": "a71cc0829142bf828f6640b4453de28cb7fff0022d430d21b063a2d7718088e5",
+          "bytes": 1083,
+          "role": "configuration",
+          "hash_provenance": "benchmark receipt / verified local bytes; not necessarily an author-published digest"
+        }
+      ],
+      "data_files": [],
+      "data_assets": [],
+      "notes": [
+        "Adapter extracted from benchmark-tested inference code; this package revision has not yet had a new GPU smoke test.",
+        "MP20 pressure scaler maps 10 GPa to about 1e6; large extrapolation is not silently clipped."
+      ],
+      "validation": {
+        "upstream_adapter": "benchmark-tested",
+        "package_gpu_smoke": false
+      },
+      "aliases": [],
+      "download_status": "partial_or_manual",
+      "environment_profile": "legacy-cu121"
+    },
+    {
+      "id": "crysbfn_mp20",
+      "family": "CrysBFN",
+      "task": "CSP",
+      "runnable": true,
+      "backend": "classic_csp",
+      "native_model": "crysbfn_mp20",
+      "variant": "MP20",
+      "checkpoint": "ema_avgs=0.044-epoch=3500-step=371105.ckpt.ema_state_dict",
+      "config": "hparams.yaml",
+      "batch_size": 128,
+      "parameters": {
+        "sample_steps": {
+          "type": "integer",
+          "default": 10,
+          "description": "Native sampler parameter; see the pinned author source.",
+          "minimum": 1
+        },
+        "samp_acc_factor": {
+          "type": "number",
+          "default": 1.0,
+          "description": "Native sampler parameter; see the pinned author source.",
+          "minimum": 0
+        },
+        "strategy": {
+          "type": "string",
+          "default": "end_back",
+          "description": "Native sampler parameter; see the pinned author source.",
+          "choices": [
+            "end_back"
+          ]
+        }
+      },
+      "fixed_parameters": {},
+      "strategy": null,
+      "inputs": {
+        "composition": true,
+        "num_atoms": false,
+        "required_conditions": [],
+        "optional_conditions": [],
+        "units": {
+          "formation_energy_per_atom": "eV/atom",
+          "band_gap": "eV",
+          "e_above_hull": "eV/atom",
+          "pressure_GPa": "GPa",
+          "crystal_system": "author integer encoding 0..6"
+        }
+      },
+      "source": {
+        "repository": "https://github.com/wu-han-lin/CrysBFN",
+        "revision": "e94bc87945e348fff06862164d4fa222d7f2877a",
+        "archive_url": "https://codeload.github.com/wu-han-lin/CrysBFN/zip/e94bc87945e348fff06862164d4fa222d7f2877a",
+        "license_file": null,
+        "required_files": [
+          "crysbfn/common/data_utils.py"
+        ]
+      },
+      "files": [
+        {
+          "path": "ema_avgs=0.044-epoch=3500-step=371105.ckpt.ema_state_dict",
+          "sha256": "5da7471589178737bb16fda8b64120d825761f8a6a4646785835b3e879d2885a",
+          "bytes": 49104278,
+          "role": "checkpoint",
+          "hash_provenance": "benchmark receipt / verified local bytes; not necessarily an author-published digest"
+        },
+        {
+          "path": "hparams.yaml",
+          "sha256": "bf82040a9358298721e9be724ce34105ca1c87944972936a4cf4c18724f53b6f",
+          "bytes": 6366,
+          "role": "configuration",
+          "hash_provenance": "benchmark receipt / verified local bytes; not necessarily an author-published digest"
+        }
+      ],
+      "data_files": [],
+      "data_assets": [],
+      "notes": [
+        "Adapter extracted from benchmark-tested inference code; this package revision has not yet had a new GPU smoke test."
+      ],
+      "validation": {
+        "upstream_adapter": "benchmark-tested",
+        "package_gpu_smoke": false
+      },
+      "aliases": [],
+      "download_status": "partial_or_manual",
+      "environment_profile": "legacy-cu121"
+    },
+    {
+      "id": "crystalflow",
+      "family": "CrystalFlow",
+      "task": "CSP",
+      "runnable": true,
+      "backend": "hydra_csp",
+      "native_model": "crystalflow",
+      "variant": "MP20",
+      "checkpoint": "epoch=2462-step=261078.ckpt",
+      "config": "hparams.yaml",
+      "batch_size": 128,
+      "parameters": {
+        "N": {
+          "type": "integer",
+          "default": 100,
+          "description": "Native sampler parameter; see the pinned author source.",
+          "minimum": 1
+        },
+        "step_lr": {
+          "type": "number",
+          "default": 0.01,
+          "description": "Native sampler parameter; see the pinned author source.",
+          "exclusive_minimum": 0
+        },
+        "anneal_coords": {
+          "type": "boolean",
+          "default": true,
+          "description": "Native sampler parameter; see the pinned author source."
+        },
+        "anneal_slope": {
+          "type": "number",
+          "default": 5.0,
+          "description": "Native sampler parameter; see the pinned author source.",
+          "minimum": 0
+        },
+        "anneal_offset": {
+          "type": "number",
+          "default": 0.0,
+          "description": "Native sampler parameter; see the pinned author source.",
+          "minimum": 0
+        },
+        "anneal_lattice": {
+          "type": "boolean",
+          "default": false,
+          "description": "Native sampler parameter; see the pinned author source."
+        }
+      },
+      "fixed_parameters": {},
+      "strategy": null,
+      "inputs": {
+        "composition": true,
+        "num_atoms": false,
+        "required_conditions": [],
+        "optional_conditions": [],
+        "units": {
+          "formation_energy_per_atom": "eV/atom",
+          "band_gap": "eV",
+          "e_above_hull": "eV/atom",
+          "pressure_GPa": "GPa",
+          "crystal_system": "author integer encoding 0..6"
+        }
+      },
+      "source": {
+        "repository": "https://github.com/ixsluo/CrystalFlow",
+        "revision": "d77d6d0ac870d9bab5245276e9b60e569a6b50d8",
+        "archive_url": "https://codeload.github.com/ixsluo/CrystalFlow/zip/d77d6d0ac870d9bab5245276e9b60e569a6b50d8",
+        "license_file": "LICENSE",
+        "required_files": [
+          "diffcsp/common/data_utils.py"
+        ]
+      },
+      "files": [
+        {
+          "path": "epoch=2462-step=261078.ckpt",
+          "sha256": "b08366eb04d47698da7ea09dbccb1c4a1304a4c3f506fdc1d8c294910ade6dc2",
+          "bytes": 226249798,
+          "role": "checkpoint",
+          "hash_provenance": "benchmark receipt / verified local bytes; not necessarily an author-published digest",
+          "bundle": {
+            "url": "https://github.com/ixsluo/CrystalFlow/releases/download/v1.0.0-alpha.1/ckpt-v1.0.0.zip",
+            "sha256": "e0fa32e383d46f8d051859d90e3a11313970cabca2b0688ac9d4ed6e0156d728",
+            "bytes": 882862517,
+            "member_suffix": "CSP-mp-20/epoch=2462-step=261078.ckpt"
+          }
+        },
+        {
+          "path": "hparams.yaml",
+          "sha256": "1be9aa0c4d1bde9caf5ed8d76f4ff3760c667ba2bfa29d6c5d6bba01c3bc0a1b",
+          "bytes": 4691,
+          "role": "configuration",
+          "hash_provenance": "benchmark receipt / verified local bytes; not necessarily an author-published digest",
+          "bundle": {
+            "url": "https://github.com/ixsluo/CrystalFlow/releases/download/v1.0.0-alpha.1/ckpt-v1.0.0.zip",
+            "sha256": "e0fa32e383d46f8d051859d90e3a11313970cabca2b0688ac9d4ed6e0156d728",
+            "bytes": 882862517,
+            "member_suffix": "CSP-mp-20/hparams.yaml"
+          }
+        }
+      ],
+      "data_files": [],
+      "data_assets": [],
+      "notes": [
+        "Adapter extracted from benchmark-tested inference code; this package revision has not yet had a new GPU smoke test."
+      ],
+      "validation": {
+        "upstream_adapter": "benchmark-tested",
+        "package_gpu_smoke": false
+      },
+      "aliases": [],
+      "download_status": "automatic",
+      "environment_profile": "legacy-cu121"
+    },
+    {
+      "id": "crystalformer",
+      "family": "CrystalFormer",
+      "task": "CSP",
+      "runnable": true,
+      "backend": "extension_csp",
+      "native_model": "crystalformer",
+      "variant": "Alex20s",
+      "checkpoint": "epoch_046000.pkl",
+      "config": null,
+      "batch_size": 20,
+      "parameters": {
+        "temperature": {
+          "type": "number",
+          "default": 1.0,
+          "description": "Native sampler parameter; see the pinned author source.",
+          "exclusive_minimum": 0
+        },
+        "top_p": {
+          "type": "number",
+          "default": 1.0,
+          "description": "Native sampler parameter; see the pinned author source.",
+          "minimum": 0,
+          "maximum": 1,
+          "exclusive_minimum": 0
+        },
+        "top_K_spacegroups": {
+          "type": "integer",
+          "default": 40,
+          "description": "Native sampler parameter; see the pinned author source.",
+          "minimum": 1
+        }
+      },
+      "fixed_parameters": {},
+      "strategy": null,
+      "inputs": {
+        "composition": true,
+        "num_atoms": false,
+        "required_conditions": [],
+        "optional_conditions": [],
+        "units": {
+          "formation_energy_per_atom": "eV/atom",
+          "band_gap": "eV",
+          "e_above_hull": "eV/atom",
+          "pressure_GPa": "GPa",
+          "crystal_system": "author integer encoding 0..6"
+        }
+      },
+      "source": {
+        "license_file": "LICENSE",
+        "required_files": [
+          "crystalformer/src/transformer.py"
+        ]
+      },
+      "files": [
+        {
+          "path": "epoch_046000.pkl",
+          "sha256": "df1e7051df836d26f45a93fd7f21069a183777317f318001b55f8df20805d177",
+          "bytes": 166086618,
+          "role": "checkpoint",
+          "url": "https://huggingface.co/zdcao/CrystalFormer/resolve/main/alex20s/csp/epoch_046000.pkl",
+          "hash_provenance": "benchmark receipt / verified local bytes; not necessarily an author-published digest"
+        }
+      ],
+      "data_files": [],
+      "data_assets": [],
+      "notes": [
+        "Adapter extracted from benchmark-tested inference code; this package revision has not yet had a new GPU smoke test.",
+        "Native model receives a reduced formula and may return an equivalent formula in a different cell size."
+      ],
+      "validation": {
+        "upstream_adapter": "benchmark-tested",
+        "package_gpu_smoke": false
+      },
+      "aliases": [],
+      "download_status": "partial_or_manual",
+      "environment_profile": "modern-cu126"
+    },
+    {
+      "id": "crystalite_mp20",
+      "family": "Crystalite",
+      "task": "CSP",
+      "runnable": true,
+      "backend": "classic_csp",
+      "native_model": "crystalite_mp20",
+      "variant": "MP20",
+      "checkpoint": "csp_mp20_best.pt",
+      "config": null,
+      "batch_size": 32,
+      "parameters": {
+        "num_steps": {
+          "type": "integer",
+          "default": 400,
+          "description": "Native sampler parameter; see the pinned author source.",
+          "minimum": 1
+        },
+        "rho": {
+          "type": "number",
+          "default": 7.0,
+          "description": "Native sampler parameter; see the pinned author source.",
+          "exclusive_minimum": 0
+        },
+        "S_churn": {
+          "type": "number",
+          "default": 30.0,
+          "description": "Native sampler parameter; see the pinned author source.",
+          "minimum": 0
+        },
+        "S_min": {
+          "type": "number",
+          "default": 0.0,
+          "description": "Native sampler parameter; see the pinned author source.",
+          "minimum": 0
+        },
+        "S_max": {
+          "type": "number",
+          "default": 999.0,
+          "description": "Native sampler parameter; see the pinned author source.",
+          "minimum": 0
+        },
+        "S_noise": {
+          "type": "number",
+          "default": 1.003,
+          "description": "Native sampler parameter; see the pinned author source.",
+          "exclusive_minimum": 0
+        },
+        "aa_frac_max_scale": {
+          "type": "number",
+          "default": 0.0,
+          "description": "Native sampler parameter; see the pinned author source.",
+          "minimum": 0
+        },
+        "aa_rho_types": {
+          "type": "number",
+          "default": 0.0,
+          "description": "Native sampler parameter; see the pinned author source.",
+          "minimum": 0
+        },
+        "aa_rho_coords": {
+          "type": "number",
+          "default": 4.0,
+          "description": "Native sampler parameter; see the pinned author source.",
+          "minimum": 0
+        },
+        "aa_rho_lattice": {
+          "type": "number",
+          "default": 4.0,
+          "description": "Native sampler parameter; see the pinned author source.",
+          "minimum": 0
+        }
+      },
+      "fixed_parameters": {},
+      "strategy": null,
+      "inputs": {
+        "composition": true,
+        "num_atoms": false,
+        "required_conditions": [],
+        "optional_conditions": [],
+        "units": {
+          "formation_energy_per_atom": "eV/atom",
+          "band_gap": "eV",
+          "e_above_hull": "eV/atom",
+          "pressure_GPa": "GPa",
+          "crystal_system": "author integer encoding 0..6"
+        }
+      },
+      "source": {
+        "repository": "https://github.com/joshrosie/crystalite",
+        "revision": "7a51c612038927a999115c9bbae95baf9bdfde87",
+        "archive_url": "https://codeload.github.com/joshrosie/crystalite/zip/7a51c612038927a999115c9bbae95baf9bdfde87",
+        "license_file": null,
+        "required_files": [
+          "src/eval_crystalite_ckpt.py"
+        ]
+      },
+      "files": [
+        {
+          "path": "csp_mp20_best.pt",
+          "sha256": "5cf243d4aeb1b0bb9ad9d43f21c412560a464abe6dd91836fdcc2ef92a547cd0",
+          "bytes": 2160571965,
+          "role": "checkpoint",
+          "url": "https://huggingface.co/datasets/joshrosie/crystalite-datasets/resolve/main/csp_mp20_best.pt",
+          "hash_provenance": "benchmark receipt / verified local bytes; not necessarily an author-published digest"
+        }
+      ],
+      "data_files": [],
+      "data_assets": [],
+      "notes": [
+        "Adapter extracted from benchmark-tested inference code; this package revision has not yet had a new GPU smoke test."
+      ],
+      "validation": {
+        "upstream_adapter": "benchmark-tested",
+        "package_gpu_smoke": false
+      },
+      "aliases": [],
+      "download_status": "automatic",
+      "environment_profile": "modern-cu126"
+    },
+    {
+      "id": "crystalite_mpts52",
+      "family": "Crystalite",
+      "task": "CSP",
+      "runnable": true,
+      "backend": "classic_csp",
+      "native_model": "crystalite_mpts52",
+      "variant": "MPTS52",
+      "checkpoint": "csp_mpts52_best.pt",
+      "config": null,
+      "batch_size": 32,
+      "parameters": {
+        "num_steps": {
+          "type": "integer",
+          "default": 400,
+          "description": "Native sampler parameter; see the pinned author source.",
+          "minimum": 1
+        },
+        "rho": {
+          "type": "number",
+          "default": 7.0,
+          "description": "Native sampler parameter; see the pinned author source.",
+          "exclusive_minimum": 0
+        },
+        "S_churn": {
+          "type": "number",
+          "default": 30.0,
+          "description": "Native sampler parameter; see the pinned author source.",
+          "minimum": 0
+        },
+        "S_min": {
+          "type": "number",
+          "default": 0.0,
+          "description": "Native sampler parameter; see the pinned author source.",
+          "minimum": 0
+        },
+        "S_max": {
+          "type": "number",
+          "default": 999.0,
+          "description": "Native sampler parameter; see the pinned author source.",
+          "minimum": 0
+        },
+        "S_noise": {
+          "type": "number",
+          "default": 1.003,
+          "description": "Native sampler parameter; see the pinned author source.",
+          "exclusive_minimum": 0
+        },
+        "aa_frac_max_scale": {
+          "type": "number",
+          "default": 0.0,
+          "description": "Native sampler parameter; see the pinned author source.",
+          "minimum": 0
+        },
+        "aa_rho_types": {
+          "type": "number",
+          "default": 0.0,
+          "description": "Native sampler parameter; see the pinned author source.",
+          "minimum": 0
+        },
+        "aa_rho_coords": {
+          "type": "number",
+          "default": 4.0,
+          "description": "Native sampler parameter; see the pinned author source.",
+          "minimum": 0
+        },
+        "aa_rho_lattice": {
+          "type": "number",
+          "default": 4.0,
+          "description": "Native sampler parameter; see the pinned author source.",
+          "minimum": 0
+        }
+      },
+      "fixed_parameters": {},
+      "strategy": null,
+      "inputs": {
+        "composition": true,
+        "num_atoms": false,
+        "required_conditions": [],
+        "optional_conditions": [],
+        "units": {
+          "formation_energy_per_atom": "eV/atom",
+          "band_gap": "eV",
+          "e_above_hull": "eV/atom",
+          "pressure_GPa": "GPa",
+          "crystal_system": "author integer encoding 0..6"
+        }
+      },
+      "source": {
+        "repository": "https://github.com/joshrosie/crystalite",
+        "revision": "7a51c612038927a999115c9bbae95baf9bdfde87",
+        "archive_url": "https://codeload.github.com/joshrosie/crystalite/zip/7a51c612038927a999115c9bbae95baf9bdfde87",
+        "license_file": null,
+        "required_files": [
+          "src/eval_crystalite_ckpt.py"
+        ]
+      },
+      "files": [
+        {
+          "path": "csp_mpts52_best.pt",
+          "sha256": "44ed4331d7bcb2fa3a1cc5fb0e480ee543980f9a6b19051d7341ea7a80f4b1c8",
+          "bytes": 2160561775,
+          "role": "checkpoint",
+          "url": "https://huggingface.co/datasets/joshrosie/crystalite-datasets/resolve/main/csp_mpts52_best.pt",
+          "hash_provenance": "benchmark receipt / verified local bytes; not necessarily an author-published digest"
+        }
+      ],
+      "data_files": [],
+      "data_assets": [],
+      "notes": [
+        "Adapter extracted from benchmark-tested inference code; this package revision has not yet had a new GPU smoke test."
+      ],
+      "validation": {
+        "upstream_adapter": "benchmark-tested",
+        "package_gpu_smoke": false
+      },
+      "aliases": [],
+      "download_status": "automatic",
+      "environment_profile": "modern-cu126"
+    },
+    {
+      "id": "crystallm",
+      "family": "CrystaLLM",
+      "task": "CSP",
+      "runnable": true,
+      "backend": "extension_csp",
+      "native_model": "crystallm",
+      "variant": "MP20",
+      "checkpoint": "ckpt.pt",
+      "config": null,
+      "batch_size": 20,
+      "parameters": {
+        "temperature": {
+          "type": "number",
+          "default": 1.0,
+          "description": "Native sampler parameter; see the pinned author source.",
+          "exclusive_minimum": 0
+        },
+        "top_k": {
+          "type": "integer",
+          "default": 10,
+          "description": "Native sampler parameter; see the pinned author source.",
+          "minimum": 1
+        },
+        "max_new_tokens": {
+          "type": "integer",
+          "default": 3000,
+          "description": "Native sampler parameter; see the pinned author source.",
+          "minimum": 1
+        }
+      },
+      "fixed_parameters": {},
+      "strategy": null,
+      "inputs": {
+        "composition": true,
+        "num_atoms": false,
+        "required_conditions": [],
+        "optional_conditions": [],
+        "units": {
+          "formation_energy_per_atom": "eV/atom",
+          "band_gap": "eV",
+          "e_above_hull": "eV/atom",
+          "pressure_GPa": "GPa",
+          "crystal_system": "author integer encoding 0..6"
+        }
+      },
+      "source": {
+        "repository": "https://github.com/lantunes/CrystaLLM",
+        "revision": "8e81a86f9e064f219f09312f29ecbfc867211784",
+        "archive_url": "https://codeload.github.com/lantunes/CrystaLLM/zip/8e81a86f9e064f219f09312f29ecbfc867211784",
+        "license_file": null,
+        "required_files": [
+          "crystallm/_model.py"
+        ]
+      },
+      "files": [
+        {
+          "path": "ckpt.pt",
+          "sha256": "8f9d7eed7c100ebe25a1e1c3e4d3e820781f18254cc5de91d79372bee2ddde19",
+          "bytes": 310722362,
+          "role": "checkpoint",
+          "hash_provenance": "benchmark receipt / verified local bytes; not necessarily an author-published digest"
+        }
+      ],
+      "data_files": [],
+      "data_assets": [],
+      "notes": [
+        "Adapter extracted from benchmark-tested inference code; this package revision has not yet had a new GPU smoke test."
+      ],
+      "validation": {
+        "upstream_adapter": "benchmark-tested",
+        "package_gpu_smoke": false
+      },
+      "aliases": [],
+      "download_status": "partial_or_manual",
+      "environment_profile": "legacy-cu121"
+    },
+    {
+      "id": "dao_mp20",
+      "family": "DAO-G",
+      "task": "CSP",
+      "runnable": true,
+      "backend": "classic_csp",
+      "native_model": "dao_mp20",
+      "variant": "MP20",
+      "checkpoint": "last.ckpt",
+      "config": "hparams.yaml",
+      "batch_size": 64,
+      "parameters": {
+        "step_lr": {
+          "type": "number",
+          "default": 1e-05,
+          "description": "Native sampler parameter; see the pinned author source.",
+          "exclusive_minimum": 0
+        },
+        "aug": {
+          "type": "number",
+          "default": 1.0,
+          "description": "Native sampler parameter; see the pinned author source.",
+          "minimum": 0
+        }
+      },
+      "fixed_parameters": {
+        "energy_guidance": false
+      },
+      "strategy": null,
+      "inputs": {
+        "composition": true,
+        "num_atoms": false,
+        "required_conditions": [],
+        "optional_conditions": [],
+        "units": {
+          "formation_energy_per_atom": "eV/atom",
+          "band_gap": "eV",
+          "e_above_hull": "eV/atom",
+          "pressure_GPa": "GPa",
+          "crystal_system": "author integer encoding 0..6"
+        }
+      },
+      "source": {
+        "repository": "https://github.com/GLAD-RUC/DAO",
+        "revision": "2378793d1155f78ad5893904eba5d3d767044578",
+        "archive_url": "https://codeload.github.com/GLAD-RUC/DAO/zip/2378793d1155f78ad5893904eba5d3d767044578",
+        "license_file": null,
+        "required_files": [
+          "dao/pl_modules/FTModels.py"
+        ]
+      },
+      "files": [
+        {
+          "path": "last.ckpt",
+          "sha256": "a62bd1496546852aac90f8d05723d0e75af9f13651df27486849449cb3b1d2f4",
+          "bytes": 304331225,
+          "role": "checkpoint",
+          "hash_provenance": "benchmark receipt / verified local bytes; not necessarily an author-published digest"
+        },
+        {
+          "path": "hparams.yaml",
+          "sha256": "a50f46cbed5e1796b44edf33d12c1b193a65c345eea1c22879bc482995b50274",
+          "bytes": 4879,
+          "role": "configuration",
+          "hash_provenance": "benchmark receipt / verified local bytes; not necessarily an author-published digest"
+        }
+      ],
+      "data_files": [],
+      "data_assets": [],
+      "notes": [
+        "Adapter extracted from benchmark-tested inference code; this package revision has not yet had a new GPU smoke test."
+      ],
+      "validation": {
+        "upstream_adapter": "benchmark-tested",
+        "package_gpu_smoke": false
+      },
+      "aliases": [],
+      "download_status": "partial_or_manual",
+      "environment_profile": "legacy-cu121"
+    },
+    {
+      "id": "dao_mp20_guided",
+      "family": "DAO-G",
+      "task": "CSP",
+      "runnable": true,
+      "backend": "dao_guided",
+      "native_model": "dao_mp20_guided",
+      "variant": "MP20 + dao_p",
+      "checkpoint": "finetune_mp_20/last.ckpt",
+      "config": "finetune_mp_20/hparams.yaml",
+      "batch_size": 16,
+      "parameters": {
+        "step_lr": {
+          "type": "number",
+          "default": 1e-05,
+          "description": "Native sampler parameter; see the pinned author source.",
+          "exclusive_minimum": 0
+        },
+        "aug": {
+          "type": "number",
+          "default": 20.0,
+          "description": "Native sampler parameter; see the pinned author source.",
+          "minimum": 0
+        }
+      },
+      "fixed_parameters": {
+        "energy_guidance": true
+      },
+      "strategy": null,
+      "inputs": {
+        "composition": true,
+        "num_atoms": false,
+        "required_conditions": [],
+        "optional_conditions": [],
+        "units": {
+          "formation_energy_per_atom": "eV/atom",
+          "band_gap": "eV",
+          "e_above_hull": "eV/atom",
+          "pressure_GPa": "GPa",
+          "crystal_system": "author integer encoding 0..6"
+        }
+      },
+      "source": {
+        "repository": "https://github.com/GLAD-RUC/DAO",
+        "revision": "2378793d1155f78ad5893904eba5d3d767044578",
+        "archive_url": "https://codeload.github.com/GLAD-RUC/DAO/zip/2378793d1155f78ad5893904eba5d3d767044578",
+        "license_file": null,
+        "required_files": [
+          "dao/pl_modules/FTModels.py",
+          "dao/pl_modules/PTModels.py"
+        ]
+      },
+      "files": [
+        {
+          "path": "finetune_mp_20/last.ckpt",
+          "sha256": "a62bd1496546852aac90f8d05723d0e75af9f13651df27486849449cb3b1d2f4",
+          "bytes": 304331225,
+          "role": "checkpoint",
+          "hash_provenance": "benchmark receipt / verified local bytes; not necessarily an author-published digest"
+        },
+        {
+          "path": "finetune_mp_20/hparams.yaml",
+          "sha256": "a50f46cbed5e1796b44edf33d12c1b193a65c345eea1c22879bc482995b50274",
+          "bytes": 4879,
+          "role": "configuration",
+          "hash_provenance": "benchmark receipt / verified local bytes; not necessarily an author-published digest"
+        },
+        {
+          "path": "dao_p/last.ckpt",
+          "bytes": 305518537,
+          "sha256": "f6d57e1e4c2f2680fd42d2bd75a39a14acb4e4eb5a83f77540fa0ca341a09ebb",
+          "role": "energy_guider_checkpoint",
+          "hash_provenance": "DAO-P project import receipt"
+        }
+      ],
+      "data_files": [],
+      "data_assets": [],
+      "notes": [
+        "Native DAO-G + DAO-P gradients. The guider predicts energy internally from the sampled structure.",
+        "Pass the shared DAO-G bundle root containing both the finetune and guider directories.",
+        "DAO-P checkpoint is a manual asset. Package GPU smoke pending."
+      ],
+      "validation": {
+        "upstream_adapter": "benchmark-tested",
+        "package_gpu_smoke": false
+      },
+      "aliases": [],
+      "download_status": "partial_or_manual",
+      "environment_profile": "legacy-cu121",
+      "energy_checkpoint": "dao_p/last.ckpt"
+    },
+    {
+      "id": "dao_mp20_guided_dedup",
+      "family": "DAO-G",
+      "task": "CSP",
+      "runnable": true,
+      "backend": "dao_guided",
+      "native_model": "dao_mp20_guided_dedup",
+      "variant": "MP20 + dao_p_dedup",
+      "checkpoint": "finetune_mp_20/last.ckpt",
+      "config": "finetune_mp_20/hparams.yaml",
+      "batch_size": 16,
+      "parameters": {
+        "step_lr": {
+          "type": "number",
+          "default": 1e-05,
+          "description": "Native sampler parameter; see the pinned author source.",
+          "exclusive_minimum": 0
+        },
+        "aug": {
+          "type": "number",
+          "default": 20.0,
+          "description": "Native sampler parameter; see the pinned author source.",
+          "minimum": 0
+        }
+      },
+      "fixed_parameters": {
+        "energy_guidance": true
+      },
+      "strategy": null,
+      "inputs": {
+        "composition": true,
+        "num_atoms": false,
+        "required_conditions": [],
+        "optional_conditions": [],
+        "units": {
+          "formation_energy_per_atom": "eV/atom",
+          "band_gap": "eV",
+          "e_above_hull": "eV/atom",
+          "pressure_GPa": "GPa",
+          "crystal_system": "author integer encoding 0..6"
+        }
+      },
+      "source": {
+        "repository": "https://github.com/GLAD-RUC/DAO",
+        "revision": "2378793d1155f78ad5893904eba5d3d767044578",
+        "archive_url": "https://codeload.github.com/GLAD-RUC/DAO/zip/2378793d1155f78ad5893904eba5d3d767044578",
+        "license_file": null,
+        "required_files": [
+          "dao/pl_modules/FTModels.py",
+          "dao/pl_modules/PTModels.py"
+        ]
+      },
+      "files": [
+        {
+          "path": "finetune_mp_20/last.ckpt",
+          "sha256": "a62bd1496546852aac90f8d05723d0e75af9f13651df27486849449cb3b1d2f4",
+          "bytes": 304331225,
+          "role": "checkpoint",
+          "hash_provenance": "benchmark receipt / verified local bytes; not necessarily an author-published digest"
+        },
+        {
+          "path": "finetune_mp_20/hparams.yaml",
+          "sha256": "a50f46cbed5e1796b44edf33d12c1b193a65c345eea1c22879bc482995b50274",
+          "bytes": 4879,
+          "role": "configuration",
+          "hash_provenance": "benchmark receipt / verified local bytes; not necessarily an author-published digest"
+        },
+        {
+          "path": "dao_p_dedup/last.ckpt",
+          "bytes": 305517705,
+          "sha256": "ba53a98f5c1d274d07eed60b79470b71449f1d8485210c1cb0ed6ce9265ac444",
+          "role": "energy_guider_checkpoint",
+          "hash_provenance": "DAO-P project import receipt"
+        }
+      ],
+      "data_files": [],
+      "data_assets": [],
+      "notes": [
+        "Native DAO-G + DAO-P gradients. The guider predicts energy internally from the sampled structure.",
+        "Pass the shared DAO-G bundle root containing both the finetune and guider directories.",
+        "DAO-P checkpoint is a manual asset. Package GPU smoke pending."
+      ],
+      "validation": {
+        "upstream_adapter": "benchmark-tested",
+        "package_gpu_smoke": false
+      },
+      "aliases": [],
+      "download_status": "partial_or_manual",
+      "environment_profile": "legacy-cu121",
+      "energy_checkpoint": "dao_p_dedup/last.ckpt"
+    },
+    {
+      "id": "dao_mpts52",
+      "family": "DAO-G",
+      "task": "CSP",
+      "runnable": true,
+      "backend": "classic_csp",
+      "native_model": "dao_mpts52",
+      "variant": "MPTS52",
+      "checkpoint": "last.ckpt",
+      "config": "hparams.yaml",
+      "batch_size": 64,
+      "parameters": {
+        "step_lr": {
+          "type": "number",
+          "default": 1e-05,
+          "description": "Native sampler parameter; see the pinned author source.",
+          "exclusive_minimum": 0
+        },
+        "aug": {
+          "type": "number",
+          "default": 1.0,
+          "description": "Native sampler parameter; see the pinned author source.",
+          "minimum": 0
+        }
+      },
+      "fixed_parameters": {
+        "energy_guidance": false
+      },
+      "strategy": null,
+      "inputs": {
+        "composition": true,
+        "num_atoms": false,
+        "required_conditions": [],
+        "optional_conditions": [],
+        "units": {
+          "formation_energy_per_atom": "eV/atom",
+          "band_gap": "eV",
+          "e_above_hull": "eV/atom",
+          "pressure_GPa": "GPa",
+          "crystal_system": "author integer encoding 0..6"
+        }
+      },
+      "source": {
+        "repository": "https://github.com/GLAD-RUC/DAO",
+        "revision": "2378793d1155f78ad5893904eba5d3d767044578",
+        "archive_url": "https://codeload.github.com/GLAD-RUC/DAO/zip/2378793d1155f78ad5893904eba5d3d767044578",
+        "license_file": null,
+        "required_files": [
+          "dao/pl_modules/FTModels.py"
+        ]
+      },
+      "files": [
+        {
+          "path": "last.ckpt",
+          "sha256": "b699d3363be65a34aa0fc3ce5056c203d11887af6b47cab0bec5e1860714e976",
+          "bytes": 304331097,
+          "role": "checkpoint",
+          "hash_provenance": "benchmark receipt / verified local bytes; not necessarily an author-published digest"
+        },
+        {
+          "path": "hparams.yaml",
+          "sha256": "b0f6e1b88e65430eb312b91b4496a785bd93b2ce83e569003b4da72481c55a77",
+          "bytes": 4881,
+          "role": "configuration",
+          "hash_provenance": "benchmark receipt / verified local bytes; not necessarily an author-published digest"
+        }
+      ],
+      "data_files": [],
+      "data_assets": [],
+      "notes": [
+        "Adapter extracted from benchmark-tested inference code; this package revision has not yet had a new GPU smoke test."
+      ],
+      "validation": {
+        "upstream_adapter": "benchmark-tested",
+        "package_gpu_smoke": false
+      },
+      "aliases": [],
+      "download_status": "partial_or_manual",
+      "environment_profile": "legacy-cu121"
+    },
+    {
+      "id": "dao_mpts52_guided",
+      "family": "DAO-G",
+      "task": "CSP",
+      "runnable": true,
+      "backend": "dao_guided",
+      "native_model": "dao_mpts52_guided",
+      "variant": "MPTS52 + dao_p",
+      "checkpoint": "finetune_mpts_52/last.ckpt",
+      "config": "finetune_mpts_52/hparams.yaml",
+      "batch_size": 16,
+      "parameters": {
+        "step_lr": {
+          "type": "number",
+          "default": 1e-05,
+          "description": "Native sampler parameter; see the pinned author source.",
+          "exclusive_minimum": 0
+        },
+        "aug": {
+          "type": "number",
+          "default": 20.0,
+          "description": "Native sampler parameter; see the pinned author source.",
+          "minimum": 0
+        }
+      },
+      "fixed_parameters": {
+        "energy_guidance": true
+      },
+      "strategy": null,
+      "inputs": {
+        "composition": true,
+        "num_atoms": false,
+        "required_conditions": [],
+        "optional_conditions": [],
+        "units": {
+          "formation_energy_per_atom": "eV/atom",
+          "band_gap": "eV",
+          "e_above_hull": "eV/atom",
+          "pressure_GPa": "GPa",
+          "crystal_system": "author integer encoding 0..6"
+        }
+      },
+      "source": {
+        "repository": "https://github.com/GLAD-RUC/DAO",
+        "revision": "2378793d1155f78ad5893904eba5d3d767044578",
+        "archive_url": "https://codeload.github.com/GLAD-RUC/DAO/zip/2378793d1155f78ad5893904eba5d3d767044578",
+        "license_file": null,
+        "required_files": [
+          "dao/pl_modules/FTModels.py",
+          "dao/pl_modules/PTModels.py"
+        ]
+      },
+      "files": [
+        {
+          "path": "finetune_mpts_52/last.ckpt",
+          "sha256": "b699d3363be65a34aa0fc3ce5056c203d11887af6b47cab0bec5e1860714e976",
+          "bytes": 304331097,
+          "role": "checkpoint",
+          "hash_provenance": "benchmark receipt / verified local bytes; not necessarily an author-published digest"
+        },
+        {
+          "path": "finetune_mpts_52/hparams.yaml",
+          "sha256": "b0f6e1b88e65430eb312b91b4496a785bd93b2ce83e569003b4da72481c55a77",
+          "bytes": 4881,
+          "role": "configuration",
+          "hash_provenance": "benchmark receipt / verified local bytes; not necessarily an author-published digest"
+        },
+        {
+          "path": "dao_p/last.ckpt",
+          "bytes": 305518537,
+          "sha256": "f6d57e1e4c2f2680fd42d2bd75a39a14acb4e4eb5a83f77540fa0ca341a09ebb",
+          "role": "energy_guider_checkpoint",
+          "hash_provenance": "DAO-P project import receipt"
+        }
+      ],
+      "data_files": [],
+      "data_assets": [],
+      "notes": [
+        "Native DAO-G + DAO-P gradients. The guider predicts energy internally from the sampled structure.",
+        "Pass the shared DAO-G bundle root containing both the finetune and guider directories.",
+        "DAO-P checkpoint is a manual asset. Package GPU smoke pending."
+      ],
+      "validation": {
+        "upstream_adapter": "benchmark-tested",
+        "package_gpu_smoke": false
+      },
+      "aliases": [],
+      "download_status": "partial_or_manual",
+      "environment_profile": "legacy-cu121",
+      "energy_checkpoint": "dao_p/last.ckpt"
+    },
+    {
+      "id": "dao_mpts52_guided_dedup",
+      "family": "DAO-G",
+      "task": "CSP",
+      "runnable": true,
+      "backend": "dao_guided",
+      "native_model": "dao_mpts52_guided_dedup",
+      "variant": "MPTS52 + dao_p_dedup",
+      "checkpoint": "finetune_mpts_52/last.ckpt",
+      "config": "finetune_mpts_52/hparams.yaml",
+      "batch_size": 16,
+      "parameters": {
+        "step_lr": {
+          "type": "number",
+          "default": 1e-05,
+          "description": "Native sampler parameter; see the pinned author source.",
+          "exclusive_minimum": 0
+        },
+        "aug": {
+          "type": "number",
+          "default": 20.0,
+          "description": "Native sampler parameter; see the pinned author source.",
+          "minimum": 0
+        }
+      },
+      "fixed_parameters": {
+        "energy_guidance": true
+      },
+      "strategy": null,
+      "inputs": {
+        "composition": true,
+        "num_atoms": false,
+        "required_conditions": [],
+        "optional_conditions": [],
+        "units": {
+          "formation_energy_per_atom": "eV/atom",
+          "band_gap": "eV",
+          "e_above_hull": "eV/atom",
+          "pressure_GPa": "GPa",
+          "crystal_system": "author integer encoding 0..6"
+        }
+      },
+      "source": {
+        "repository": "https://github.com/GLAD-RUC/DAO",
+        "revision": "2378793d1155f78ad5893904eba5d3d767044578",
+        "archive_url": "https://codeload.github.com/GLAD-RUC/DAO/zip/2378793d1155f78ad5893904eba5d3d767044578",
+        "license_file": null,
+        "required_files": [
+          "dao/pl_modules/FTModels.py",
+          "dao/pl_modules/PTModels.py"
+        ]
+      },
+      "files": [
+        {
+          "path": "finetune_mpts_52/last.ckpt",
+          "sha256": "b699d3363be65a34aa0fc3ce5056c203d11887af6b47cab0bec5e1860714e976",
+          "bytes": 304331097,
+          "role": "checkpoint",
+          "hash_provenance": "benchmark receipt / verified local bytes; not necessarily an author-published digest"
+        },
+        {
+          "path": "finetune_mpts_52/hparams.yaml",
+          "sha256": "b0f6e1b88e65430eb312b91b4496a785bd93b2ce83e569003b4da72481c55a77",
+          "bytes": 4881,
+          "role": "configuration",
+          "hash_provenance": "benchmark receipt / verified local bytes; not necessarily an author-published digest"
+        },
+        {
+          "path": "dao_p_dedup/last.ckpt",
+          "bytes": 305517705,
+          "sha256": "ba53a98f5c1d274d07eed60b79470b71449f1d8485210c1cb0ed6ce9265ac444",
+          "role": "energy_guider_checkpoint",
+          "hash_provenance": "DAO-P project import receipt"
+        }
+      ],
+      "data_files": [],
+      "data_assets": [],
+      "notes": [
+        "Native DAO-G + DAO-P gradients. The guider predicts energy internally from the sampled structure.",
+        "Pass the shared DAO-G bundle root containing both the finetune and guider directories.",
+        "DAO-P checkpoint is a manual asset. Package GPU smoke pending."
+      ],
+      "validation": {
+        "upstream_adapter": "benchmark-tested",
+        "package_gpu_smoke": false
+      },
+      "aliases": [],
+      "download_status": "partial_or_manual",
+      "environment_profile": "legacy-cu121",
+      "energy_checkpoint": "dao_p_dedup/last.ckpt"
+    },
+    {
+      "id": "diffcsp",
+      "family": "DiffCSP",
+      "task": "CSP",
+      "runnable": true,
+      "backend": "hydra_csp",
+      "native_model": "diffcsp",
+      "variant": "MP20",
+      "checkpoint": "last.ckpt",
+      "config": "hparams.yaml",
+      "batch_size": 128,
+      "parameters": {
+        "step_lr": {
+          "type": "number",
+          "default": 1e-05,
+          "description": "Native sampler parameter; see the pinned author source.",
+          "exclusive_minimum": 0
+        }
+      },
+      "fixed_parameters": {},
+      "strategy": null,
+      "inputs": {
+        "composition": true,
+        "num_atoms": false,
+        "required_conditions": [],
+        "optional_conditions": [],
+        "units": {
+          "formation_energy_per_atom": "eV/atom",
+          "band_gap": "eV",
+          "e_above_hull": "eV/atom",
+          "pressure_GPa": "GPa",
+          "crystal_system": "author integer encoding 0..6"
+        }
+      },
+      "source": {
+        "repository": "https://github.com/jiaor17/DiffCSP",
+        "revision": "7121d159826efa2ba9500bf299250d96da37f146",
+        "archive_url": "https://codeload.github.com/jiaor17/DiffCSP/zip/7121d159826efa2ba9500bf299250d96da37f146",
+        "license_file": "LICENSE",
+        "required_files": [
+          "diffcsp/common/data_utils.py"
+        ]
+      },
+      "files": [
+        {
+          "path": "last.ckpt",
+          "sha256": "c06719217c940718823f7c67b58c74a0fcfba4c3e4312b23cdd22b7a15ea6b5f",
+          "bytes": 49230026,
+          "role": "checkpoint",
+          "hash_provenance": "benchmark receipt / verified local bytes; not necessarily an author-published digest"
+        },
+        {
+          "path": "hparams.yaml",
+          "sha256": "7e8afc601276abed9a112d93156aa6657ff78c3fe8634d412ccf684952e292a0",
+          "bytes": 4336,
+          "role": "configuration",
+          "hash_provenance": "benchmark receipt / verified local bytes; not necessarily an author-published digest"
+        }
+      ],
+      "data_files": [],
+      "data_assets": [],
+      "notes": [
+        "Adapter extracted from benchmark-tested inference code; this package revision has not yet had a new GPU smoke test."
+      ],
+      "validation": {
+        "upstream_adapter": "benchmark-tested",
+        "package_gpu_smoke": false
+      },
+      "aliases": [],
+      "download_status": "partial_or_manual",
+      "environment_profile": "legacy-cu121"
+    },
+    {
+      "id": "diffcsp_carbon_csp",
+      "family": "DiffCSP",
+      "task": "CSP",
+      "runnable": true,
+      "backend": "diffcsp_carbon",
+      "native_model": null,
+      "variant": "Carbon-24",
+      "checkpoint": "epoch=3619-step=43439.ckpt",
+      "config": "hparams.yaml",
+      "batch_size": 64,
+      "parameters": {
+        "step_lr": {
+          "type": "number",
+          "default": 5e-07,
+          "description": "Native sampler parameter; see the pinned author source.",
+          "exclusive_minimum": 0
+        }
+      },
+      "fixed_parameters": {},
+      "strategy": null,
+      "inputs": {
+        "composition": true,
+        "num_atoms": false,
+        "required_conditions": [],
+        "optional_conditions": [],
+        "units": {
+          "formation_energy_per_atom": "eV/atom",
+          "band_gap": "eV",
+          "e_above_hull": "eV/atom",
+          "pressure_GPa": "GPa",
+          "crystal_system": "author integer encoding 0..6"
+        }
+      },
+      "source": {
+        "repository": "https://github.com/jiaor17/DiffCSP",
+        "revision": "7121d159826efa2ba9500bf299250d96da37f146",
+        "archive_url": "https://codeload.github.com/jiaor17/DiffCSP/zip/7121d159826efa2ba9500bf299250d96da37f146",
+        "license_file": "LICENSE",
+        "required_files": [
+          "diffcsp/common/data_utils.py"
+        ]
+      },
+      "files": [
+        {
+          "path": "epoch=3619-step=43439.ckpt",
+          "sha256": "c52ea30b458c28313eea636e6a27108a772726c6871d0cf0859016ed1ad0969e",
+          "bytes": 49230026,
+          "role": "checkpoint",
+          "hash_provenance": "benchmark receipt / verified local bytes; not necessarily an author-published digest"
+        },
+        {
+          "path": "hparams.yaml",
+          "sha256": "27d8ebd951fcc63188523bac52163b5d728d74159caf7a4813b06c34c61c5654",
+          "bytes": 4324,
+          "role": "configuration",
+          "hash_provenance": "benchmark receipt / verified local bytes; not necessarily an author-published digest"
+        }
+      ],
+      "data_files": [],
+      "data_assets": [],
+      "notes": [
+        "Adapter extracted from benchmark-tested inference code; this package revision has not yet had a new GPU smoke test."
+      ],
+      "validation": {
+        "upstream_adapter": "benchmark-tested",
+        "package_gpu_smoke": false
+      },
+      "aliases": [],
+      "download_status": "partial_or_manual",
+      "environment_profile": "legacy-cu121"
+    },
+    {
+      "id": "equicsp_mp20",
+      "family": "EquiCSP",
+      "task": "CSP",
+      "runnable": true,
+      "backend": "classic_csp",
+      "native_model": "equicsp_mp20",
+      "variant": "MP20",
+      "checkpoint": "last.ckpt",
+      "config": "hparams.yaml",
+      "batch_size": 128,
+      "parameters": {
+        "step_lr": {
+          "type": "number",
+          "default": 5e-06,
+          "description": "Native sampler parameter; see the pinned author source.",
+          "exclusive_minimum": 0
+        }
+      },
+      "fixed_parameters": {},
+      "strategy": null,
+      "inputs": {
+        "composition": true,
+        "num_atoms": false,
+        "required_conditions": [],
+        "optional_conditions": [],
+        "units": {
+          "formation_energy_per_atom": "eV/atom",
+          "band_gap": "eV",
+          "e_above_hull": "eV/atom",
+          "pressure_GPa": "GPa",
+          "crystal_system": "author integer encoding 0..6"
+        }
+      },
+      "source": {
+        "repository": "https://github.com/EmperorJia/EquiCSP",
+        "revision": "d7921c37260f05386fde021d29e0724f995ee9c3",
+        "archive_url": "https://codeload.github.com/EmperorJia/EquiCSP/zip/d7921c37260f05386fde021d29e0724f995ee9c3",
+        "license_file": "LICENSE",
+        "required_files": [
+          "equicsp/common/data_utils.py"
+        ]
+      },
+      "files": [
+        {
+          "path": "last.ckpt",
+          "sha256": "287570e4ed0cff01aad71bae0d55a1b89ccd5bc98fc70330cce240e59d59897d",
+          "bytes": 148384273,
+          "role": "checkpoint",
+          "hash_provenance": "benchmark receipt / verified local bytes; not necessarily an author-published digest"
+        },
+        {
+          "path": "hparams.yaml",
+          "sha256": "ef919b5665d625459402c3207a87e1addcd605984cdd74b4156f9ad649b37b28",
+          "bytes": 4614,
+          "role": "configuration",
+          "hash_provenance": "benchmark receipt / verified local bytes; not necessarily an author-published digest"
+        }
+      ],
+      "data_files": [],
+      "data_assets": [],
+      "notes": [
+        "Adapter extracted from benchmark-tested inference code; this package revision has not yet had a new GPU smoke test.",
+        "Saved sampler schedule supports only N=1..52 and Z=1..100. Inputs are never truncated."
+      ],
+      "validation": {
+        "upstream_adapter": "benchmark-tested",
+        "package_gpu_smoke": false
+      },
+      "aliases": [],
+      "download_status": "partial_or_manual",
+      "environment_profile": "legacy-cu121"
+    },
+    {
+      "id": "equicsp_mpts52",
+      "family": "EquiCSP",
+      "task": "CSP",
+      "runnable": true,
+      "backend": "classic_csp",
+      "native_model": "equicsp_mpts52",
+      "variant": "MPTS52",
+      "checkpoint": "last.ckpt",
+      "config": "hparams.yaml",
+      "batch_size": 128,
+      "parameters": {
+        "step_lr": {
+          "type": "number",
+          "default": 5e-06,
+          "description": "Native sampler parameter; see the pinned author source.",
+          "exclusive_minimum": 0
+        }
+      },
+      "fixed_parameters": {},
+      "strategy": null,
+      "inputs": {
+        "composition": true,
+        "num_atoms": false,
+        "required_conditions": [],
+        "optional_conditions": [],
+        "units": {
+          "formation_energy_per_atom": "eV/atom",
+          "band_gap": "eV",
+          "e_above_hull": "eV/atom",
+          "pressure_GPa": "GPa",
+          "crystal_system": "author integer encoding 0..6"
+        }
+      },
+      "source": {
+        "repository": "https://github.com/EmperorJia/EquiCSP",
+        "revision": "d7921c37260f05386fde021d29e0724f995ee9c3",
+        "archive_url": "https://codeload.github.com/EmperorJia/EquiCSP/zip/d7921c37260f05386fde021d29e0724f995ee9c3",
+        "license_file": "LICENSE",
+        "required_files": [
+          "equicsp/common/data_utils.py"
+        ]
+      },
+      "files": [
+        {
+          "path": "last.ckpt",
+          "sha256": "8aeea4819236b97f1eb3613588653e4e2f8c3d38abc21d9fb7b0b20d370dfc8a",
+          "bytes": 148384273,
+          "role": "checkpoint",
+          "hash_provenance": "benchmark receipt / verified local bytes; not necessarily an author-published digest"
+        },
+        {
+          "path": "hparams.yaml",
+          "sha256": "9e84487766cf62c43f60bb8822f2720bd4703df63860ea6acd931519a4ad104e",
+          "bytes": 4628,
+          "role": "configuration",
+          "hash_provenance": "benchmark receipt / verified local bytes; not necessarily an author-published digest"
+        }
+      ],
+      "data_files": [],
+      "data_assets": [],
+      "notes": [
+        "Adapter extracted from benchmark-tested inference code; this package revision has not yet had a new GPU smoke test.",
+        "Saved sampler schedule supports only N=1..52 and Z=1..100. Inputs are never truncated."
+      ],
+      "validation": {
+        "upstream_adapter": "benchmark-tested",
+        "package_gpu_smoke": false
+      },
+      "aliases": [],
+      "download_status": "partial_or_manual",
+      "environment_profile": "legacy-cu121"
+    },
+    {
+      "id": "gemsdiff",
+      "family": "GemsDiff",
+      "task": "CSP",
+      "runnable": true,
+      "backend": "extension_csp",
+      "native_model": "gemsdiff",
+      "variant": "author MP dataset, not MP20",
+      "checkpoint": "best.pt",
+      "config": null,
+      "batch_size": 32,
+      "parameters": {
+        "diffusion_steps": {
+          "type": "integer",
+          "default": 100,
+          "description": "Native sampler parameter; see the pinned author source.",
+          "minimum": 1
+        }
+      },
+      "fixed_parameters": {},
+      "strategy": null,
+      "inputs": {
+        "composition": true,
+        "num_atoms": false,
+        "required_conditions": [],
+        "optional_conditions": [],
+        "units": {
+          "formation_energy_per_atom": "eV/atom",
+          "band_gap": "eV",
+          "e_above_hull": "eV/atom",
+          "pressure_GPa": "GPa",
+          "crystal_system": "author integer encoding 0..6"
+        }
+      },
+      "source": {
+        "repository": "https://github.com/aklipf/gemsdiff",
+        "revision": "5781f80eb072d313b3b3f1ac4bca34cb5feef1d7",
+        "archive_url": "https://codeload.github.com/aklipf/gemsdiff/zip/5781f80eb072d313b3b3f1ac4bca34cb5feef1d7",
+        "license_file": null,
+        "required_files": [
+          "src/utils/hparams.py"
+        ]
+      },
+      "files": [
+        {
+          "path": "best.pt",
+          "sha256": "6650a36b45f8426a7b5b7c1eed3a29f5554b3ddc5c10835a720ad6b88e53510d",
+          "bytes": 9393441,
+          "role": "checkpoint",
+          "url": "https://media.githubusercontent.com/media/aklipf/gemsdiff/5781f80eb072d313b3b3f1ac4bca34cb5feef1d7/runs/without_cell_diffusion/training_2024_02_23_01_40_14_mp_110/best.pt",
+          "hash_provenance": "benchmark receipt / verified local bytes; not necessarily an author-published digest"
+        },
+        {
+          "path": "hparams.json",
+          "sha256": "7d9a0e77eb029bfa5c9df19a849694427e1763aacca06d351350210e24c900ec",
+          "bytes": 239,
+          "role": "configuration",
+          "url": "https://media.githubusercontent.com/media/aklipf/gemsdiff/5781f80eb072d313b3b3f1ac4bca34cb5feef1d7/runs/without_cell_diffusion/training_2024_02_23_01_40_14_mp_110/hparams.json",
+          "hash_provenance": "benchmark receipt / verified local bytes; not necessarily an author-published digest"
+        }
+      ],
+      "data_files": [],
+      "data_assets": [],
+      "notes": [
+        "Adapter extracted from benchmark-tested inference code; this package revision has not yet had a new GPU smoke test."
+      ],
+      "validation": {
+        "upstream_adapter": "benchmark-tested",
+        "package_gpu_smoke": false
+      },
+      "aliases": [],
+      "download_status": "automatic",
+      "environment_profile": "legacy-cu121"
+    },
+    {
+      "id": "mat2seq_recovered",
+      "family": "Mat2Seq",
+      "task": "CSP",
+      "runnable": true,
+      "backend": "mat2seq_recovered",
+      "native_model": null,
+      "variant": "large-corpus pretraining",
+      "checkpoint": "carl_500000_ckpt.pt",
+      "config": null,
+      "batch_size": 4,
+      "parameters": {
+        "temperature": {
+          "type": "number",
+          "default": 1.0,
+          "description": "Native sampler parameter; see the pinned author source.",
+          "exclusive_minimum": 0
+        },
+        "top_k": {
+          "type": "integer",
+          "default": 10,
+          "description": "Native sampler parameter; see the pinned author source.",
+          "minimum": 1
+        },
+        "max_new_tokens": {
+          "type": "integer",
+          "default": 3000,
+          "description": "Native sampler parameter; see the pinned author source.",
+          "minimum": 1
+        }
+      },
+      "fixed_parameters": {},
+      "strategy": null,
+      "inputs": {
+        "composition": true,
+        "num_atoms": false,
+        "required_conditions": [],
+        "optional_conditions": [],
+        "units": {
+          "formation_energy_per_atom": "eV/atom",
+          "band_gap": "eV",
+          "e_above_hull": "eV/atom",
+          "pressure_GPa": "GPa",
+          "crystal_system": "author integer encoding 0..6"
+        }
+      },
+      "source": {
+        "repository": "https://github.com/divelab/AIRS/tree/main/OpenMat/Mat2Seq",
+        "revision": "594e8bad8cd0b24a207c818e09b39ccc0aebcd4d",
+        "license_file": "LICENSE",
+        "required_files": [
+          "mat2seq/_model.py"
+        ]
+      },
+      "files": [
+        {
+          "path": "carl_500000_ckpt.pt",
+          "sha256": "0b1b325c5ee2114ad048678dfe003487807f5346ee878545724832f6683a8bc7",
+          "bytes": 2442786650,
+          "role": "checkpoint",
+          "hash_provenance": "benchmark receipt / verified local bytes; not necessarily an author-published digest"
+        }
+      ],
+      "data_files": [],
+      "data_assets": [],
+      "notes": [
+        "Adapter extracted from benchmark-tested inference code; this package revision has not yet had a new GPU smoke test.",
+        "Paper-based unknown_prop ID642 recovery; not author-confirmed tokenizer metadata."
+      ],
+      "validation": {
+        "upstream_adapter": "benchmark-tested",
+        "package_gpu_smoke": false
+      },
+      "aliases": [
+        "mat2seq"
+      ],
+      "download_status": "partial_or_manual",
+      "environment_profile": "legacy-cu121"
+    },
+    {
+      "id": "omatg",
+      "family": "OMatG",
+      "task": "CSP",
+      "runnable": true,
+      "backend": "extension_csp",
+      "native_model": "omatg",
+      "variant": "MP20",
+      "checkpoint": "checkpoint.ckpt",
+      "config": null,
+      "batch_size": 64,
+      "parameters": {
+        "integration_time_steps": {
+          "type": "integer",
+          "default": 210,
+          "description": "Native sampler parameter; see the pinned author source.",
+          "minimum": 1
+        }
+      },
+      "fixed_parameters": {},
+      "strategy": null,
+      "inputs": {
+        "composition": true,
+        "num_atoms": false,
+        "required_conditions": [],
+        "optional_conditions": [],
+        "units": {
+          "formation_energy_per_atom": "eV/atom",
+          "band_gap": "eV",
+          "e_above_hull": "eV/atom",
+          "pressure_GPa": "GPa",
+          "crystal_system": "author integer encoding 0..6"
+        }
+      },
+      "source": {
+        "repository": "https://github.com/FERMat-ML/OMatG",
+        "revision": "ed80cb86fd69d4f4d14164c6635b0a8d4939b34f",
+        "archive_url": "https://codeload.github.com/FERMat-ML/OMatG/zip/ed80cb86fd69d4f4d14164c6635b0a8d4939b34f",
+        "license_file": "LICENSE",
+        "required_files": [
+          "omg/omg_lightning.py"
+        ]
+      },
+      "files": [
+        {
+          "path": "checkpoint.ckpt",
+          "sha256": "94646125a726145a0d016ba3e1c5eedabb02f4a9dc341b36b4cfcdf7d2ca204a",
+          "bytes": 49644411,
+          "role": "checkpoint",
+          "url": "https://huggingface.co/OMatG/MP-20-CSP/resolve/main/Linear-ODE/checkpoint.ckpt",
+          "hash_provenance": "benchmark receipt / verified local bytes; not necessarily an author-published digest"
+        },
+        {
+          "path": "train.yaml",
+          "sha256": "989ae8e5edb66c6a71466f7b9a3199e697d70a89a2b022010675f3da9435a4f2",
+          "bytes": 4162,
+          "role": "configuration",
+          "url": "https://huggingface.co/OMatG/MP-20-CSP/resolve/main/Linear-ODE/train.yaml",
+          "hash_provenance": "benchmark receipt / verified local bytes; not necessarily an author-published digest"
+        }
+      ],
+      "data_files": [],
+      "data_assets": [],
+      "notes": [
+        "Adapter extracted from benchmark-tested inference code; this package revision has not yet had a new GPU smoke test."
+      ],
+      "validation": {
+        "upstream_adapter": "benchmark-tested",
+        "package_gpu_smoke": false
+      },
+      "aliases": [],
+      "download_status": "automatic",
+      "environment_profile": "modern-cu126"
+    },
+    {
+      "id": "uflowcsp",
+      "family": "uFlowCSP",
+      "task": "CSP",
+      "runnable": true,
+      "backend": "extension_csp",
+      "native_model": "uflowcsp",
+      "variant": "MP20",
+      "checkpoint": "model.ckpt",
+      "config": null,
+      "batch_size": 20,
+      "parameters": {
+        "num_steps": {
+          "type": "integer",
+          "default": 5,
+          "description": "Native sampler parameter; see the pinned author source.",
+          "minimum": 1
+        },
+        "noise_scale": {
+          "type": "number",
+          "default": 1.0,
+          "description": "Native sampler parameter; see the pinned author source.",
+          "minimum": 0
+        }
+      },
+      "fixed_parameters": {},
+      "strategy": null,
+      "inputs": {
+        "composition": true,
+        "num_atoms": false,
+        "required_conditions": [],
+        "optional_conditions": [],
+        "units": {
+          "formation_energy_per_atom": "eV/atom",
+          "band_gap": "eV",
+          "e_above_hull": "eV/atom",
+          "pressure_GPa": "GPa",
+          "crystal_system": "author integer encoding 0..6"
+        }
+      },
+      "source": {
+        "license_file": "LICENSE",
+        "required_files": [
+          "src/models/meanflow_raw_module.py"
+        ]
+      },
+      "files": [
+        {
+          "path": "model.ckpt",
+          "sha256": "2c2336210cc5206314fb07275d0c348b317694cb425ed9b4ff62892a49b0e189",
+          "bytes": 3148174712,
+          "role": "checkpoint",
+          "url": "https://ndownloader.figshare.com/files/69274087",
+          "hash_provenance": "benchmark receipt / verified local bytes; not necessarily an author-published digest"
+        }
+      ],
+      "data_files": [],
+      "data_assets": [],
+      "notes": [
+        "Adapter extracted from benchmark-tested inference code; this package revision has not yet had a new GPU smoke test."
+      ],
+      "validation": {
+        "upstream_adapter": "benchmark-tested",
+        "package_gpu_smoke": false
+      },
+      "aliases": [],
+      "download_status": "partial_or_manual",
+      "environment_profile": "legacy-cu121"
+    },
+    {
+      "id": "uni3dar",
+      "family": "Uni-3DAR",
+      "task": "CSP",
+      "runnable": true,
+      "backend": "extension_csp",
+      "native_model": "uni3dar",
+      "variant": "MP20",
+      "checkpoint": "mp20_csp.pt",
+      "config": null,
+      "batch_size": 20,
+      "parameters": {
+        "tree_temperature": {
+          "type": "number",
+          "default": 0.4,
+          "description": "Native sampler parameter; see the pinned author source.",
+          "minimum": 0
+        },
+        "atom_temperature": {
+          "type": "number",
+          "default": 0.3,
+          "description": "Native sampler parameter; see the pinned author source.",
+          "minimum": 0
+        },
+        "xyz_temperature": {
+          "type": "number",
+          "default": 0.3,
+          "description": "Native sampler parameter; see the pinned author source.",
+          "minimum": 0
+        },
+        "count_temperature": {
+          "type": "number",
+          "default": 1.0,
+          "description": "Native sampler parameter; see the pinned author source.",
+          "minimum": 0
+        }
+      },
+      "fixed_parameters": {},
+      "strategy": null,
+      "inputs": {
+        "composition": true,
+        "num_atoms": false,
+        "required_conditions": [],
+        "optional_conditions": [],
+        "units": {
+          "formation_energy_per_atom": "eV/atom",
+          "band_gap": "eV",
+          "e_above_hull": "eV/atom",
+          "pressure_GPa": "GPa",
+          "crystal_system": "author integer encoding 0..6"
+        }
+      },
+      "source": {
+        "repository": "https://github.com/dptech-corp/Uni-3DAR",
+        "revision": "bba82f5ffdcd85963e1dff68a52415cbf046e6c7",
+        "archive_url": "https://codeload.github.com/dptech-corp/Uni-3DAR/zip/bba82f5ffdcd85963e1dff68a52415cbf046e6c7",
+        "license_file": null,
+        "required_files": [
+          "uni3dar/models/uni3dar_sampler.py"
+        ]
+      },
+      "files": [
+        {
+          "path": "mp20_csp.pt",
+          "sha256": "76964963eb6a617c23c6d537409ce024aed2a076210ab53300293b0f8f5fb0d6",
+          "bytes": 1320026799,
+          "role": "checkpoint",
+          "url": "https://huggingface.co/dptech/Uni-3DAR/resolve/main/mp20_csp.pt",
+          "hash_provenance": "benchmark receipt / verified local bytes; not necessarily an author-published digest"
+        }
+      ],
+      "data_files": [],
+      "data_assets": [],
+      "notes": [
+        "Adapter extracted from benchmark-tested inference code; this package revision has not yet had a new GPU smoke test."
+      ],
+      "validation": {
+        "upstream_adapter": "benchmark-tested",
+        "package_gpu_smoke": false
+      },
+      "aliases": [],
+      "download_status": "automatic",
+      "environment_profile": "modern-cu126"
+    },
+    {
+      "id": "dng_adit",
+      "family": "ADiT",
+      "task": "DNG",
+      "runnable": false,
+      "parameters": {},
+      "inputs": {
+        "required_conditions": [],
+        "optional_conditions": []
+      },
+      "files": [],
+      "source": {},
+      "download_status": "not_integrated",
+      "notes": [
+        "Downloaded assets or research candidate only; no packaged native DNG adapter yet."
+      ]
+    },
+    {
+      "id": "dng_cdvae",
+      "family": "CDVAE",
+      "task": "DNG",
+      "runnable": false,
+      "parameters": {},
+      "inputs": {
+        "required_conditions": [],
+        "optional_conditions": []
+      },
+      "files": [],
+      "source": {},
+      "download_status": "not_integrated",
+      "notes": [
+        "Downloaded assets or research candidate only; no packaged native DNG adapter yet."
+      ]
+    },
+    {
+      "id": "dng_chemeleon_alex",
+      "family": "Chemeleon",
+      "task": "DNG",
+      "runnable": true,
+      "backend": "chemeleon",
+      "native_model": null,
+      "variant": "Alex-MP20",
+      "checkpoint": "chemeleon_dng_alex_mp_20_v0.0.2.ckpt",
+      "config": null,
+      "batch_size": 64,
+      "parameters": {
+        "step_lr": {
+          "type": "number",
+          "default": 1e-05,
+          "description": "Native sampler parameter; see the pinned author source.",
+          "exclusive_minimum": 0
+        }
+      },
+      "fixed_parameters": {},
+      "strategy": null,
+      "inputs": {
+        "composition": false,
+        "num_atoms": true,
+        "required_conditions": [],
+        "optional_conditions": [],
+        "units": {
+          "formation_energy_per_atom": "eV/atom",
+          "band_gap": "eV",
+          "e_above_hull": "eV/atom",
+          "pressure_GPa": "GPa",
+          "crystal_system": "author integer encoding 0..6"
+        }
+      },
+      "source": {
+        "repository": "https://github.com/hspark1212/chemeleon-dng",
+        "revision": "1f1fc6d2f84a790e821d36d25ef2cc76c9254a5f",
+        "archive_url": "https://codeload.github.com/hspark1212/chemeleon-dng/zip/1f1fc6d2f84a790e821d36d25ef2cc76c9254a5f",
+        "license_file": null,
+        "required_files": [
+          "chemeleon_dng/diffusion/diffusion_module.py"
+        ]
+      },
+      "files": [
+        {
+          "path": "chemeleon_dng_alex_mp_20_v0.0.2.ckpt",
+          "sha256": "7c12346d3ddcf90d52dbb6f78cc91c4d7d5bea4d127edaf50e628fc95d48ab70",
+          "bytes": 168774702,
+          "role": "checkpoint",
+          "hash_provenance": "benchmark receipt / verified local bytes; not necessarily an author-published digest",
+          "bundle": {
+            "url": "https://ndownloader.figshare.com/files/54966305",
+            "sha256": "ccbe78df811cdf7451dbafe7c0c5fef7985b4f9502f328e0ddab44bc6896ea1e",
+            "bytes": 548874535,
+            "member_suffix": "ckpts/chemeleon_dng_alex_mp_20_v0.0.2.ckpt"
+          }
+        }
+      ],
+      "data_files": [],
+      "data_assets": [],
+      "notes": [
+        "Adapter extracted from benchmark-tested inference code; this package revision has not yet had a new GPU smoke test."
+      ],
+      "validation": {
+        "upstream_adapter": "benchmark-tested",
+        "package_gpu_smoke": false
+      },
+      "aliases": [],
+      "download_status": "automatic",
+      "environment_profile": "modern-cu126"
+    },
+    {
+      "id": "dng_chemeleon_mp20",
+      "family": "Chemeleon",
+      "task": "DNG",
+      "runnable": true,
+      "backend": "chemeleon",
+      "native_model": null,
+      "variant": "MP20",
+      "checkpoint": "chemeleon_dng_mp_20_v0.0.2.ckpt",
+      "config": null,
+      "batch_size": 64,
+      "parameters": {
+        "step_lr": {
+          "type": "number",
+          "default": 1e-05,
+          "description": "Native sampler parameter; see the pinned author source.",
+          "exclusive_minimum": 0
+        }
+      },
+      "fixed_parameters": {},
+      "strategy": null,
+      "inputs": {
+        "composition": false,
+        "num_atoms": true,
+        "required_conditions": [],
+        "optional_conditions": [],
+        "units": {
+          "formation_energy_per_atom": "eV/atom",
+          "band_gap": "eV",
+          "e_above_hull": "eV/atom",
+          "pressure_GPa": "GPa",
+          "crystal_system": "author integer encoding 0..6"
+        }
+      },
+      "source": {
+        "repository": "https://github.com/hspark1212/chemeleon-dng",
+        "revision": "1f1fc6d2f84a790e821d36d25ef2cc76c9254a5f",
+        "archive_url": "https://codeload.github.com/hspark1212/chemeleon-dng/zip/1f1fc6d2f84a790e821d36d25ef2cc76c9254a5f",
+        "license_file": null,
+        "required_files": [
+          "chemeleon_dng/diffusion/diffusion_module.py"
+        ]
+      },
+      "files": [
+        {
+          "path": "chemeleon_dng_mp_20_v0.0.2.ckpt",
+          "sha256": "8031cd242f55677972c6e4b955dbaa0936cd987961d7378d2fe2b93647258216",
+          "bytes": 168774702,
+          "role": "checkpoint",
+          "hash_provenance": "benchmark receipt / verified local bytes; not necessarily an author-published digest",
+          "bundle": {
+            "url": "https://ndownloader.figshare.com/files/54966305",
+            "sha256": "ccbe78df811cdf7451dbafe7c0c5fef7985b4f9502f328e0ddab44bc6896ea1e",
+            "bytes": 548874535,
+            "member_suffix": "ckpts/chemeleon_dng_mp_20_v0.0.2.ckpt"
+          }
+        }
+      ],
+      "data_files": [],
+      "data_assets": [],
+      "notes": [
+        "Adapter extracted from benchmark-tested inference code; this package revision has not yet had a new GPU smoke test."
+      ],
+      "validation": {
+        "upstream_adapter": "benchmark-tested",
+        "package_gpu_smoke": false
+      },
+      "aliases": [],
+      "download_status": "automatic",
+      "environment_profile": "modern-cu126"
+    },
+    {
+      "id": "dng_con_default",
+      "family": "Con-CDVAE",
+      "task": "DNG",
+      "runnable": true,
+      "backend": "con_conditions",
+      "native_model": "con_default",
+      "variant": "MP20",
+      "checkpoint": "epoch=330-step=17543.ckpt",
+      "config": "hparams.yaml",
+      "batch_size": 32,
+      "parameters": {
+        "n_step_each": {
+          "type": "integer",
+          "default": 100,
+          "description": "Native sampler parameter; see the pinned author source.",
+          "minimum": 1
+        },
+        "step_lr": {
+          "type": "number",
+          "default": 0.0001,
+          "description": "Native sampler parameter; see the pinned author source.",
+          "exclusive_minimum": 0
+        },
+        "min_sigma": {
+          "type": "number",
+          "default": 0.0,
+          "description": "Native sampler parameter; see the pinned author source.",
+          "minimum": 0
+        }
+      },
+      "fixed_parameters": {},
+      "strategy": "default",
+      "inputs": {
+        "composition": false,
+        "num_atoms": true,
+        "required_conditions": [
+          "formation_energy_per_atom"
+        ],
+        "optional_conditions": [],
+        "units": {
+          "formation_energy_per_atom": "eV/atom",
+          "band_gap": "eV",
+          "e_above_hull": "eV/atom",
+          "pressure_GPa": "GPa",
+          "crystal_system": "author integer encoding 0..6"
+        }
+      },
+      "source": {
+        "repository": "https://github.com/cyye001/Con-CDVAE",
+        "revision": "a83bd863b8beee6427493a45ead73dfb7b5f7a10",
+        "archive_url": "https://codeload.github.com/cyye001/Con-CDVAE/zip/a83bd863b8beee6427493a45ead73dfb7b5f7a10",
+        "license_file": "LICENSE",
+        "required_files": [
+          "concdvae/common/data_utils.py"
+        ]
+      },
+      "files": [
+        {
+          "path": "epoch=330-step=17543.ckpt",
+          "sha256": "35dd9c15d3f61912c45d481889991e4892ac3902e8126f7278da5ec840b50a92",
+          "bytes": 60230966,
+          "role": "checkpoint",
+          "url": "https://raw.githubusercontent.com/cyye001/Con-CDVAE/a83bd863b8beee6427493a45ead73dfb7b5f7a10/src/model/mp20_format/epoch%3D330-step%3D17543.ckpt",
+          "hash_provenance": "benchmark receipt / verified local bytes; not necessarily an author-published digest"
+        },
+        {
+          "path": "hparams.yaml",
+          "sha256": "d81b31ba12da39fad8a778a82fc4a2724b915c641e148a2aa6401b95f824374f",
+          "bytes": 6022,
+          "role": "configuration",
+          "url": "https://raw.githubusercontent.com/cyye001/Con-CDVAE/a83bd863b8beee6427493a45ead73dfb7b5f7a10/src/model/mp20_format/hparams.yaml",
+          "hash_provenance": "benchmark receipt / verified local bytes; not necessarily an author-published digest"
+        },
+        {
+          "path": "lattice_scaler.pt",
+          "sha256": "12df02658da00904e321f0c54f2fb5e467eaebabd6ef199efced58a0e882c2fe",
+          "bytes": 1538,
+          "role": "configuration",
+          "url": "https://raw.githubusercontent.com/cyye001/Con-CDVAE/a83bd863b8beee6427493a45ead73dfb7b5f7a10/src/model/mp20_format/lattice_scaler.pt",
+          "hash_provenance": "benchmark receipt / verified local bytes; not necessarily an author-published digest"
+        },
+        {
+          "path": "prior_default-epoch=95-step=10176.ckpt",
+          "sha256": "d3be2f3b30029fbb4572a632f67932c7fbb779a4ff6e1b12995a6e1fbfeb1997",
+          "bytes": 26223368,
+          "role": "configuration",
+          "url": "https://raw.githubusercontent.com/cyye001/Con-CDVAE/a83bd863b8beee6427493a45ead73dfb7b5f7a10/src/model/mp20_format/prior_default-epoch%3D95-step%3D10176.ckpt",
+          "hash_provenance": "benchmark receipt / verified local bytes; not necessarily an author-published digest"
+        },
+        {
+          "path": "hparams_prior_default.yaml",
+          "sha256": "dcec825bed25f3b45c4a942f4719c18a234085a0dcdf6f28f319e2adb77980e5",
+          "bytes": 6533,
+          "role": "configuration",
+          "url": "https://raw.githubusercontent.com/cyye001/Con-CDVAE/a83bd863b8beee6427493a45ead73dfb7b5f7a10/src/model/mp20_format/hparams_prior_default.yaml",
+          "hash_provenance": "benchmark receipt / verified local bytes; not necessarily an author-published digest"
+        }
+      ],
+      "data_files": [
+        "data/mp4conz/train.csv"
+      ],
+      "data_assets": [
+        {
+          "path": "mp4conz/train.csv",
+          "bytes": 36982083,
+          "sha256": "0246259ec055c599019bc03493e0877360a3ddf48dc12074457fd655911cc9ec",
+          "url": "https://raw.githubusercontent.com/cyye001/Con-CDVAE/a83bd863b8beee6427493a45ead73dfb7b5f7a10/data/mp4conz/train.csv"
+        }
+      ],
+      "notes": [
+        "Adapter extracted from benchmark-tested inference code; this package revision has not yet had a new GPU smoke test.",
+        "Author TRAIN property table required for the native prior; data_path is the directory containing mp4conz/train.csv."
+      ],
+      "validation": {
+        "upstream_adapter": "benchmark-tested",
+        "package_gpu_smoke": false
+      },
+      "aliases": [],
+      "download_status": "automatic",
+      "environment_profile": "legacy-cu121"
+    },
+    {
+      "id": "dng_con_full",
+      "family": "Con-CDVAE",
+      "task": "DNG",
+      "runnable": true,
+      "backend": "con_conditions",
+      "native_model": "con_full",
+      "variant": "MP20",
+      "checkpoint": "epoch=330-step=17543.ckpt",
+      "config": "hparams.yaml",
+      "batch_size": 32,
+      "parameters": {
+        "n_step_each": {
+          "type": "integer",
+          "default": 100,
+          "description": "Native sampler parameter; see the pinned author source.",
+          "minimum": 1
+        },
+        "step_lr": {
+          "type": "number",
+          "default": 0.0001,
+          "description": "Native sampler parameter; see the pinned author source.",
+          "exclusive_minimum": 0
+        },
+        "min_sigma": {
+          "type": "number",
+          "default": 0.0,
+          "description": "Native sampler parameter; see the pinned author source.",
+          "minimum": 0
+        }
+      },
+      "fixed_parameters": {},
+      "strategy": "full",
+      "inputs": {
+        "composition": false,
+        "num_atoms": true,
+        "required_conditions": [
+          "formation_energy_per_atom",
+          "band_gap",
+          "e_above_hull",
+          "spacegroup",
+          "crystal_system",
+          "n_atom"
+        ],
+        "optional_conditions": [],
+        "units": {
+          "formation_energy_per_atom": "eV/atom",
+          "band_gap": "eV",
+          "e_above_hull": "eV/atom",
+          "pressure_GPa": "GPa",
+          "crystal_system": "author integer encoding 0..6"
+        }
+      },
+      "source": {
+        "repository": "https://github.com/cyye001/Con-CDVAE",
+        "revision": "a83bd863b8beee6427493a45ead73dfb7b5f7a10",
+        "archive_url": "https://codeload.github.com/cyye001/Con-CDVAE/zip/a83bd863b8beee6427493a45ead73dfb7b5f7a10",
+        "license_file": "LICENSE",
+        "required_files": [
+          "concdvae/common/data_utils.py"
+        ]
+      },
+      "files": [
+        {
+          "path": "epoch=330-step=17543.ckpt",
+          "sha256": "35dd9c15d3f61912c45d481889991e4892ac3902e8126f7278da5ec840b50a92",
+          "bytes": 60230966,
+          "role": "checkpoint",
+          "url": "https://raw.githubusercontent.com/cyye001/Con-CDVAE/a83bd863b8beee6427493a45ead73dfb7b5f7a10/src/model/mp20_format/epoch%3D330-step%3D17543.ckpt",
+          "hash_provenance": "benchmark receipt / verified local bytes; not necessarily an author-published digest"
+        },
+        {
+          "path": "hparams.yaml",
+          "sha256": "d81b31ba12da39fad8a778a82fc4a2724b915c641e148a2aa6401b95f824374f",
+          "bytes": 6022,
+          "role": "configuration",
+          "url": "https://raw.githubusercontent.com/cyye001/Con-CDVAE/a83bd863b8beee6427493a45ead73dfb7b5f7a10/src/model/mp20_format/hparams.yaml",
+          "hash_provenance": "benchmark receipt / verified local bytes; not necessarily an author-published digest"
+        },
+        {
+          "path": "lattice_scaler.pt",
+          "sha256": "12df02658da00904e321f0c54f2fb5e467eaebabd6ef199efced58a0e882c2fe",
+          "bytes": 1538,
+          "role": "configuration",
+          "url": "https://raw.githubusercontent.com/cyye001/Con-CDVAE/a83bd863b8beee6427493a45ead73dfb7b5f7a10/src/model/mp20_format/lattice_scaler.pt",
+          "hash_provenance": "benchmark receipt / verified local bytes; not necessarily an author-published digest"
+        },
+        {
+          "path": "prior_full-epoch=95-step=10176.ckpt",
+          "sha256": "788c6ac1eee90d4c6949f6e0d34c20a18b9a2fdb31141c073aab8a325466feae",
+          "bytes": 27853100,
+          "role": "configuration",
+          "url": "https://raw.githubusercontent.com/cyye001/Con-CDVAE/a83bd863b8beee6427493a45ead73dfb7b5f7a10/src/model/mp20_format/prior_full-epoch%3D95-step%3D10176.ckpt",
+          "hash_provenance": "benchmark receipt / verified local bytes; not necessarily an author-published digest"
+        },
+        {
+          "path": "hparams_prior_full.yaml",
+          "sha256": "e9fd5f1417d5e227b887de95ae442f6209fb0e0423e75bea7fcff5500bcb7da4",
+          "bytes": 8267,
+          "role": "configuration",
+          "url": "https://raw.githubusercontent.com/cyye001/Con-CDVAE/a83bd863b8beee6427493a45ead73dfb7b5f7a10/src/model/mp20_format/hparams_prior_full.yaml",
+          "hash_provenance": "benchmark receipt / verified local bytes; not necessarily an author-published digest"
+        }
+      ],
+      "data_files": [
+        "data/mp4conz/train.csv"
+      ],
+      "data_assets": [
+        {
+          "path": "mp4conz/train.csv",
+          "bytes": 36982083,
+          "sha256": "0246259ec055c599019bc03493e0877360a3ddf48dc12074457fd655911cc9ec",
+          "url": "https://raw.githubusercontent.com/cyye001/Con-CDVAE/a83bd863b8beee6427493a45ead73dfb7b5f7a10/data/mp4conz/train.csv"
+        }
+      ],
+      "notes": [
+        "Adapter extracted from benchmark-tested inference code; this package revision has not yet had a new GPU smoke test.",
+        "Author TRAIN property table required for the native prior; data_path is the directory containing mp4conz/train.csv."
+      ],
+      "validation": {
+        "upstream_adapter": "benchmark-tested",
+        "package_gpu_smoke": false
+      },
+      "aliases": [],
+      "download_status": "automatic",
+      "environment_profile": "legacy-cu121"
+    },
+    {
+      "id": "dng_con_less",
+      "family": "Con-CDVAE",
+      "task": "DNG",
+      "runnable": true,
+      "backend": "con_conditions",
+      "native_model": "con_less",
+      "variant": "MP20",
+      "checkpoint": "epoch=330-step=17543.ckpt",
+      "config": "hparams.yaml",
+      "batch_size": 32,
+      "parameters": {
+        "n_step_each": {
+          "type": "integer",
+          "default": 100,
+          "description": "Native sampler parameter; see the pinned author source.",
+          "minimum": 1
+        },
+        "step_lr": {
+          "type": "number",
+          "default": 0.0001,
+          "description": "Native sampler parameter; see the pinned author source.",
+          "exclusive_minimum": 0
+        },
+        "min_sigma": {
+          "type": "number",
+          "default": 0.0,
+          "description": "Native sampler parameter; see the pinned author source.",
+          "minimum": 0
+        }
+      },
+      "fixed_parameters": {},
+      "strategy": "less",
+      "inputs": {
+        "composition": false,
+        "num_atoms": true,
+        "required_conditions": [
+          "formation_energy_per_atom",
+          "n_atom"
+        ],
+        "optional_conditions": [
+          "band_gap",
+          "e_above_hull",
+          "spacegroup",
+          "crystal_system"
+        ],
+        "units": {
+          "formation_energy_per_atom": "eV/atom",
+          "band_gap": "eV",
+          "e_above_hull": "eV/atom",
+          "pressure_GPa": "GPa",
+          "crystal_system": "author integer encoding 0..6"
+        }
+      },
+      "source": {
+        "repository": "https://github.com/cyye001/Con-CDVAE",
+        "revision": "a83bd863b8beee6427493a45ead73dfb7b5f7a10",
+        "archive_url": "https://codeload.github.com/cyye001/Con-CDVAE/zip/a83bd863b8beee6427493a45ead73dfb7b5f7a10",
+        "license_file": "LICENSE",
+        "required_files": [
+          "concdvae/common/data_utils.py"
+        ]
+      },
+      "files": [
+        {
+          "path": "epoch=330-step=17543.ckpt",
+          "sha256": "35dd9c15d3f61912c45d481889991e4892ac3902e8126f7278da5ec840b50a92",
+          "bytes": 60230966,
+          "role": "checkpoint",
+          "url": "https://raw.githubusercontent.com/cyye001/Con-CDVAE/a83bd863b8beee6427493a45ead73dfb7b5f7a10/src/model/mp20_format/epoch%3D330-step%3D17543.ckpt",
+          "hash_provenance": "benchmark receipt / verified local bytes; not necessarily an author-published digest"
+        },
+        {
+          "path": "hparams.yaml",
+          "sha256": "d81b31ba12da39fad8a778a82fc4a2724b915c641e148a2aa6401b95f824374f",
+          "bytes": 6022,
+          "role": "configuration",
+          "url": "https://raw.githubusercontent.com/cyye001/Con-CDVAE/a83bd863b8beee6427493a45ead73dfb7b5f7a10/src/model/mp20_format/hparams.yaml",
+          "hash_provenance": "benchmark receipt / verified local bytes; not necessarily an author-published digest"
+        },
+        {
+          "path": "lattice_scaler.pt",
+          "sha256": "12df02658da00904e321f0c54f2fb5e467eaebabd6ef199efced58a0e882c2fe",
+          "bytes": 1538,
+          "role": "configuration",
+          "url": "https://raw.githubusercontent.com/cyye001/Con-CDVAE/a83bd863b8beee6427493a45ead73dfb7b5f7a10/src/model/mp20_format/lattice_scaler.pt",
+          "hash_provenance": "benchmark receipt / verified local bytes; not necessarily an author-published digest"
+        },
+        {
+          "path": "prior_full-epoch=95-step=10176.ckpt",
+          "sha256": "788c6ac1eee90d4c6949f6e0d34c20a18b9a2fdb31141c073aab8a325466feae",
+          "bytes": 27853100,
+          "role": "configuration",
+          "url": "https://raw.githubusercontent.com/cyye001/Con-CDVAE/a83bd863b8beee6427493a45ead73dfb7b5f7a10/src/model/mp20_format/prior_full-epoch%3D95-step%3D10176.ckpt",
+          "hash_provenance": "benchmark receipt / verified local bytes; not necessarily an author-published digest"
+        },
+        {
+          "path": "hparams_prior_full.yaml",
+          "sha256": "e9fd5f1417d5e227b887de95ae442f6209fb0e0423e75bea7fcff5500bcb7da4",
+          "bytes": 8267,
+          "role": "configuration",
+          "url": "https://raw.githubusercontent.com/cyye001/Con-CDVAE/a83bd863b8beee6427493a45ead73dfb7b5f7a10/src/model/mp20_format/hparams_prior_full.yaml",
+          "hash_provenance": "benchmark receipt / verified local bytes; not necessarily an author-published digest"
+        }
+      ],
+      "data_files": [
+        "data/mp4conz/train.csv"
+      ],
+      "data_assets": [
+        {
+          "path": "mp4conz/train.csv",
+          "bytes": 36982083,
+          "sha256": "0246259ec055c599019bc03493e0877360a3ddf48dc12074457fd655911cc9ec",
+          "url": "https://raw.githubusercontent.com/cyye001/Con-CDVAE/a83bd863b8beee6427493a45ead73dfb7b5f7a10/data/mp4conz/train.csv"
+        }
+      ],
+      "notes": [
+        "Adapter extracted from benchmark-tested inference code; this package revision has not yet had a new GPU smoke test.",
+        "Author TRAIN property table required for the native prior; data_path is the directory containing mp4conz/train.csv."
+      ],
+      "validation": {
+        "upstream_adapter": "benchmark-tested",
+        "package_gpu_smoke": false
+      },
+      "aliases": [],
+      "download_status": "automatic",
+      "environment_profile": "legacy-cu121"
+    },
+    {
+      "id": "dng_crysbfn",
+      "family": "CrysBFN",
+      "task": "DNG",
+      "runnable": false,
+      "parameters": {},
+      "inputs": {
+        "required_conditions": [],
+        "optional_conditions": []
+      },
+      "files": [],
+      "source": {},
+      "download_status": "not_integrated",
+      "notes": [
+        "Downloaded assets or research candidate only; no packaged native DNG adapter yet."
+      ]
+    },
+    {
+      "id": "dng_crystaldit_mp20",
+      "aliases": [
+        "dng_crystaldit"
+      ],
+      "family": "CrystalDiT",
+      "task": "DNG",
+      "runnable": true,
+      "backend": "crystaldit",
+      "variant": "MP20",
+      "checkpoint": "best_model.pt",
+      "config": null,
+      "batch_size": 32,
+      "parameters": {},
+      "fixed_parameters": {
+        "max_atoms": 20,
+        "hidden_size": 512,
+        "depth": 18,
+        "num_heads": 8,
+        "timesteps": 1000,
+        "beta_schedule": "linear",
+        "max_length": 46.7425,
+        "filter_rare_gases": true
+      },
+      "inputs": {
+        "composition": false,
+        "num_atoms": false,
+        "max_atoms": 20,
+        "required_conditions": [],
+        "optional_conditions": [],
+        "units": {}
+      },
+      "source": {
+        "repository": "https://github.com/hanyi2021/CrystalDiT",
+        "revision": "tree-49908d673b97fb36cfa36274be7dd03fed1c3687",
+        "required_files": [
+          "crystal_diffusion.py",
+          "crystal_dit.py",
+          "crystal_representation.py",
+          "diffusion/__init__.py",
+          "diffusion/diffusion_utils.py",
+          "diffusion/gaussian_diffusion.py",
+          "diffusion/models.py",
+          "diffusion/respace.py",
+          "diffusion/timestep_sampler.py",
+          "generate_crystals.py"
+        ],
+        "required_file_sha256": {
+          "crystal_diffusion.py": "588c93a18a905f9b71bc02322ac99c252f0a130e524b194cbf6a2bf26c7fc54c",
+          "crystal_dit.py": "b8e50c090a2e4deb741d33eda2f613538cb7c2e3ff5e72ea0c8364c52554e17a",
+          "crystal_representation.py": "f29518cd34460e3a731e4c5e18b03a79f89d89e5a2692fd7f35a65bfad36c467",
+          "diffusion/__init__.py": "0128da38ee27ab91b78458809f9c50d188d7377b60cc73d3ee777bca8029425d",
+          "diffusion/diffusion_utils.py": "4bc929a713a1136bd96b5d88605f41707bf484fbabe448b0407764eb21502add",
+          "diffusion/gaussian_diffusion.py": "d7d095d98ff4666e565d0a854790992e24cc09a4ac75e8eaae9a4ee186a8887b",
+          "diffusion/models.py": "1b8031a1340a3d1045c0bdb382334068f5f20e32edf67b3e6aba961ba91846ca",
+          "diffusion/respace.py": "9dde1492dd9d03e47caa12c7a7293dd7a5af1a79f3ddb0629f1692d97c856903",
+          "diffusion/timestep_sampler.py": "5e7c21f48cf85b91ff0030a9b5f33b74580e56d75004ed310aba9927a4a030ed",
+          "generate_crystals.py": "346ad0696b9354ed1d976eeeca382d02fc6bd150152d862af71e79f1814537bc"
+        }
+      },
+      "files": [
+        {
+          "path": "best_model.pt",
+          "role": "checkpoint",
+          "bytes": 346184101,
+          "sha256": "a6b075fe666e3a6f06b6375e35f737e0dc5699e6aa358fc2b03d9c923fabc9cd",
+          "url": "https://huggingface.co/xiaohan-yi/CrystalDiT/resolve/4798bc7328ef1b09265f629b24c7dd94d1fd6f7d/best_model.pt",
+          "hash_provenance": "Pinned author weight release LFS SHA256"
+        }
+      ],
+      "data_files": [],
+      "data_assets": [],
+      "download_status": "partial_or_manual",
+      "environment_profile": "modern-cu126",
+      "notes": [
+        "Unconditional DNG: pass num_samples. Native decoding determines composition and atom count (20 slots).",
+        "Supply the author source checkout with source_path. The checkpoint can be fetched from the pinned release.",
+        "Benchmark generation passed separately; package GPU smoke pending."
+      ],
+      "validation": {
+        "upstream_adapter": "benchmark-tested",
+        "package_gpu_smoke": false
+      }
+    },
+    {
+      "id": "dng_crystalflow_mp20",
+      "family": "CrystalFlow",
+      "task": "DNG",
+      "runnable": true,
+      "backend": "crystalflow",
+      "native_model": null,
+      "variant": "MP20",
+      "checkpoint": "epoch=2694-step=72765.ckpt",
+      "config": "hparams.yaml",
+      "batch_size": 64,
+      "parameters": {
+        "N": {
+          "type": "integer",
+          "default": 100,
+          "description": "Native sampler parameter; see the pinned author source.",
+          "minimum": 1
+        },
+        "step_lr": {
+          "type": "number",
+          "default": 0.01,
+          "description": "Native sampler parameter; see the pinned author source.",
+          "exclusive_minimum": 0
+        },
+        "anneal_coords": {
+          "type": "boolean",
+          "default": false,
+          "description": "Native sampler parameter; see the pinned author source."
+        },
+        "anneal_type": {
+          "type": "boolean",
+          "default": false,
+          "description": "Native sampler parameter; see the pinned author source."
+        },
+        "anneal_slope": {
+          "type": "number",
+          "default": 0.0,
+          "description": "Native sampler parameter; see the pinned author source.",
+          "minimum": 0
+        }
+      },
+      "fixed_parameters": {},
+      "strategy": null,
+      "inputs": {
+        "composition": false,
+        "num_atoms": true,
+        "required_conditions": [],
+        "optional_conditions": [],
+        "units": {
+          "formation_energy_per_atom": "eV/atom",
+          "band_gap": "eV",
+          "e_above_hull": "eV/atom",
+          "pressure_GPa": "GPa",
+          "crystal_system": "author integer encoding 0..6"
+        }
+      },
+      "source": {
+        "repository": "https://github.com/ixsluo/CrystalFlow",
+        "revision": "d77d6d0ac870d9bab5245276e9b60e569a6b50d8",
+        "archive_url": "https://codeload.github.com/ixsluo/CrystalFlow/zip/d77d6d0ac870d9bab5245276e9b60e569a6b50d8",
+        "license_file": "LICENSE",
+        "required_files": [
+          "diffcsp/common/data_utils.py"
+        ]
+      },
+      "files": [
+        {
+          "path": "epoch=2694-step=72765.ckpt",
+          "sha256": "abd359240252e6b2fe1740f006b6d80ee6df2f4b11a60f7030f4c9a75f617780",
+          "bytes": 226013736,
+          "role": "checkpoint",
+          "hash_provenance": "benchmark receipt / verified local bytes; not necessarily an author-published digest",
+          "bundle": {
+            "url": "https://github.com/ixsluo/CrystalFlow/releases/download/v1.0.0-alpha.1/ckpt-v1.0.0.zip",
+            "sha256": "e0fa32e383d46f8d051859d90e3a11313970cabca2b0688ac9d4ed6e0156d728",
+            "bytes": 882862517,
+            "member_suffix": "DNG-mp-20/epoch=2694-step=72765.ckpt"
+          }
+        },
+        {
+          "path": "hparams.yaml",
+          "sha256": "a289445d6848f51d28dd394cbcc05f100c37327b67ffdeb5060931a7bccd9135",
+          "bytes": 7745,
+          "role": "configuration",
+          "hash_provenance": "benchmark receipt / verified local bytes; not necessarily an author-published digest",
+          "bundle": {
+            "url": "https://github.com/ixsluo/CrystalFlow/releases/download/v1.0.0-alpha.1/ckpt-v1.0.0.zip",
+            "sha256": "e0fa32e383d46f8d051859d90e3a11313970cabca2b0688ac9d4ed6e0156d728",
+            "bytes": 882862517,
+            "member_suffix": "DNG-mp-20/hparams.yaml"
+          }
+        }
+      ],
+      "data_files": [],
+      "data_assets": [],
+      "notes": [
+        "Adapter extracted from benchmark-tested inference code; this package revision has not yet had a new GPU smoke test."
+      ],
+      "validation": {
+        "upstream_adapter": "benchmark-tested",
+        "package_gpu_smoke": false
+      },
+      "aliases": [],
+      "download_status": "automatic",
+      "environment_profile": "legacy-cu121"
+    },
+    {
+      "id": "dng_crystalformer",
+      "family": "CrystalFormer",
+      "task": "DNG",
+      "runnable": false,
+      "parameters": {},
+      "inputs": {
+        "required_conditions": [],
+        "optional_conditions": []
+      },
+      "files": [],
+      "source": {},
+      "download_status": "not_integrated",
+      "notes": [
+        "Downloaded assets or research candidate only; no packaged native DNG adapter yet."
+      ]
+    },
+    {
+      "id": "dng_crystalite",
+      "family": "Crystalite",
+      "task": "DNG",
+      "runnable": false,
+      "parameters": {},
+      "inputs": {
+        "required_conditions": [],
+        "optional_conditions": []
+      },
+      "files": [],
+      "source": {},
+      "download_status": "not_integrated",
+      "notes": [
+        "Downloaded assets or research candidate only; no packaged native DNG adapter yet."
+      ]
+    },
+    {
+      "id": "dng_diffcsp_carbon",
+      "family": "DiffCSP",
+      "task": "DNG",
+      "runnable": true,
+      "backend": "diffcsp_carbon",
+      "native_model": null,
+      "variant": "Carbon-24",
+      "checkpoint": "epoch=3619-step=43439.ckpt",
+      "config": "hparams.yaml",
+      "batch_size": 64,
+      "parameters": {
+        "step_lr": {
+          "type": "number",
+          "default": 1e-05,
+          "description": "Native sampler parameter; see the pinned author source.",
+          "exclusive_minimum": 0
+        }
+      },
+      "fixed_parameters": {},
+      "strategy": null,
+      "inputs": {
+        "composition": false,
+        "num_atoms": true,
+        "required_conditions": [],
+        "optional_conditions": [],
+        "units": {
+          "formation_energy_per_atom": "eV/atom",
+          "band_gap": "eV",
+          "e_above_hull": "eV/atom",
+          "pressure_GPa": "GPa",
+          "crystal_system": "author integer encoding 0..6"
+        }
+      },
+      "source": {
+        "repository": "https://github.com/jiaor17/DiffCSP",
+        "revision": "7121d159826efa2ba9500bf299250d96da37f146",
+        "archive_url": "https://codeload.github.com/jiaor17/DiffCSP/zip/7121d159826efa2ba9500bf299250d96da37f146",
+        "license_file": "LICENSE",
+        "required_files": [
+          "diffcsp/common/data_utils.py"
+        ]
+      },
+      "files": [
+        {
+          "path": "epoch=3619-step=43439.ckpt",
+          "sha256": "c52ea30b458c28313eea636e6a27108a772726c6871d0cf0859016ed1ad0969e",
+          "bytes": 49230026,
+          "role": "checkpoint",
+          "hash_provenance": "benchmark receipt / verified local bytes; not necessarily an author-published digest"
+        },
+        {
+          "path": "hparams.yaml",
+          "sha256": "27d8ebd951fcc63188523bac52163b5d728d74159caf7a4813b06c34c61c5654",
+          "bytes": 4324,
+          "role": "configuration",
+          "hash_provenance": "benchmark receipt / verified local bytes; not necessarily an author-published digest"
+        }
+      ],
+      "data_files": [],
+      "data_assets": [],
+      "notes": [
+        "Adapter extracted from benchmark-tested inference code; this package revision has not yet had a new GPU smoke test."
+      ],
+      "validation": {
+        "upstream_adapter": "benchmark-tested",
+        "package_gpu_smoke": false
+      },
+      "aliases": [],
+      "download_status": "partial_or_manual",
+      "environment_profile": "legacy-cu121"
+    },
+    {
+      "id": "dng_diffcsp_mp20",
+      "family": "DiffCSP",
+      "task": "DNG",
+      "runnable": true,
+      "backend": "diffcsp",
+      "native_model": null,
+      "variant": "MP20",
+      "checkpoint": "last.ckpt",
+      "config": "hparams.yaml",
+      "batch_size": 64,
+      "parameters": {
+        "step_lr": {
+          "type": "number",
+          "default": 5e-06,
+          "description": "Native sampler parameter; see the pinned author source.",
+          "exclusive_minimum": 0
+        }
+      },
+      "fixed_parameters": {},
+      "strategy": null,
+      "inputs": {
+        "composition": false,
+        "num_atoms": true,
+        "required_conditions": [],
+        "optional_conditions": [],
+        "units": {
+          "formation_energy_per_atom": "eV/atom",
+          "band_gap": "eV",
+          "e_above_hull": "eV/atom",
+          "pressure_GPa": "GPa",
+          "crystal_system": "author integer encoding 0..6"
+        }
+      },
+      "source": {
+        "repository": "https://github.com/jiaor17/DiffCSP",
+        "revision": "7121d159826efa2ba9500bf299250d96da37f146",
+        "archive_url": "https://codeload.github.com/jiaor17/DiffCSP/zip/7121d159826efa2ba9500bf299250d96da37f146",
+        "license_file": "LICENSE",
+        "required_files": [
+          "diffcsp/common/data_utils.py"
+        ]
+      },
+      "files": [
+        {
+          "path": "last.ckpt",
+          "sha256": "82c0b98040c364a61ec92b9740f8a078ec54353e83949dd5a0c7462177e8b711",
+          "bytes": 49446843,
+          "role": "checkpoint",
+          "hash_provenance": "benchmark receipt / verified local bytes; not necessarily an author-published digest"
+        },
+        {
+          "path": "hparams.yaml",
+          "sha256": "b495b2ae0504801541cbb83e9902792d1d0dddacca30e12eccb2dfd1ba6277d3",
+          "bytes": 4359,
+          "role": "configuration",
+          "hash_provenance": "benchmark receipt / verified local bytes; not necessarily an author-published digest"
+        }
+      ],
+      "data_files": [],
+      "data_assets": [],
+      "notes": [
+        "Adapter extracted from benchmark-tested inference code; this package revision has not yet had a new GPU smoke test."
+      ],
+      "validation": {
+        "upstream_adapter": "benchmark-tested",
+        "package_gpu_smoke": false
+      },
+      "aliases": [],
+      "download_status": "partial_or_manual",
+      "environment_profile": "legacy-cu121"
+    },
+    {
+      "id": "dng_diffcsp_perov",
+      "family": "DiffCSP",
+      "task": "DNG",
+      "runnable": true,
+      "backend": "diffcsp",
+      "native_model": null,
+      "variant": "Perov-5",
+      "checkpoint": "epoch=2749-step=32999.ckpt",
+      "config": "hparams.yaml",
+      "batch_size": 64,
+      "parameters": {
+        "step_lr": {
+          "type": "number",
+          "default": 1e-06,
+          "description": "Native sampler parameter; see the pinned author source.",
+          "exclusive_minimum": 0
+        }
+      },
+      "fixed_parameters": {},
+      "strategy": null,
+      "inputs": {
+        "composition": false,
+        "num_atoms": true,
+        "required_conditions": [],
+        "optional_conditions": [],
+        "units": {
+          "formation_energy_per_atom": "eV/atom",
+          "band_gap": "eV",
+          "e_above_hull": "eV/atom",
+          "pressure_GPa": "GPa",
+          "crystal_system": "author integer encoding 0..6"
+        }
+      },
+      "source": {
+        "repository": "https://github.com/jiaor17/DiffCSP",
+        "revision": "7121d159826efa2ba9500bf299250d96da37f146",
+        "archive_url": "https://codeload.github.com/jiaor17/DiffCSP/zip/7121d159826efa2ba9500bf299250d96da37f146",
+        "license_file": "LICENSE",
+        "required_files": [
+          "diffcsp/common/data_utils.py"
+        ]
+      },
+      "files": [
+        {
+          "path": "epoch=2749-step=32999.ckpt",
+          "sha256": "5b80eac28dd0d7e74ae7ff88b46ebc623f5a348cf4a528d70d84efa8e83bef77",
+          "bytes": 49446843,
+          "role": "checkpoint",
+          "hash_provenance": "benchmark receipt / verified local bytes; not necessarily an author-published digest"
+        },
+        {
+          "path": "hparams.yaml",
+          "sha256": "c8d71bdad9e3408f14bb55323c36aca5d04b38732c1ecb23e194b2e883b5dfb7",
+          "bytes": 4386,
+          "role": "configuration",
+          "hash_provenance": "benchmark receipt / verified local bytes; not necessarily an author-published digest"
+        }
+      ],
+      "data_files": [],
+      "data_assets": [],
+      "notes": [
+        "Adapter extracted from benchmark-tested inference code; this package revision has not yet had a new GPU smoke test."
+      ],
+      "validation": {
+        "upstream_adapter": "benchmark-tested",
+        "package_gpu_smoke": false
+      },
+      "aliases": [],
+      "download_status": "partial_or_manual",
+      "environment_profile": "legacy-cu121"
+    },
+    {
+      "id": "dng_flowllm",
+      "family": "FlowLLM",
+      "task": "DNG",
+      "runnable": false,
+      "parameters": {},
+      "inputs": {
+        "required_conditions": [],
+        "optional_conditions": []
+      },
+      "files": [],
+      "source": {},
+      "download_status": "not_integrated",
+      "notes": [
+        "Complete runnable checkpoint has not been verified."
+      ]
+    },
+    {
+      "id": "dng_flowmm",
+      "family": "FlowMM",
+      "task": "DNG",
+      "runnable": false,
+      "parameters": {},
+      "inputs": {
+        "required_conditions": [],
+        "optional_conditions": []
+      },
+      "files": [],
+      "source": {},
+      "download_status": "not_integrated",
+      "notes": [
+        "Complete runnable checkpoint has not been verified."
+      ]
+    },
+    {
+      "id": "dng_mattergen_chemical_system",
+      "family": "MatterGen",
+      "task": "DNG",
+      "runnable": true,
+      "backend": "mattergen",
+      "native_model": null,
+      "variant": "Alex-MP20",
+      "checkpoint": "checkpoints/last.ckpt",
+      "config": "config.yaml",
+      "batch_size": 32,
+      "parameters": {},
+      "fixed_parameters": {},
+      "strategy": null,
+      "inputs": {
+        "composition": false,
+        "num_atoms": true,
+        "required_conditions": [],
+        "optional_conditions": [],
+        "units": {
+          "formation_energy_per_atom": "eV/atom",
+          "band_gap": "eV",
+          "e_above_hull": "eV/atom",
+          "pressure_GPa": "GPa",
+          "crystal_system": "author integer encoding 0..6"
+        }
+      },
+      "source": {
+        "repository": "https://github.com/microsoft/mattergen",
+        "revision": "92423660a8bd70e83679086e88f88596d484dc16",
+        "archive_url": "https://codeload.github.com/microsoft/mattergen/zip/92423660a8bd70e83679086e88f88596d484dc16",
+        "license_file": "LICENSE",
+        "required_files": [
+          "mattergen/generator.py"
+        ]
+      },
+      "files": [
+        {
+          "path": "checkpoints/last.ckpt",
+          "sha256": "4ad21d977c2b776a31c92498c4d1c88d3e1e286deeb941e997af8e082310b80e",
+          "bytes": 512404276,
+          "role": "checkpoint",
+          "url": "https://huggingface.co/microsoft/mattergen/resolve/5244495dd9a979ff71abc7548a0b14b9deb0069a/checkpoints/chemical_system/checkpoints/last.ckpt",
+          "hash_provenance": "benchmark receipt / verified local bytes; not necessarily an author-published digest"
+        },
+        {
+          "path": "config.yaml",
+          "sha256": "0640de891dc75e34c92c4da022344767918fe4a2300908b1013fe6161f3c2c81",
+          "bytes": 7293,
+          "role": "configuration",
+          "url": "https://huggingface.co/microsoft/mattergen/resolve/5244495dd9a979ff71abc7548a0b14b9deb0069a/checkpoints/chemical_system/config.yaml",
+          "hash_provenance": "benchmark receipt / verified local bytes; not necessarily an author-published digest"
+        }
+      ],
+      "data_files": [],
+      "data_assets": [],
+      "notes": [
+        "Adapter extracted from benchmark-tested inference code; this package revision has not yet had a new GPU smoke test."
+      ],
+      "validation": {
+        "upstream_adapter": "benchmark-tested",
+        "package_gpu_smoke": false
+      },
+      "aliases": [],
+      "download_status": "automatic",
+      "environment_profile": "modern-cu126"
+    },
+    {
+      "id": "dng_mattergen_chemical_system_energy_above_hull",
+      "family": "MatterGen",
+      "task": "DNG",
+      "runnable": true,
+      "backend": "mattergen",
+      "native_model": null,
+      "variant": "Alex-MP20",
+      "checkpoint": "checkpoints/last.ckpt",
+      "config": "config.yaml",
+      "batch_size": 32,
+      "parameters": {},
+      "fixed_parameters": {},
+      "strategy": null,
+      "inputs": {
+        "composition": false,
+        "num_atoms": true,
+        "required_conditions": [],
+        "optional_conditions": [],
+        "units": {
+          "formation_energy_per_atom": "eV/atom",
+          "band_gap": "eV",
+          "e_above_hull": "eV/atom",
+          "pressure_GPa": "GPa",
+          "crystal_system": "author integer encoding 0..6"
+        }
+      },
+      "source": {
+        "repository": "https://github.com/microsoft/mattergen",
+        "revision": "92423660a8bd70e83679086e88f88596d484dc16",
+        "archive_url": "https://codeload.github.com/microsoft/mattergen/zip/92423660a8bd70e83679086e88f88596d484dc16",
+        "license_file": "LICENSE",
+        "required_files": [
+          "mattergen/generator.py"
+        ]
+      },
+      "files": [
+        {
+          "path": "checkpoints/last.ckpt",
+          "sha256": "50d4a51b109b178db98de82849d0ad14397b663526b2387caee3a643f27e326a",
+          "bytes": 562814862,
+          "role": "checkpoint",
+          "url": "https://huggingface.co/microsoft/mattergen/resolve/5244495dd9a979ff71abc7548a0b14b9deb0069a/checkpoints/chemical_system_energy_above_hull/checkpoints/last.ckpt",
+          "hash_provenance": "benchmark receipt / verified local bytes; not necessarily an author-published digest"
+        },
+        {
+          "path": "config.yaml",
+          "sha256": "41dd8cdbeed13c13b2dcfa9d6657b79be3bf9c738bad75c57a6b40f9c948e73d",
+          "bytes": 8392,
+          "role": "configuration",
+          "url": "https://huggingface.co/microsoft/mattergen/resolve/5244495dd9a979ff71abc7548a0b14b9deb0069a/checkpoints/chemical_system_energy_above_hull/config.yaml",
+          "hash_provenance": "benchmark receipt / verified local bytes; not necessarily an author-published digest"
+        }
+      ],
+      "data_files": [],
+      "data_assets": [],
+      "notes": [
+        "Adapter extracted from benchmark-tested inference code; this package revision has not yet had a new GPU smoke test."
+      ],
+      "validation": {
+        "upstream_adapter": "benchmark-tested",
+        "package_gpu_smoke": false
+      },
+      "aliases": [],
+      "download_status": "automatic",
+      "environment_profile": "modern-cu126"
+    },
+    {
+      "id": "dng_mattergen_dft_band_gap",
+      "family": "MatterGen",
+      "task": "DNG",
+      "runnable": true,
+      "backend": "mattergen",
+      "native_model": null,
+      "variant": "Alex-MP20",
+      "checkpoint": "checkpoints/last.ckpt",
+      "config": "config.yaml",
+      "batch_size": 32,
+      "parameters": {},
+      "fixed_parameters": {},
+      "strategy": null,
+      "inputs": {
+        "composition": false,
+        "num_atoms": true,
+        "required_conditions": [],
+        "optional_conditions": [],
+        "units": {
+          "formation_energy_per_atom": "eV/atom",
+          "band_gap": "eV",
+          "e_above_hull": "eV/atom",
+          "pressure_GPa": "GPa",
+          "crystal_system": "author integer encoding 0..6"
+        }
+      },
+      "source": {
+        "repository": "https://github.com/microsoft/mattergen",
+        "revision": "92423660a8bd70e83679086e88f88596d484dc16",
+        "archive_url": "https://codeload.github.com/microsoft/mattergen/zip/92423660a8bd70e83679086e88f88596d484dc16",
+        "license_file": "LICENSE",
+        "required_files": [
+          "mattergen/generator.py"
+        ]
+      },
+      "files": [
+        {
+          "path": "checkpoints/last.ckpt",
+          "sha256": "864ebbfd360e0a8287287d290a552da6b6bd92d67418a6a40be419ed3acd5e7e",
+          "bytes": 511777150,
+          "role": "checkpoint",
+          "url": "https://huggingface.co/microsoft/mattergen/resolve/5244495dd9a979ff71abc7548a0b14b9deb0069a/checkpoints/dft_band_gap/checkpoints/last.ckpt",
+          "hash_provenance": "benchmark receipt / verified local bytes; not necessarily an author-published digest"
+        },
+        {
+          "path": "config.yaml",
+          "sha256": "0e14dfe5ce3906fb5c6d80f9ef000278a9c679f639f7712e7690f7c4a9431e6e",
+          "bytes": 7309,
+          "role": "configuration",
+          "url": "https://huggingface.co/microsoft/mattergen/resolve/5244495dd9a979ff71abc7548a0b14b9deb0069a/checkpoints/dft_band_gap/config.yaml",
+          "hash_provenance": "benchmark receipt / verified local bytes; not necessarily an author-published digest"
+        }
+      ],
+      "data_files": [],
+      "data_assets": [],
+      "notes": [
+        "Adapter extracted from benchmark-tested inference code; this package revision has not yet had a new GPU smoke test."
+      ],
+      "validation": {
+        "upstream_adapter": "benchmark-tested",
+        "package_gpu_smoke": false
+      },
+      "aliases": [],
+      "download_status": "automatic",
+      "environment_profile": "modern-cu126"
+    },
+    {
+      "id": "dng_mattergen_dft_mag_density",
+      "family": "MatterGen",
+      "task": "DNG",
+      "runnable": true,
+      "backend": "mattergen",
+      "native_model": null,
+      "variant": "Alex-MP20",
+      "checkpoint": "checkpoints/last.ckpt",
+      "config": "config.yaml",
+      "batch_size": 32,
+      "parameters": {},
+      "fixed_parameters": {},
+      "strategy": null,
+      "inputs": {
+        "composition": false,
+        "num_atoms": true,
+        "required_conditions": [],
+        "optional_conditions": [],
+        "units": {
+          "formation_energy_per_atom": "eV/atom",
+          "band_gap": "eV",
+          "e_above_hull": "eV/atom",
+          "pressure_GPa": "GPa",
+          "crystal_system": "author integer encoding 0..6"
+        }
+      },
+      "source": {
+        "repository": "https://github.com/microsoft/mattergen",
+        "revision": "92423660a8bd70e83679086e88f88596d484dc16",
+        "archive_url": "https://codeload.github.com/microsoft/mattergen/zip/92423660a8bd70e83679086e88f88596d484dc16",
+        "license_file": "LICENSE",
+        "required_files": [
+          "mattergen/generator.py"
+        ]
+      },
+      "files": [
+        {
+          "path": "checkpoints/last.ckpt",
+          "sha256": "01dd3e86805165412e0810e2a77a4756f8e1020f3ff2707c74af0a3f88a1bb8e",
+          "bytes": 511777278,
+          "role": "checkpoint",
+          "url": "https://huggingface.co/microsoft/mattergen/resolve/5244495dd9a979ff71abc7548a0b14b9deb0069a/checkpoints/dft_mag_density/checkpoints/last.ckpt",
+          "hash_provenance": "benchmark receipt / verified local bytes; not necessarily an author-published digest"
+        },
+        {
+          "path": "config.yaml",
+          "sha256": "6129b1a2329c8031ae162687ab02c3652faf8ef3e59ae9b74163b9f829233155",
+          "bytes": 7336,
+          "role": "configuration",
+          "url": "https://huggingface.co/microsoft/mattergen/resolve/5244495dd9a979ff71abc7548a0b14b9deb0069a/checkpoints/dft_mag_density/config.yaml",
+          "hash_provenance": "benchmark receipt / verified local bytes; not necessarily an author-published digest"
+        }
+      ],
+      "data_files": [],
+      "data_assets": [],
+      "notes": [
+        "Adapter extracted from benchmark-tested inference code; this package revision has not yet had a new GPU smoke test."
+      ],
+      "validation": {
+        "upstream_adapter": "benchmark-tested",
+        "package_gpu_smoke": false
+      },
+      "aliases": [],
+      "download_status": "automatic",
+      "environment_profile": "modern-cu126"
+    },
+    {
+      "id": "dng_mattergen_dft_mag_density_hhi_score",
+      "family": "MatterGen",
+      "task": "DNG",
+      "runnable": true,
+      "backend": "mattergen",
+      "native_model": null,
+      "variant": "Alex-MP20",
+      "checkpoint": "checkpoints/last.ckpt",
+      "config": "config.yaml",
+      "batch_size": 32,
+      "parameters": {},
+      "fixed_parameters": {},
+      "strategy": null,
+      "inputs": {
+        "composition": false,
+        "num_atoms": true,
+        "required_conditions": [],
+        "optional_conditions": [],
+        "units": {
+          "formation_energy_per_atom": "eV/atom",
+          "band_gap": "eV",
+          "e_above_hull": "eV/atom",
+          "pressure_GPa": "GPa",
+          "crystal_system": "author integer encoding 0..6"
+        }
+      },
+      "source": {
+        "repository": "https://github.com/microsoft/mattergen",
+        "revision": "92423660a8bd70e83679086e88f88596d484dc16",
+        "archive_url": "https://codeload.github.com/microsoft/mattergen/zip/92423660a8bd70e83679086e88f88596d484dc16",
+        "license_file": "LICENSE",
+        "required_files": [
+          "mattergen/generator.py"
+        ]
+      },
+      "files": [
+        {
+          "path": "checkpoints/last.ckpt",
+          "sha256": "98a4f2f9263b013d7d94a04c08e6928f90933d5f02c75f9b58c12609dddef016",
+          "bytes": 562187480,
+          "role": "checkpoint",
+          "url": "https://huggingface.co/microsoft/mattergen/resolve/5244495dd9a979ff71abc7548a0b14b9deb0069a/checkpoints/dft_mag_density_hhi_score/checkpoints/last.ckpt",
+          "hash_provenance": "benchmark receipt / verified local bytes; not necessarily an author-published digest"
+        },
+        {
+          "path": "config.yaml",
+          "sha256": "2d0bf4632917d19449a170125e0fe2d8d00dc709137b63612d53e3aa7fa901f3",
+          "bytes": 8364,
+          "role": "configuration",
+          "url": "https://huggingface.co/microsoft/mattergen/resolve/5244495dd9a979ff71abc7548a0b14b9deb0069a/checkpoints/dft_mag_density_hhi_score/config.yaml",
+          "hash_provenance": "benchmark receipt / verified local bytes; not necessarily an author-published digest"
+        }
+      ],
+      "data_files": [],
+      "data_assets": [],
+      "notes": [
+        "Adapter extracted from benchmark-tested inference code; this package revision has not yet had a new GPU smoke test."
+      ],
+      "validation": {
+        "upstream_adapter": "benchmark-tested",
+        "package_gpu_smoke": false
+      },
+      "aliases": [],
+      "download_status": "automatic",
+      "environment_profile": "modern-cu126"
+    },
+    {
+      "id": "dng_mattergen_mattergen_base",
+      "family": "MatterGen",
+      "task": "DNG",
+      "runnable": true,
+      "backend": "mattergen",
+      "native_model": null,
+      "variant": "Alex-MP20",
+      "checkpoint": "checkpoints/last.ckpt",
+      "config": "config.yaml",
+      "batch_size": 32,
+      "parameters": {},
+      "fixed_parameters": {},
+      "strategy": null,
+      "inputs": {
+        "composition": false,
+        "num_atoms": true,
+        "required_conditions": [],
+        "optional_conditions": [],
+        "units": {
+          "formation_energy_per_atom": "eV/atom",
+          "band_gap": "eV",
+          "e_above_hull": "eV/atom",
+          "pressure_GPa": "GPa",
+          "crystal_system": "author integer encoding 0..6"
+        }
+      },
+      "source": {
+        "repository": "https://github.com/microsoft/mattergen",
+        "revision": "92423660a8bd70e83679086e88f88596d484dc16",
+        "archive_url": "https://codeload.github.com/microsoft/mattergen/zip/92423660a8bd70e83679086e88f88596d484dc16",
+        "license_file": "LICENSE",
+        "required_files": [
+          "mattergen/generator.py"
+        ]
+      },
+      "files": [
+        {
+          "path": "checkpoints/last.ckpt",
+          "sha256": "81668ee12afc1ee1b037f362420730de3460bfd2d36e547585fdcb911a3dfdef",
+          "bytes": 461370350,
+          "role": "checkpoint",
+          "url": "https://huggingface.co/microsoft/mattergen/resolve/5244495dd9a979ff71abc7548a0b14b9deb0069a/checkpoints/mattergen_base/checkpoints/last.ckpt",
+          "hash_provenance": "benchmark receipt / verified local bytes; not necessarily an author-published digest"
+        },
+        {
+          "path": "config.yaml",
+          "sha256": "01648f40a8227b01b1dbc1090bf0f8229bb3241845ae9ac57af96b31e595bda7",
+          "bytes": 5485,
+          "role": "configuration",
+          "url": "https://huggingface.co/microsoft/mattergen/resolve/5244495dd9a979ff71abc7548a0b14b9deb0069a/checkpoints/mattergen_base/config.yaml",
+          "hash_provenance": "benchmark receipt / verified local bytes; not necessarily an author-published digest"
+        }
+      ],
+      "data_files": [],
+      "data_assets": [],
+      "notes": [
+        "Adapter extracted from benchmark-tested inference code; this package revision has not yet had a new GPU smoke test."
+      ],
+      "validation": {
+        "upstream_adapter": "benchmark-tested",
+        "package_gpu_smoke": false
+      },
+      "aliases": [],
+      "download_status": "automatic",
+      "environment_profile": "modern-cu126"
+    },
+    {
+      "id": "dng_mattergen_ml_bulk_modulus",
+      "family": "MatterGen",
+      "task": "DNG",
+      "runnable": true,
+      "backend": "mattergen",
+      "native_model": null,
+      "variant": "Alex-MP20",
+      "checkpoint": "checkpoints/last.ckpt",
+      "config": "config.yaml",
+      "batch_size": 32,
+      "parameters": {},
+      "fixed_parameters": {},
+      "strategy": null,
+      "inputs": {
+        "composition": false,
+        "num_atoms": true,
+        "required_conditions": [],
+        "optional_conditions": [],
+        "units": {
+          "formation_energy_per_atom": "eV/atom",
+          "band_gap": "eV",
+          "e_above_hull": "eV/atom",
+          "pressure_GPa": "GPa",
+          "crystal_system": "author integer encoding 0..6"
+        }
+      },
+      "source": {
+        "repository": "https://github.com/microsoft/mattergen",
+        "revision": "92423660a8bd70e83679086e88f88596d484dc16",
+        "archive_url": "https://codeload.github.com/microsoft/mattergen/zip/92423660a8bd70e83679086e88f88596d484dc16",
+        "license_file": "LICENSE",
+        "required_files": [
+          "mattergen/generator.py"
+        ]
+      },
+      "files": [
+        {
+          "path": "checkpoints/last.ckpt",
+          "sha256": "67f7f5e28695776ed285a293b30160f8b546063cbac4a763a36f6ca3f6242db6",
+          "bytes": 511777406,
+          "role": "checkpoint",
+          "url": "https://huggingface.co/microsoft/mattergen/resolve/5244495dd9a979ff71abc7548a0b14b9deb0069a/checkpoints/ml_bulk_modulus/checkpoints/last.ckpt",
+          "hash_provenance": "benchmark receipt / verified local bytes; not necessarily an author-published digest"
+        },
+        {
+          "path": "config.yaml",
+          "sha256": "4313ef58d14b14941434a33e6003e77a3b168e53cececa268384555edeef8e2a",
+          "bytes": 7414,
+          "role": "configuration",
+          "url": "https://huggingface.co/microsoft/mattergen/resolve/5244495dd9a979ff71abc7548a0b14b9deb0069a/checkpoints/ml_bulk_modulus/config.yaml",
+          "hash_provenance": "benchmark receipt / verified local bytes; not necessarily an author-published digest"
+        }
+      ],
+      "data_files": [],
+      "data_assets": [],
+      "notes": [
+        "Adapter extracted from benchmark-tested inference code; this package revision has not yet had a new GPU smoke test."
+      ],
+      "validation": {
+        "upstream_adapter": "benchmark-tested",
+        "package_gpu_smoke": false
+      },
+      "aliases": [],
+      "download_status": "automatic",
+      "environment_profile": "modern-cu126"
+    },
+    {
+      "id": "dng_mattergen_mp_20_base",
+      "family": "MatterGen",
+      "task": "DNG",
+      "runnable": true,
+      "backend": "mattergen",
+      "native_model": null,
+      "variant": "MP20",
+      "checkpoint": "checkpoints/last.ckpt",
+      "config": "config.yaml",
+      "batch_size": 32,
+      "parameters": {},
+      "fixed_parameters": {},
+      "strategy": null,
+      "inputs": {
+        "composition": false,
+        "num_atoms": true,
+        "required_conditions": [],
+        "optional_conditions": [],
+        "units": {
+          "formation_energy_per_atom": "eV/atom",
+          "band_gap": "eV",
+          "e_above_hull": "eV/atom",
+          "pressure_GPa": "GPa",
+          "crystal_system": "author integer encoding 0..6"
+        }
+      },
+      "source": {
+        "repository": "https://github.com/microsoft/mattergen",
+        "revision": "92423660a8bd70e83679086e88f88596d484dc16",
+        "archive_url": "https://codeload.github.com/microsoft/mattergen/zip/92423660a8bd70e83679086e88f88596d484dc16",
+        "license_file": "LICENSE",
+        "required_files": [
+          "mattergen/generator.py"
+        ]
+      },
+      "files": [
+        {
+          "path": "checkpoints/last.ckpt",
+          "sha256": "ffb80e4425a6f99f479a67b8cd111885d45117234e8947ff77eb3a55df420b9a",
+          "bytes": 461369442,
+          "role": "checkpoint",
+          "url": "https://huggingface.co/microsoft/mattergen/resolve/5244495dd9a979ff71abc7548a0b14b9deb0069a/checkpoints/mp_20_base/checkpoints/last.ckpt",
+          "hash_provenance": "benchmark receipt / verified local bytes; not necessarily an author-published digest"
+        },
+        {
+          "path": "config.yaml",
+          "sha256": "cf2798a87227fb332f5ff4cb7030149ea0099ffbd61bfe7b6da19a1290667d43",
+          "bytes": 6025,
+          "role": "configuration",
+          "url": "https://huggingface.co/microsoft/mattergen/resolve/5244495dd9a979ff71abc7548a0b14b9deb0069a/checkpoints/mp_20_base/config.yaml",
+          "hash_provenance": "Pinned upstream Git blob verified; SHA256 computed from its bytes"
+        }
+      ],
+      "data_files": [],
+      "data_assets": [],
+      "notes": [
+        "Adapter extracted from benchmark-tested inference code; this package revision has not yet had a new GPU smoke test."
+      ],
+      "validation": {
+        "upstream_adapter": "benchmark-tested",
+        "package_gpu_smoke": false
+      },
+      "aliases": [],
+      "download_status": "automatic",
+      "environment_profile": "modern-cu126"
+    },
+    {
+      "id": "dng_mattergen_space_group",
+      "family": "MatterGen",
+      "task": "DNG",
+      "runnable": true,
+      "backend": "mattergen",
+      "native_model": null,
+      "variant": "Alex-MP20",
+      "checkpoint": "checkpoints/last.ckpt",
+      "config": "config.yaml",
+      "batch_size": 32,
+      "parameters": {},
+      "fixed_parameters": {},
+      "strategy": null,
+      "inputs": {
+        "composition": false,
+        "num_atoms": true,
+        "required_conditions": [],
+        "optional_conditions": [],
+        "units": {
+          "formation_energy_per_atom": "eV/atom",
+          "band_gap": "eV",
+          "e_above_hull": "eV/atom",
+          "pressure_GPa": "GPa",
+          "crystal_system": "author integer encoding 0..6"
+        }
+      },
+      "source": {
+        "repository": "https://github.com/microsoft/mattergen",
+        "revision": "92423660a8bd70e83679086e88f88596d484dc16",
+        "archive_url": "https://codeload.github.com/microsoft/mattergen/zip/92423660a8bd70e83679086e88f88596d484dc16",
+        "license_file": "LICENSE",
+        "required_files": [
+          "mattergen/generator.py"
+        ]
+      },
+      "files": [
+        {
+          "path": "checkpoints/last.ckpt",
+          "sha256": "1b6ab06739f4319d75f4a19960840ec3c8d3d32ee842c996876ef9d8b188e4bb",
+          "bytes": 513189244,
+          "role": "checkpoint",
+          "url": "https://huggingface.co/microsoft/mattergen/resolve/5244495dd9a979ff71abc7548a0b14b9deb0069a/checkpoints/space_group/checkpoints/last.ckpt",
+          "hash_provenance": "benchmark receipt / verified local bytes; not necessarily an author-published digest"
+        },
+        {
+          "path": "config.yaml",
+          "sha256": "75ebcb5bcf3fc2f1c78aeb9a99c88bd99ebd61fcdaa5fe9463344a7c29df62ac",
+          "bytes": 7244,
+          "role": "configuration",
+          "url": "https://huggingface.co/microsoft/mattergen/resolve/5244495dd9a979ff71abc7548a0b14b9deb0069a/checkpoints/space_group/config.yaml",
+          "hash_provenance": "benchmark receipt / verified local bytes; not necessarily an author-published digest"
+        }
+      ],
+      "data_files": [],
+      "data_assets": [],
+      "notes": [
+        "Adapter extracted from benchmark-tested inference code; this package revision has not yet had a new GPU smoke test."
+      ],
+      "validation": {
+        "upstream_adapter": "benchmark-tested",
+        "package_gpu_smoke": false
+      },
+      "aliases": [],
+      "download_status": "automatic",
+      "environment_profile": "modern-cu126"
+    },
+    {
+      "id": "dng_omatg_EncDec-ODE-Gamma",
+      "family": "OMatG",
+      "task": "DNG",
+      "runnable": true,
+      "backend": "omatg",
+      "native_model": null,
+      "variant": "MP20",
+      "checkpoint": "checkpoint.ckpt",
+      "config": "train.yaml",
+      "batch_size": 64,
+      "parameters": {
+        "integration_time_steps": {
+          "type": "integer",
+          "default": 840,
+          "description": "Native sampler parameter; see the pinned author source.",
+          "minimum": 1
+        }
+      },
+      "fixed_parameters": {},
+      "strategy": null,
+      "inputs": {
+        "composition": false,
+        "num_atoms": true,
+        "required_conditions": [],
+        "optional_conditions": [],
+        "units": {
+          "formation_energy_per_atom": "eV/atom",
+          "band_gap": "eV",
+          "e_above_hull": "eV/atom",
+          "pressure_GPa": "GPa",
+          "crystal_system": "author integer encoding 0..6"
+        }
+      },
+      "source": {
+        "repository": "https://github.com/FERMat-ML/OMatG",
+        "revision": "ed80cb86fd69d4f4d14164c6635b0a8d4939b34f",
+        "archive_url": "https://codeload.github.com/FERMat-ML/OMatG/zip/ed80cb86fd69d4f4d14164c6635b0a8d4939b34f",
+        "license_file": "LICENSE",
+        "required_files": [
+          "omg/omg_lightning.py"
+        ]
+      },
+      "files": [
+        {
+          "path": "checkpoint.ckpt",
+          "sha256": "2b523412c0a025405dbef142ff19d6ae264152a73bc7361a745bd4ed8fc3829e",
+          "bytes": 49646459,
+          "role": "checkpoint",
+          "url": "https://huggingface.co/OMatG/MP-20-DNG/resolve/6af2cc9a1fa569341fb7a08a542490868ab84867/EncDec-ODE-Gamma/checkpoint.ckpt",
+          "hash_provenance": "benchmark receipt / verified local bytes; not necessarily an author-published digest"
+        },
+        {
+          "path": "train.yaml",
+          "sha256": "564a25b32d32e8104739d2f0fb559570a96674c04abb42e8ca854031021fc6ef",
+          "bytes": 5372,
+          "role": "configuration",
+          "url": "https://huggingface.co/OMatG/MP-20-DNG/resolve/6af2cc9a1fa569341fb7a08a542490868ab84867/EncDec-ODE-Gamma/train.yaml",
+          "hash_provenance": "benchmark receipt / verified local bytes; not necessarily an author-published digest"
+        }
+      ],
+      "data_files": [],
+      "data_assets": [],
+      "notes": [
+        "Adapter extracted from benchmark-tested inference code; this package revision has not yet had a new GPU smoke test."
+      ],
+      "validation": {
+        "upstream_adapter": "benchmark-tested",
+        "package_gpu_smoke": false
+      },
+      "aliases": [],
+      "download_status": "automatic",
+      "environment_profile": "modern-cu126"
+    },
+    {
+      "id": "dng_omatg_EncDec-SDE-Gamma",
+      "family": "OMatG",
+      "task": "DNG",
+      "runnable": true,
+      "backend": "omatg",
+      "native_model": null,
+      "variant": "MP20",
+      "checkpoint": "checkpoint.ckpt",
+      "config": "train.yaml",
+      "batch_size": 64,
+      "parameters": {
+        "integration_time_steps": {
+          "type": "integer",
+          "default": 610,
+          "description": "Native sampler parameter; see the pinned author source.",
+          "minimum": 1
+        }
+      },
+      "fixed_parameters": {},
+      "strategy": null,
+      "inputs": {
+        "composition": false,
+        "num_atoms": true,
+        "required_conditions": [],
+        "optional_conditions": [],
+        "units": {
+          "formation_energy_per_atom": "eV/atom",
+          "band_gap": "eV",
+          "e_above_hull": "eV/atom",
+          "pressure_GPa": "GPa",
+          "crystal_system": "author integer encoding 0..6"
+        }
+      },
+      "source": {
+        "repository": "https://github.com/FERMat-ML/OMatG",
+        "revision": "ed80cb86fd69d4f4d14164c6635b0a8d4939b34f",
+        "archive_url": "https://codeload.github.com/FERMat-ML/OMatG/zip/ed80cb86fd69d4f4d14164c6635b0a8d4939b34f",
+        "license_file": "LICENSE",
+        "required_files": [
+          "omg/omg_lightning.py"
+        ]
+      },
+      "files": [
+        {
+          "path": "checkpoint.ckpt",
+          "sha256": "5fc8c4eab874d8a3e028a27e3ab281fa1eaeacc504c5aad1f9a6c9e8fd12bce1",
+          "bytes": 148488986,
+          "role": "checkpoint",
+          "url": "https://huggingface.co/OMatG/MP-20-DNG/resolve/6af2cc9a1fa569341fb7a08a542490868ab84867/EncDec-SDE-Gamma/checkpoint.ckpt",
+          "hash_provenance": "benchmark receipt / verified local bytes; not necessarily an author-published digest"
+        },
+        {
+          "path": "train.yaml",
+          "sha256": "29a51cb189944c8e0ceebd035f999ac24eedffeb728177b5b882f55131fc2a6b",
+          "bytes": 6243,
+          "role": "configuration",
+          "url": "https://huggingface.co/OMatG/MP-20-DNG/resolve/6af2cc9a1fa569341fb7a08a542490868ab84867/EncDec-SDE-Gamma/train.yaml",
+          "hash_provenance": "benchmark receipt / verified local bytes; not necessarily an author-published digest"
+        }
+      ],
+      "data_files": [],
+      "data_assets": [],
+      "notes": [
+        "Adapter extracted from benchmark-tested inference code; this package revision has not yet had a new GPU smoke test."
+      ],
+      "validation": {
+        "upstream_adapter": "benchmark-tested",
+        "package_gpu_smoke": false
+      },
+      "aliases": [],
+      "download_status": "automatic",
+      "environment_profile": "modern-cu126"
+    },
+    {
+      "id": "dng_omatg_Linear-ODE",
+      "family": "OMatG",
+      "task": "DNG",
+      "runnable": true,
+      "backend": "omatg",
+      "native_model": null,
+      "variant": "MP20",
+      "checkpoint": "checkpoint.ckpt",
+      "config": "train.yaml",
+      "batch_size": 64,
+      "parameters": {
+        "integration_time_steps": {
+          "type": "integer",
+          "default": 150,
+          "description": "Native sampler parameter; see the pinned author source.",
+          "minimum": 1
+        }
+      },
+      "fixed_parameters": {},
+      "strategy": null,
+      "inputs": {
+        "composition": false,
+        "num_atoms": true,
+        "required_conditions": [],
+        "optional_conditions": [],
+        "units": {
+          "formation_energy_per_atom": "eV/atom",
+          "band_gap": "eV",
+          "e_above_hull": "eV/atom",
+          "pressure_GPa": "GPa",
+          "crystal_system": "author integer encoding 0..6"
+        }
+      },
+      "source": {
+        "repository": "https://github.com/FERMat-ML/OMatG",
+        "revision": "ed80cb86fd69d4f4d14164c6635b0a8d4939b34f",
+        "archive_url": "https://codeload.github.com/FERMat-ML/OMatG/zip/ed80cb86fd69d4f4d14164c6635b0a8d4939b34f",
+        "license_file": "LICENSE",
+        "required_files": [
+          "omg/omg_lightning.py"
+        ]
+      },
+      "files": [
+        {
+          "path": "checkpoint.ckpt",
+          "sha256": "9d14cec97c25c273f97009965293702ec5eda1f56648cfa0f2fac0acdf6b3459",
+          "bytes": 49646459,
+          "role": "checkpoint",
+          "url": "https://huggingface.co/OMatG/MP-20-DNG/resolve/6af2cc9a1fa569341fb7a08a542490868ab84867/Linear-ODE/checkpoint.ckpt",
+          "hash_provenance": "benchmark receipt / verified local bytes; not necessarily an author-published digest"
+        },
+        {
+          "path": "train.yaml",
+          "sha256": "aea58488f2a734021049079d3add75c437b13a2db18345ab0f0879c7c2172c16",
+          "bytes": 5328,
+          "role": "configuration",
+          "url": "https://huggingface.co/OMatG/MP-20-DNG/resolve/6af2cc9a1fa569341fb7a08a542490868ab84867/Linear-ODE/train.yaml",
+          "hash_provenance": "benchmark receipt / verified local bytes; not necessarily an author-published digest"
+        }
+      ],
+      "data_files": [],
+      "data_assets": [],
+      "notes": [
+        "Adapter extracted from benchmark-tested inference code; this package revision has not yet had a new GPU smoke test."
+      ],
+      "validation": {
+        "upstream_adapter": "benchmark-tested",
+        "package_gpu_smoke": false
+      },
+      "aliases": [],
+      "download_status": "automatic",
+      "environment_profile": "modern-cu126"
+    },
+    {
+      "id": "dng_omatg_Linear-ODE-Gamma",
+      "family": "OMatG",
+      "task": "DNG",
+      "runnable": true,
+      "backend": "omatg",
+      "native_model": null,
+      "variant": "MP20",
+      "checkpoint": "checkpoint.ckpt",
+      "config": "train.yaml",
+      "batch_size": 64,
+      "parameters": {
+        "integration_time_steps": {
+          "type": "integer",
+          "default": 130,
+          "description": "Native sampler parameter; see the pinned author source.",
+          "minimum": 1
+        }
+      },
+      "fixed_parameters": {},
+      "strategy": null,
+      "inputs": {
+        "composition": false,
+        "num_atoms": true,
+        "required_conditions": [],
+        "optional_conditions": [],
+        "units": {
+          "formation_energy_per_atom": "eV/atom",
+          "band_gap": "eV",
+          "e_above_hull": "eV/atom",
+          "pressure_GPa": "GPa",
+          "crystal_system": "author integer encoding 0..6"
+        }
+      },
+      "source": {
+        "repository": "https://github.com/FERMat-ML/OMatG",
+        "revision": "ed80cb86fd69d4f4d14164c6635b0a8d4939b34f",
+        "archive_url": "https://codeload.github.com/FERMat-ML/OMatG/zip/ed80cb86fd69d4f4d14164c6635b0a8d4939b34f",
+        "license_file": "LICENSE",
+        "required_files": [
+          "omg/omg_lightning.py"
+        ]
+      },
+      "files": [
+        {
+          "path": "checkpoint.ckpt",
+          "sha256": "b48d4872da5214a5b9f72b34ea8850f1971117b0b2f1b1c213f61f7ffbcd7115",
+          "bytes": 148513562,
+          "role": "checkpoint",
+          "url": "https://huggingface.co/OMatG/MP-20-DNG/resolve/6af2cc9a1fa569341fb7a08a542490868ab84867/Linear-ODE-Gamma/checkpoint.ckpt",
+          "hash_provenance": "benchmark receipt / verified local bytes; not necessarily an author-published digest"
+        },
+        {
+          "path": "train.yaml",
+          "sha256": "c943f04b6f613909088d1f4739afd039bcecbc873e7b8368c6b6f8eb3f20559f",
+          "bytes": 6249,
+          "role": "configuration",
+          "url": "https://huggingface.co/OMatG/MP-20-DNG/resolve/6af2cc9a1fa569341fb7a08a542490868ab84867/Linear-ODE-Gamma/train.yaml",
+          "hash_provenance": "benchmark receipt / verified local bytes; not necessarily an author-published digest"
+        }
+      ],
+      "data_files": [],
+      "data_assets": [],
+      "notes": [
+        "Adapter extracted from benchmark-tested inference code; this package revision has not yet had a new GPU smoke test."
+      ],
+      "validation": {
+        "upstream_adapter": "benchmark-tested",
+        "package_gpu_smoke": false
+      },
+      "aliases": [],
+      "download_status": "automatic",
+      "environment_profile": "modern-cu126"
+    },
+    {
+      "id": "dng_omatg_Linear-SDE-Gamma",
+      "family": "OMatG",
+      "task": "DNG",
+      "runnable": true,
+      "backend": "omatg",
+      "native_model": null,
+      "variant": "MP20",
+      "checkpoint": "checkpoint.ckpt",
+      "config": "train.yaml",
+      "batch_size": 64,
+      "parameters": {
+        "integration_time_steps": {
+          "type": "integer",
+          "default": 710,
+          "description": "Native sampler parameter; see the pinned author source.",
+          "minimum": 1
+        }
+      },
+      "fixed_parameters": {},
+      "strategy": null,
+      "inputs": {
+        "composition": false,
+        "num_atoms": true,
+        "required_conditions": [],
+        "optional_conditions": [],
+        "units": {
+          "formation_energy_per_atom": "eV/atom",
+          "band_gap": "eV",
+          "e_above_hull": "eV/atom",
+          "pressure_GPa": "GPa",
+          "crystal_system": "author integer encoding 0..6"
+        }
+      },
+      "source": {
+        "repository": "https://github.com/FERMat-ML/OMatG",
+        "revision": "ed80cb86fd69d4f4d14164c6635b0a8d4939b34f",
+        "archive_url": "https://codeload.github.com/FERMat-ML/OMatG/zip/ed80cb86fd69d4f4d14164c6635b0a8d4939b34f",
+        "license_file": "LICENSE",
+        "required_files": [
+          "omg/omg_lightning.py"
+        ]
+      },
+      "files": [
+        {
+          "path": "checkpoint.ckpt",
+          "sha256": "5f3b100272b05d7e7c43da67a9bf7749c6e51be7ca025894bab2c383508e88f2",
+          "bytes": 148488986,
+          "role": "checkpoint",
+          "url": "https://huggingface.co/OMatG/MP-20-DNG/resolve/6af2cc9a1fa569341fb7a08a542490868ab84867/Linear-SDE-Gamma/checkpoint.ckpt",
+          "hash_provenance": "benchmark receipt / verified local bytes; not necessarily an author-published digest"
+        },
+        {
+          "path": "train.yaml",
+          "sha256": "02434bdbf6998e5a9ec03749832d0fef86eba83b82fe287ba585239da67c92cb",
+          "bytes": 5914,
+          "role": "configuration",
+          "url": "https://huggingface.co/OMatG/MP-20-DNG/resolve/6af2cc9a1fa569341fb7a08a542490868ab84867/Linear-SDE-Gamma/train.yaml",
+          "hash_provenance": "benchmark receipt / verified local bytes; not necessarily an author-published digest"
+        }
+      ],
+      "data_files": [],
+      "data_assets": [],
+      "notes": [
+        "Adapter extracted from benchmark-tested inference code; this package revision has not yet had a new GPU smoke test."
+      ],
+      "validation": {
+        "upstream_adapter": "benchmark-tested",
+        "package_gpu_smoke": false
+      },
+      "aliases": [],
+      "download_status": "automatic",
+      "environment_profile": "modern-cu126"
+    },
+    {
+      "id": "dng_omatg_Trig-ODE",
+      "family": "OMatG",
+      "task": "DNG",
+      "runnable": true,
+      "backend": "omatg",
+      "native_model": null,
+      "variant": "MP20",
+      "checkpoint": "checkpoint.ckpt",
+      "config": "train.yaml",
+      "batch_size": 64,
+      "parameters": {
+        "integration_time_steps": {
+          "type": "integer",
+          "default": 860,
+          "description": "Native sampler parameter; see the pinned author source.",
+          "minimum": 1
+        }
+      },
+      "fixed_parameters": {},
+      "strategy": null,
+      "inputs": {
+        "composition": false,
+        "num_atoms": true,
+        "required_conditions": [],
+        "optional_conditions": [],
+        "units": {
+          "formation_energy_per_atom": "eV/atom",
+          "band_gap": "eV",
+          "e_above_hull": "eV/atom",
+          "pressure_GPa": "GPa",
+          "crystal_system": "author integer encoding 0..6"
+        }
+      },
+      "source": {
+        "repository": "https://github.com/FERMat-ML/OMatG",
+        "revision": "ed80cb86fd69d4f4d14164c6635b0a8d4939b34f",
+        "archive_url": "https://codeload.github.com/FERMat-ML/OMatG/zip/ed80cb86fd69d4f4d14164c6635b0a8d4939b34f",
+        "license_file": "LICENSE",
+        "required_files": [
+          "omg/omg_lightning.py"
+        ]
+      },
+      "files": [
+        {
+          "path": "checkpoint.ckpt",
+          "sha256": "cc280c6c5eb471fec832163a87c83efcea71cddf19bb432d9a000f3b7079bf3c",
+          "bytes": 148475863,
+          "role": "checkpoint",
+          "url": "https://huggingface.co/OMatG/MP-20-DNG/resolve/6af2cc9a1fa569341fb7a08a542490868ab84867/Trig-ODE/checkpoint.ckpt",
+          "hash_provenance": "benchmark receipt / verified local bytes; not necessarily an author-published digest"
+        },
+        {
+          "path": "train.yaml",
+          "sha256": "e559363df9e36bd0ec64c78e83e489f1b2608a35b3b88c48f91ebfb621f004d8",
+          "bytes": 5646,
+          "role": "configuration",
+          "url": "https://huggingface.co/OMatG/MP-20-DNG/resolve/6af2cc9a1fa569341fb7a08a542490868ab84867/Trig-ODE/train.yaml",
+          "hash_provenance": "benchmark receipt / verified local bytes; not necessarily an author-published digest"
+        }
+      ],
+      "data_files": [],
+      "data_assets": [],
+      "notes": [
+        "Adapter extracted from benchmark-tested inference code; this package revision has not yet had a new GPU smoke test."
+      ],
+      "validation": {
+        "upstream_adapter": "benchmark-tested",
+        "package_gpu_smoke": false
+      },
+      "aliases": [],
+      "download_status": "automatic",
+      "environment_profile": "modern-cu126"
+    },
+    {
+      "id": "dng_omatg_Trig-ODE-Gamma",
+      "family": "OMatG",
+      "task": "DNG",
+      "runnable": true,
+      "backend": "omatg",
+      "native_model": null,
+      "variant": "MP20",
+      "checkpoint": "checkpoint.ckpt",
+      "config": "train.yaml",
+      "batch_size": 64,
+      "parameters": {
+        "integration_time_steps": {
+          "type": "integer",
+          "default": 680,
+          "description": "Native sampler parameter; see the pinned author source.",
+          "minimum": 1
+        }
+      },
+      "fixed_parameters": {},
+      "strategy": null,
+      "inputs": {
+        "composition": false,
+        "num_atoms": true,
+        "required_conditions": [],
+        "optional_conditions": [],
+        "units": {
+          "formation_energy_per_atom": "eV/atom",
+          "band_gap": "eV",
+          "e_above_hull": "eV/atom",
+          "pressure_GPa": "GPa",
+          "crystal_system": "author integer encoding 0..6"
+        }
+      },
+      "source": {
+        "repository": "https://github.com/FERMat-ML/OMatG",
+        "revision": "ed80cb86fd69d4f4d14164c6635b0a8d4939b34f",
+        "archive_url": "https://codeload.github.com/FERMat-ML/OMatG/zip/ed80cb86fd69d4f4d14164c6635b0a8d4939b34f",
+        "license_file": "LICENSE",
+        "required_files": [
+          "omg/omg_lightning.py"
+        ]
+      },
+      "files": [
+        {
+          "path": "checkpoint.ckpt",
+          "sha256": "68eadca05079586a3a18a9f3697dca94238496c9b057ecaf3eaf5b9bd83ddc6f",
+          "bytes": 148513562,
+          "role": "checkpoint",
+          "url": "https://huggingface.co/OMatG/MP-20-DNG/resolve/6af2cc9a1fa569341fb7a08a542490868ab84867/Trig-ODE-Gamma/checkpoint.ckpt",
+          "hash_provenance": "benchmark receipt / verified local bytes; not necessarily an author-published digest"
+        },
+        {
+          "path": "train.yaml",
+          "sha256": "9174ef0d50595c23f3c4c2b1c60200387b153368c15b1c2f213bdaf36908d529",
+          "bytes": 6030,
+          "role": "configuration",
+          "url": "https://huggingface.co/OMatG/MP-20-DNG/resolve/6af2cc9a1fa569341fb7a08a542490868ab84867/Trig-ODE-Gamma/train.yaml",
+          "hash_provenance": "benchmark receipt / verified local bytes; not necessarily an author-published digest"
+        }
+      ],
+      "data_files": [],
+      "data_assets": [],
+      "notes": [
+        "Adapter extracted from benchmark-tested inference code; this package revision has not yet had a new GPU smoke test."
+      ],
+      "validation": {
+        "upstream_adapter": "benchmark-tested",
+        "package_gpu_smoke": false
+      },
+      "aliases": [],
+      "download_status": "automatic",
+      "environment_profile": "modern-cu126"
+    },
+    {
+      "id": "dng_omatg_Trig-SDE-Gamma",
+      "family": "OMatG",
+      "task": "DNG",
+      "runnable": true,
+      "backend": "omatg",
+      "native_model": null,
+      "variant": "MP20",
+      "checkpoint": "checkpoint.ckpt",
+      "config": "train.yaml",
+      "batch_size": 64,
+      "parameters": {
+        "integration_time_steps": {
+          "type": "integer",
+          "default": 760,
+          "description": "Native sampler parameter; see the pinned author source.",
+          "minimum": 1
+        }
+      },
+      "fixed_parameters": {},
+      "strategy": null,
+      "inputs": {
+        "composition": false,
+        "num_atoms": true,
+        "required_conditions": [],
+        "optional_conditions": [],
+        "units": {
+          "formation_energy_per_atom": "eV/atom",
+          "band_gap": "eV",
+          "e_above_hull": "eV/atom",
+          "pressure_GPa": "GPa",
+          "crystal_system": "author integer encoding 0..6"
+        }
+      },
+      "source": {
+        "repository": "https://github.com/FERMat-ML/OMatG",
+        "revision": "ed80cb86fd69d4f4d14164c6635b0a8d4939b34f",
+        "archive_url": "https://codeload.github.com/FERMat-ML/OMatG/zip/ed80cb86fd69d4f4d14164c6635b0a8d4939b34f",
+        "license_file": "LICENSE",
+        "required_files": [
+          "omg/omg_lightning.py"
+        ]
+      },
+      "files": [
+        {
+          "path": "checkpoint.ckpt",
+          "sha256": "429ebe8657f01488b53b28f12cdbd4edee4aa945ad77478100ecd06938e1e117",
+          "bytes": 148488986,
+          "role": "checkpoint",
+          "url": "https://huggingface.co/OMatG/MP-20-DNG/resolve/6af2cc9a1fa569341fb7a08a542490868ab84867/Trig-SDE-Gamma/checkpoint.ckpt",
+          "hash_provenance": "benchmark receipt / verified local bytes; not necessarily an author-published digest"
+        },
+        {
+          "path": "train.yaml",
+          "sha256": "29d1ba82b2a5890ef5fbf0172cdc41a9f7f91f81794524178fc3294d4a0331e1",
+          "bytes": 6038,
+          "role": "configuration",
+          "url": "https://huggingface.co/OMatG/MP-20-DNG/resolve/6af2cc9a1fa569341fb7a08a542490868ab84867/Trig-SDE-Gamma/train.yaml",
+          "hash_provenance": "benchmark receipt / verified local bytes; not necessarily an author-published digest"
+        }
+      ],
+      "data_files": [],
+      "data_assets": [],
+      "notes": [
+        "Adapter extracted from benchmark-tested inference code; this package revision has not yet had a new GPU smoke test."
+      ],
+      "validation": {
+        "upstream_adapter": "benchmark-tested",
+        "package_gpu_smoke": false
+      },
+      "aliases": [],
+      "download_status": "automatic",
+      "environment_profile": "modern-cu126"
+    },
+    {
+      "id": "dng_omatg_VESBD-ODE",
+      "family": "OMatG",
+      "task": "DNG",
+      "runnable": true,
+      "backend": "omatg",
+      "native_model": null,
+      "variant": "MP20",
+      "checkpoint": "checkpoint.ckpt",
+      "config": "train.yaml",
+      "batch_size": 64,
+      "parameters": {
+        "integration_time_steps": {
+          "type": "integer",
+          "default": 330,
+          "description": "Native sampler parameter; see the pinned author source.",
+          "minimum": 1
+        }
+      },
+      "fixed_parameters": {},
+      "strategy": null,
+      "inputs": {
+        "composition": false,
+        "num_atoms": true,
+        "required_conditions": [],
+        "optional_conditions": [],
+        "units": {
+          "formation_energy_per_atom": "eV/atom",
+          "band_gap": "eV",
+          "e_above_hull": "eV/atom",
+          "pressure_GPa": "GPa",
+          "crystal_system": "author integer encoding 0..6"
+        }
+      },
+      "source": {
+        "repository": "https://github.com/FERMat-ML/OMatG",
+        "revision": "ed80cb86fd69d4f4d14164c6635b0a8d4939b34f",
+        "archive_url": "https://codeload.github.com/FERMat-ML/OMatG/zip/ed80cb86fd69d4f4d14164c6635b0a8d4939b34f",
+        "license_file": "LICENSE",
+        "required_files": [
+          "omg/omg_lightning.py"
+        ]
+      },
+      "files": [
+        {
+          "path": "checkpoint.ckpt",
+          "sha256": "1b7f488ce39a0b1048eb77e977238a354aeaf0820334cf82015c0ae428fd6f12",
+          "bytes": 148513498,
+          "role": "checkpoint",
+          "url": "https://huggingface.co/OMatG/MP-20-DNG/resolve/6af2cc9a1fa569341fb7a08a542490868ab84867/VESBD-ODE/checkpoint.ckpt",
+          "hash_provenance": "benchmark receipt / verified local bytes; not necessarily an author-published digest"
+        },
+        {
+          "path": "train.yaml",
+          "sha256": "5c4c04039f8a20bb878e64ddcefb9a89b460ecb9f22b600c4226563fb36ba9d0",
+          "bytes": 6265,
+          "role": "configuration",
+          "url": "https://huggingface.co/OMatG/MP-20-DNG/resolve/6af2cc9a1fa569341fb7a08a542490868ab84867/VESBD-ODE/train.yaml",
+          "hash_provenance": "benchmark receipt / verified local bytes; not necessarily an author-published digest"
+        }
+      ],
+      "data_files": [],
+      "data_assets": [],
+      "notes": [
+        "Adapter extracted from benchmark-tested inference code; this package revision has not yet had a new GPU smoke test."
+      ],
+      "validation": {
+        "upstream_adapter": "benchmark-tested",
+        "package_gpu_smoke": false
+      },
+      "aliases": [],
+      "download_status": "automatic",
+      "environment_profile": "modern-cu126"
+    },
+    {
+      "id": "dng_omatg_VPSBD-ODE",
+      "family": "OMatG",
+      "task": "DNG",
+      "runnable": true,
+      "backend": "omatg",
+      "native_model": null,
+      "variant": "MP20",
+      "checkpoint": "checkpoint.ckpt",
+      "config": "train.yaml",
+      "batch_size": 64,
+      "parameters": {
+        "integration_time_steps": {
+          "type": "integer",
+          "default": 710,
+          "description": "Native sampler parameter; see the pinned author source.",
+          "minimum": 1
+        }
+      },
+      "fixed_parameters": {},
+      "strategy": null,
+      "inputs": {
+        "composition": false,
+        "num_atoms": true,
+        "required_conditions": [],
+        "optional_conditions": [],
+        "units": {
+          "formation_energy_per_atom": "eV/atom",
+          "band_gap": "eV",
+          "e_above_hull": "eV/atom",
+          "pressure_GPa": "GPa",
+          "crystal_system": "author integer encoding 0..6"
+        }
+      },
+      "source": {
+        "repository": "https://github.com/FERMat-ML/OMatG",
+        "revision": "ed80cb86fd69d4f4d14164c6635b0a8d4939b34f",
+        "archive_url": "https://codeload.github.com/FERMat-ML/OMatG/zip/ed80cb86fd69d4f4d14164c6635b0a8d4939b34f",
+        "license_file": "LICENSE",
+        "required_files": [
+          "omg/omg_lightning.py"
+        ]
+      },
+      "files": [
+        {
+          "path": "checkpoint.ckpt",
+          "sha256": "125c7880bb23a1698608763697ff752a7bda063da89e50fb9b0870a2de9c1e71",
+          "bytes": 148475863,
+          "role": "checkpoint",
+          "url": "https://huggingface.co/OMatG/MP-20-DNG/resolve/6af2cc9a1fa569341fb7a08a542490868ab84867/VPSBD-ODE/checkpoint.ckpt",
+          "hash_provenance": "benchmark receipt / verified local bytes; not necessarily an author-published digest"
+        },
+        {
+          "path": "train.yaml",
+          "sha256": "39231d8d8f8ad3487d3a6967bd31c84c1840990ab965da43561ea8a217daf0d1",
+          "bytes": 5833,
+          "role": "configuration",
+          "url": "https://huggingface.co/OMatG/MP-20-DNG/resolve/6af2cc9a1fa569341fb7a08a542490868ab84867/VPSBD-ODE/train.yaml",
+          "hash_provenance": "benchmark receipt / verified local bytes; not necessarily an author-published digest"
+        }
+      ],
+      "data_files": [],
+      "data_assets": [],
+      "notes": [
+        "Adapter extracted from benchmark-tested inference code; this package revision has not yet had a new GPU smoke test."
+      ],
+      "validation": {
+        "upstream_adapter": "benchmark-tested",
+        "package_gpu_smoke": false
+      },
+      "aliases": [],
+      "download_status": "automatic",
+      "environment_profile": "modern-cu126"
+    },
+    {
+      "id": "dng_omatg_VPSBD-SDE",
+      "family": "OMatG",
+      "task": "DNG",
+      "runnable": true,
+      "backend": "omatg",
+      "native_model": null,
+      "variant": "MP20",
+      "checkpoint": "checkpoint.ckpt",
+      "config": "train.yaml",
+      "batch_size": 64,
+      "parameters": {
+        "integration_time_steps": {
+          "type": "integer",
+          "default": 870,
+          "description": "Native sampler parameter; see the pinned author source.",
+          "minimum": 1
+        }
+      },
+      "fixed_parameters": {},
+      "strategy": null,
+      "inputs": {
+        "composition": false,
+        "num_atoms": true,
+        "required_conditions": [],
+        "optional_conditions": [],
+        "units": {
+          "formation_energy_per_atom": "eV/atom",
+          "band_gap": "eV",
+          "e_above_hull": "eV/atom",
+          "pressure_GPa": "GPa",
+          "crystal_system": "author integer encoding 0..6"
+        }
+      },
+      "source": {
+        "repository": "https://github.com/FERMat-ML/OMatG",
+        "revision": "ed80cb86fd69d4f4d14164c6635b0a8d4939b34f",
+        "archive_url": "https://codeload.github.com/FERMat-ML/OMatG/zip/ed80cb86fd69d4f4d14164c6635b0a8d4939b34f",
+        "license_file": "LICENSE",
+        "required_files": [
+          "omg/omg_lightning.py"
+        ]
+      },
+      "files": [
+        {
+          "path": "checkpoint.ckpt",
+          "sha256": "e3d35d100bb920977dc5380823855c1da89e9375d19a354fa6afc42571507f65",
+          "bytes": 148526621,
+          "role": "checkpoint",
+          "url": "https://huggingface.co/OMatG/MP-20-DNG/resolve/6af2cc9a1fa569341fb7a08a542490868ab84867/VPSBD-SDE/checkpoint.ckpt",
+          "hash_provenance": "benchmark receipt / verified local bytes; not necessarily an author-published digest"
+        },
+        {
+          "path": "train.yaml",
+          "sha256": "e195e81058f4cc66a82117dc79216fcc04440f444d9d18eb27f0d8ee33836f3f",
+          "bytes": 6385,
+          "role": "configuration",
+          "url": "https://huggingface.co/OMatG/MP-20-DNG/resolve/6af2cc9a1fa569341fb7a08a542490868ab84867/VPSBD-SDE/train.yaml",
+          "hash_provenance": "benchmark receipt / verified local bytes; not necessarily an author-published digest"
+        }
+      ],
+      "data_files": [],
+      "data_assets": [],
+      "notes": [
+        "Adapter extracted from benchmark-tested inference code; this package revision has not yet had a new GPU smoke test."
+      ],
+      "validation": {
+        "upstream_adapter": "benchmark-tested",
+        "package_gpu_smoke": false
+      },
+      "aliases": [],
+      "download_status": "automatic",
+      "environment_profile": "modern-cu126"
+    },
+    {
+      "id": "dng_symmcd",
+      "family": "SymmCD",
+      "task": "DNG",
+      "runnable": false,
+      "parameters": {},
+      "inputs": {
+        "required_conditions": [],
+        "optional_conditions": []
+      },
+      "files": [],
+      "source": {},
+      "download_status": "not_integrated",
+      "notes": [
+        "Downloaded assets or research candidate only; no packaged native DNG adapter yet."
+      ]
+    },
+    {
+      "id": "dng_uni3dar",
+      "family": "Uni-3DAR",
+      "task": "DNG",
+      "runnable": false,
+      "parameters": {},
+      "inputs": {
+        "required_conditions": [],
+        "optional_conditions": []
+      },
+      "files": [],
+      "source": {},
+      "download_status": "not_integrated",
+      "notes": [
+        "Downloaded assets or research candidate only; no packaged native DNG adapter yet."
+      ]
+    }
+  ]
+}
