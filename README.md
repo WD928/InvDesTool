@@ -1,34 +1,34 @@
-# InvDesTool · 材料逆向设计工具包
+# InvDesTool
 
 InvDesTool is a Python toolkit for inverse materials design. It provides a common interface to pretrained inorganic crystal generators for crystal structure prediction (CSP) and de novo generation (DNG).
 
-InvDesTool 由中国人民大学物理学院的 **InvDesToolTeam** 开发和维护。CSP 从指定化学组成生成候选晶体结构，DNG 则按所选模型的条件生成新结构。两类任务都可通过同一套 Python API 或命令行运行。
+**InvDesToolTeam** at the School of Physics, Renmin University of China, develops and maintains InvDesTool. CSP generates candidate crystal structures for a specified composition. DNG generates new structures using the inputs and conditions supported by the selected model. Both tasks use the same Python API and command-line interface.
 
-## 从 PyPI 安装
+## Install from PyPI
 
-需要 Python 3.10 或更高版本。目前发布的是 Alpha 版，安装时使用 `--pre`，或固定到验证过的版本。[PyPI 项目页](https://pypi.org/project/InvDesTool/)
+InvDesTool requires Python 3.10 or later. Use `--pre` to install the latest alpha release, or pin a version for reproducibility. [PyPI project page](https://pypi.org/project/InvDesTool/)
 
 ```bash
 python -m pip install --pre InvDesTool
-# 或固定版本，便于复现
+# Or pin a version for reproducibility.
 python -m pip install "InvDesTool==0.1.0a13"
 
 python -c "import invdestool; print(invdestool.__version__)"
 invdestool models --runnable
 ```
 
-安装后可在仅有 CPU 的机器上查看模型、预览请求和管理下载。实际生成需准备所选模型的源码、权重和运行环境。[运行环境](docs/environments.md)
+On a CPU-only machine, you can browse models, preview generation requests, and manage downloads. To generate structures, set up the selected model's source code, weights, and runtime environment. [Runtime setup](docs/environments.md)
 
-## 主要功能
+## Features
 
-- **统一调用模型**。目前提供 58 个已适配配置（28 CSP、30 DNG），另有 9 个 DNG 调研候选。模型卡列出论文、DOI、输入条件和默认参数。[模型手册](docs/models.md)
-- **使用自己的数据集**。从 JSON 或 Python 样本列表批量生成，可逐样本指定候选数。有参考晶体结构时可做结构匹配。[数据集格式](docs/datasets.md)
-- **管理权重和运行环境**。支持本地模型库、按需下载、断点续传及共用文件缓存，并可为不同模型指定各自的 Python 解释器。[环境配置](docs/environments.md)
-- **追溯生成结果**。输出 CIF、运行配置和逐候选尝试记录。下载与推理的验收范围按版本记录。[验证记录](docs/validation.md)
+- **Run models through a common interface.** InvDesTool provides 58 integrated configurations (28 CSP and 30 DNG) and lists nine additional DNG research candidates. Model cards document papers, DOIs, input conditions, and default parameters. [Model reference](docs/models.md)
+- **Use your own datasets.** Generate candidates in batches from JSON files or Python lists, with optional per-sample candidate counts. Include reference crystal structures to evaluate structural matches. [Dataset format](docs/datasets.md)
+- **Manage weights and runtime environments.** Use a local model library, download assets on demand, resume interrupted transfers, and reuse shared files. You can select a separate Python interpreter for each model. [Runtime configuration](docs/environments.md)
+- **Trace generation results.** Each run records its configuration, exports successful structures as CIF files, and logs every candidate attempt. [Release validation](docs/validation.md)
 
-## Python 快速开始
+## Python Quickstart
 
-下面的 Python 示例只预览生成计划，可以直接在普通 Python 环境运行。
+Run these examples in a standard Python environment to preview generation plans.
 
 ```python
 import invdestool as idt
@@ -46,7 +46,7 @@ crystaldit_plan = idt.generate("dng_crystaldit_mp20", num_samples=4, dry_run=Tru
 guided_plan = idt.generate("dao_mp20_guided", "Li2O", dry_run=True)
 ```
 
-在 [模型运行环境](docs/environments.md) 中执行实际生成。也可以用 `python=` 指定已准备好的解释器。`download=True` 允许按模型卡获取缺少的权重和源码。已有本地资源时可直接传 `model_path=` 和 `source_path=`。
+To run generation, use the model's runtime environment or pass its Python interpreter with `python=`. Set `download=True` to fetch missing weights and source code from the locations listed in the model card. Use `model_path=` and `source_path=` for local assets. [Runtime setup](docs/environments.md)
 
 ```python
 result = idt.generate("crystalite_mp20", "Li2O", num_samples=4, gpu=0, download=True)
@@ -54,11 +54,11 @@ print(result.output_dir)
 print(result.structures)
 ```
 
-每次生成默认在缓存的 `runs/` 下创建独立结果目录，也可用 `output_dir=` 指定新目录。可以通过 `result.attempts` 检查每次尝试的结果。`dry_run=True` 仅校验输入、条件和参数并返回计划。
+Each run creates its own output directory under `runs/` in the cache. Use `output_dir=` to specify a new output directory and `result.attempts` to inspect individual attempts. With `dry_run=True`, InvDesTool validates inputs, conditions, and parameters and returns the plan.
 
-## 用数据集批量生成和评测
+## Batch Generation and Evaluation
 
-准备好运行环境后，一次调用可生成整个数据集的候选、写出 CIF 并汇总指标。
+Once the runtime is ready, a single call can generate candidates for an entire dataset, write CIF files, and summarize metrics.
 
 ```python
 result = idt.run("crystalite_mp20", "invdestool-demo", num_samples=2, batch_size=2, gpu=0, download=True)
@@ -66,9 +66,11 @@ print(result.metrics)
 print(result.samples[0]["candidates"])
 ```
 
-`invdestool-demo` 内置 3 个 ICTS 样本。`num_samples=2` 给每个样本分配 2 个候选，共 6 次尝试。`batch_size=2` 指每批最多送入模型 2 个候选。使用自己的数据时，把数据集名换成 JSON 文件路径或 Python 样本列表。样本也可以各自填写 `num_samples`，未填写的样本沿用本批已填写数量的最大值。[逐样本候选数示例](docs/datasets.md#逐样本候选数) · [数据集格式和指标说明](docs/datasets.md)
+The bundled `invdestool-demo` dataset has three ICTS samples. `num_samples=2` allocates two candidates per sample for a total of six attempts. `batch_size=2` sends at most two candidates to the model per batch. To use your own dataset, replace the dataset name with a JSON file path or a Python list of samples.
 
-## 查看模型与参数
+If any sample specifies `num_samples`, samples without a count use the largest explicit count in the dataset. If every sample omits the count, the call-level `num_samples` applies to all samples. [Dataset format, examples, and metrics](docs/datasets.md)
+
+## Explore Models and Parameters
 
 ```bash
 invdestool models
@@ -79,13 +81,13 @@ invdestool info dng_omatg_Linear-ODE --json
 invdestool envs
 ```
 
-每个配置有独立说明，列出作者、论文、DOI、输入和单位、可调及固定参数、环境和文件布局。已核实的 arXiv DOI 单独标注。EquiCSP 提供论文集链接。`Con-CDVAE` 与 `cond-CDVAE` 是不同模型。[模型手册](docs/models.md)
+Each configuration has a model card with authors, papers, DOIs, inputs and units, adjustable and fixed parameters, runtime requirements, and file layout. The cards label verified arXiv DOIs separately and link to the EquiCSP proceedings. `Con-CDVAE` and `cond-CDVAE` have separate model cards. [Model reference](docs/models.md)
 
-## 使用本地权重
+## Use Local Weights
 
-可保存整个模型库根目录。每个权重包按 `家族/训练集/任务/配置 ID/` 查找，保留配置所需的 checkpoint、参数文件和其他配套文件。默认库位于缓存的 `models/` 目录。Crystalite 的两个配置分别位于 `crystalite/mp20/csp/crystalite_mp20/` 和 `crystalite/mpts52/csp/crystalite_mpts52/`。
+Configure a single root directory for your model library. InvDesTool looks for each bundle under `family/training-dataset/task/configuration-id/`. Keep the checkpoint, configuration files, and other required assets together. The default model library is the `models/` directory within the cache. Crystalite's two configurations use `crystalite/mp20/csp/crystalite_mp20/` and `crystalite/mpts52/csp/crystalite_mpts52/`.
 
-已保存的单模型路径优先。库中已有的 `<model-id>/` 平铺目录也可以继续使用。模型目录可放置 `source/` 和 `data/`，单独保存的 `--source-path` 和 `--data-path` 优先。用 `invdestool info MODEL` 查看本机解析出的路径、训练集和所需文件。
+Saved paths for individual models take precedence over the library layout. Existing flat `<model-id>/` directories are also supported. You can keep `source/` and `data/` within a model directory, with explicitly configured `--source-path` and `--data-path` taking priority. Run `invdestool info MODEL` to see the resolved local paths, training dataset, and required files.
 
 ```bash
 invdestool configure-models-dir ~/crystal-models
@@ -95,7 +97,7 @@ invdestool configure diffcsp \
   --model-path /your/models/diffcsp/mp_csp \
   --source-path /your/repos/DiffCSP
 
-# 只读检查文件/解释器；--runtime 只探测模块是否存在，不加载模型或访问 GPU
+# Check files and the interpreter. --runtime checks module availability only.
 invdestool doctor diffcsp --verify-hashes --runtime
 
 invdestool generate diffcsp --formula Li2O --num-samples 4 \
@@ -103,37 +105,38 @@ invdestool generate diffcsp --formula Li2O --num-samples 4 \
   --gpu 0 --output ./runs/diffcsp_li2o
 ```
 
-`Li4O2` 会保留 6 个原子的整数输入，不自动约为 `Li2O`。多个输入可重复 `--formula`，也可通过 `--input` 读取 JSON。CrystalFormer 原生约化组成接口例外，会在模型卡中明确说明。
+`Li4O2` preserves the requested six-atom composition by default. Supply multiple inputs by repeating `--formula` or by passing a JSON file with `--input`. The CrystalFormer model card documents its reduced-composition input convention.
 
-## 下载由使用者决定
+## Download Model Assets
 
-使用 `download`、`--download` 或 Python 的 `download=True` 显式获取模型文件。可以随时用 `--dry-run` 或 `dry_run=True` 离线查看计划。
+Use `download`, `--download`, or `download=True` in Python to fetch model files explicitly. Use `--dry-run` or `dry_run=True` to preview the plan offline.
 
 ```bash
-# 先看文件、下载来源、体积、哈希与本地目标路径
+# Preview filenames, sources, sizes, checksums, and local destinations.
 invdestool download crystalite_mp20 --dry-run
 
-# 使用默认路径：$INVDESTOOL_CACHE 或 $XDG_CACHE_HOME/invdestool
-# XDG_CACHE_HOME 未设置时使用 ~/.cache/invdestool
+# Use $INVDESTOOL_CACHE, $XDG_CACHE_HOME/invdestool, or ~/.cache/invdestool.
 invdestool download crystalite_mp20
 
-# 下载支持自动获取的权重，并返回待手动准备的源码和位置
+# Fetch available weights and report where to place the source code.
 invdestool download dng_crystaldit_mp20 --available-only
 
-# 自定义缓存目录，权重放在其 models/ 下对应的分层目录
+# Use a custom cache with the usual hierarchy under models/.
 invdestool download crystalite_mp20 --cache-dir /your/crystal-cache
 
-# 或精确指定权重和源码目录
+# Or specify the model and source directories directly.
 invdestool download crystalite_mp20 \
   --model-path /your/models/crystalite/mp20 \
   --source-path /your/repos/crystalite
 ```
 
-42 个配置的所需资源有自动下载路径，16 个配置含手动步骤。手动项列出作者地址、应选版本、文件名和目标目录。中断时工具保留 `.part` 文件并报告已收字节数。用相同的缓存和下载命令重试，服务器支持 `Range` 时会从断点续传，收齐后再核对 SHA256。同一缓存下，模型变体按 SHA256 复用共用的发布压缩包、直接下载的权重、配置和数据，并按固定版本的下载链接复用源码压缩包。各变体目录保留各自所需的文件。
+Assets for 42 configurations can be downloaded automatically. The other 16 integrated configurations include manual steps, with the upstream location, version, filename, and destination listed in the model card. If a transfer is interrupted, InvDesTool keeps the `.part` file and reports how many bytes it received. Repeat the same command with the same cache to resume when the server supports HTTP Range requests. InvDesTool verifies the SHA-256 checksum after receiving the full file.
 
-运行依赖安装在单独环境中。`invdestool envs --export ./runtime-recipes` 可导出两个候选环境的依赖骨架。用 `configure-runtime` 保存组内共用的 Python，或用 `configure MODEL --python` 为该模型覆盖。可以直接绑定已有的合适环境。[运行环境](docs/environments.md)
+Configurations that use the same cache reuse release archives, weights, configuration files, and data by SHA-256. They also reuse source archives by pinned download URL. Each configuration directory contains the files it needs.
 
-在 Linux x86_64 上绑定与该配置相符的 Python 后，可以用 `invdestool download MODEL --with-deps` 一并下载共享运行环境的预编译 wheels，也可调用 `model.download(with_deps=True)`。依赖包和 `requirements.txt` 保存到缓存的 `runtimes/<profile>/` 下。模型专用的源码依赖按模型卡准备。macOS 上可照常下载模型并离线查看运行环境清单，例如 `invdestool download MODEL --dry-run`。
+Install runtime dependencies in separate environments. Run `invdestool envs --export ./runtime-recipes` to export the requirements for two candidate environments. Use `configure-runtime` to save a Python interpreter for a group or `configure MODEL --python` to override it for one model. You can also point InvDesTool to an existing compatible environment. [Runtime setup](docs/environments.md)
+
+On Linux x86_64, use a matching Python interpreter with `invdestool download MODEL --with-deps` or `model.download(with_deps=True)` to download prebuilt wheels for the shared runtime. InvDesTool saves the wheels and `requirements.txt` under `runtimes/<profile>/` in the cache for later installation. Follow the model card for model-specific source dependencies. On macOS, you can download model assets and inspect the runtime requirements offline with `invdestool download MODEL --dry-run`.
 
 ## Python API
 
@@ -155,7 +158,7 @@ model = load_model(
     sampling_parameters={"step_lr": 1e-5},
 )
 
-# 不写文件、不联网、不启动解释器/GPU
+# Preview the request offline in the calling process.
 plan = model.generate(
     compositions=["Li2O", {"Si": 2}],
     num_samples=4,
@@ -164,20 +167,20 @@ plan = model.generate(
     dry_run=True,
 )
 
-# 真正调用时使用 dry_run=False，并选择新的输出文件夹
+# Run generation and write results to a new output directory.
 result = model.generate(
     compositions="Li2O", num_samples=4, seed=42,
     gpu=0, output_dir="./runs/diffcsp_example",
 )
 print(result.manifest)
-structures = result.structures        # 几何字典列表，不需要在调用者环境安装 pymatgen
-attempts = result.attempts            # 包含失败/未知的全部原始尝试
-# structures_pm = result.to_pymatgen()  # 此转换需要调用者另有 pymatgen
+structures = result.structures        # List of geometry dictionaries.
+attempts = result.attempts            # All attempts, including failures and unknown outcomes.
+# structures_pm = result.to_pymatgen()  # Requires pymatgen in the calling environment.
 ```
 
-自动下载用法：`load_model("crystalite_mp20", download=True, cache_dir="/your/cache", python="/your/envs/modern/bin/python")`。如果本地资源已齐全，可以始终使用 `download=False`。
+Use `load_model("crystalite_mp20", download=True, cache_dir="/your/cache", python="/your/envs/modern/bin/python")` to fetch missing assets. Use `download=False` when the required assets are already available locally.
 
-## DNG 与有条件模型
+## DNG and Conditional Models
 
 ```bash
 invdestool generate dng_diffcsp_mp20 --num-atoms 12 --num-samples 8 \
@@ -192,31 +195,39 @@ invdestool generate con_default_material_conditions --formula Li2O \
   --gpu 0 --output ./runs/con_li2o
 ```
 
-Con 的形成能为显式用户请求，不默认填零。`full` 需要六个条件，`less` 的可选条件沿原生 TRAIN 先验；已知 N 从请求派生。需要作者 TRAIN 属性表时，通过 `--data-path` 指定包含 `mp4conz/train.csv` 的数据目录。`crystal_system` 使用作者整数编码 **0..6**。Cond 的压力通过发布 scaler 处理，不截断极端外推。
+Con-CDVAE requires an explicit formation energy. The `full` variant requires six conditions. The `less` variant uses the upstream training prior for omitted optional conditions, and InvDesTool derives the atom count from the request when it is known. If the model needs the upstream training property table, use `--data-path` to point to the data directory containing `mp4conz/train.csv`. `crystal_system` uses the authors' integer encoding from **0 to 6**. The `cond-CDVAE` adapter processes pressure using the published scaler and preserves extrapolated inputs.
 
-DNG 的 `num_atoms` 列表每个元素代表一次尝试；标量 N 可配合 `num_samples`。本包目前对 MatterGen 接通的是空性质条件的原生生成接口，模型卡没有暴露的性质引导参数不会假装支持。
+For DNG, each entry in a `num_atoms` list represents one attempt. Pair a single atom count with `num_samples` to request multiple attempts at that size. The current MatterGen adapter uses the native generation interface with an empty set of property conditions.
 
-CrystalDiT MP20 使用 `num_samples` 指定尝试数，由模型生成组成和原子数，原生上限为 20 个槽位。运行时传入匹配的 `source_path=`。有源码后可用 `download=True` 获取发布权重。DAO-G 四款引导配置组合了 MP20 或 MPTS52 生成器与标准或去重 DAO-P。`model_path=` 指向同时包含生成器和引导器子目录的 DAO-G 资产根目录，具体相对路径可用 `idt.get_model(model_id)["files"]` 查询。
+Use `num_samples` to set the number of attempts for CrystalDiT MP20. The model determines the composition and atom count, with a native limit of 20 slots. Pass the matching `source_path=`, then set `download=True` to fetch the published weights. The four guided DAO-G configurations pair an MP20 or MPTS52 generator with standard or deduplicated DAO-P. Point `model_path=` to the DAO-G asset root that contains both the generator and guider subdirectories. Use `idt.get_model(model_id)["files"]` to look up the required relative paths.
 
-## 环境与结果
+## Runtime and Outputs
 
-主包没有强制第三方依赖，可与任意模型环境一起安装，不必额外建一个入口环境。现有 9 个运行入口的依赖盘点给出 **2 个共享推理环境的合并目标**，以及 JAX 单独保留时的 3 环境备选。两个新环境目前是待验证方案，并非已完成迁移；完整冲突、版本、适用范围与安装骨架见 [environments.md](docs/environments.md)。
+The core package uses the Python standard library, so you can install it directly in a model environment. A dependency survey of nine runtime entry points identified two proposed shared environments, with a three-environment option that keeps JAX separate. The proposed environments are pending validation. [Compatibility notes and installation recipes](docs/environments.md)
 
-每次模型调用使用独立子进程和所选 Python。自动设置 `CUDA_DEVICE_ORDER=PCI_BUS_ID`、`CUDA_VISIBLE_DEVICES=<物理卡>`，模型内部使用 `cuda:0`。不全局固定 GPU，不自动抢占空卡或接管 benchmark 队列。`--timeout` 在子进程外限制整个调用的墙钟时间。
+Each model call runs in a separate subprocess with the selected Python interpreter. For GPU runs, you select the physical device and manage scheduling. InvDesTool sets `CUDA_DEVICE_ORDER=PCI_BUS_ID` and `CUDA_VISIBLE_DEVICES` for the child process, where the selected GPU is available as `cuda:0`. The parent process enforces the wall-clock limit set by `--timeout`.
 
-每次生成使用新输出目录，包含 `request.json`、`manifest.json`、`attempts.json`、`runtime.log`、逐批 raw `.pt` 和成功结构的 CIF。不会为了凑成功数补采样。几何转换失败不自动解释为热力学不稳定；未知和失败保留在原始分母中。原始张量由使用者在自己可信的运行环境中产生，本包不会自动反序列化外来的结果 `.pt`。
+Each run gets a new output directory with `request.json`, `manifest.json`, `attempts.json`, `runtime.log`, raw `.pt` outputs for each batch, and CIF files for successful structures. InvDesTool follows the requested attempt budget and keeps failed and unknown outcomes in the original denominator. Geometry conversion checks whether a candidate can be exported. Assess thermodynamic stability separately. The raw tensors come from the selected runtime environment. Use the CIF and JSON outputs when sharing results.
 
-## 开发与发布状态
+## Development and Reporting Issues
 
-在源码目录执行以下命令可进行本地安装、运行测试并构建 wheel。
+Run these commands from the repository root to install the package locally, run the test suite, and build a wheel.
 
 ```bash
 python -m pip install .
-# CPU 合同/下载/子进程测试，不运行真实模型
+# CPU-only tests for the API, downloads, and subprocess handling.
 PYTHONPATH=src PYTHONDONTWRITEBYTECODE=1 python -m unittest discover -s tests -v
 python -m pip wheel . --no-deps -w dist
 ```
 
-反馈问题时建议附上 InvDesTool 和 Python 版本、操作系统、模型 ID、可复现的命令和报错。用于研究时，请记录 InvDesTool 版本并引用实际运行的模型论文。[模型手册](docs/models.md)
+When reporting an issue, include your InvDesTool and Python versions, operating system, model ID, a command that reproduces the issue, and the error output.
 
-工具包代码采用 [MIT 许可证](LICENSE)。随包示例数据采用 CC BY 4.0，来源与改动见 [NOTICE](NOTICE)。模型作者的源码、权重和数据依各自许可证获取。适配器来源及改动见 [adapter_provenance.json](docs/adapter_provenance.json)。
+## Citation and Licensing
+
+For research use, record the InvDesTool version and cite the papers for the models you run. [Model reference](docs/models.md)
+
+The toolkit code is distributed under the MIT License. [LICENSE](LICENSE)
+
+The bundled demonstration data are licensed under CC BY 4.0. The notice documents their source and modifications. [NOTICE](NOTICE)
+
+Third-party model source code, weights, and datasets are subject to their upstream licenses. [Adapter provenance](docs/adapter_provenance.json)
