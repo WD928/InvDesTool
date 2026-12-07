@@ -79,6 +79,15 @@ def build(request):
         from invdestool._vendor import crystaldit
         return crystaldit.build(request)
     classic, extension, unified, spec = configure_adapters(request)
+    if backend == 'invdesflow_al':
+        from importlib import import_module
+        module = 'diffusion' if card['task'] == 'CSP' else 'diffusion_w_type'
+        model_class = import_module(f'diffcsp.pl_modules.{module}').CSPDiffusion
+        model = model_class.load_from_checkpoint(spec['checkpoint'], map_location='cpu', strict=True)
+        if model.keep_coords or model.keep_lattice:
+            raise RuntimeError('Checkpoint requests reference geometry')
+        model.eval().to('cuda:0')
+        return model, {}, ['Strict checkpoint loading via compatible DiffCSP model classes']
     if backend == 'dao_guided':
         from invdestool._vendor import dao_guided
         return dao_guided.build(request)
@@ -123,10 +132,15 @@ def sample(request, model, runtime, selected, seed):
     if backend == 'crystaldit':
         from invdestool._vendor import crystaldit
         return crystaldit.sample(model, runtime, len(selected), card['fixed_parameters'])
-    if backend in ('hydra_csp', 'classic_csp', 'dao_guided'):
+    if backend in ('hydra_csp', 'classic_csp', 'dao_guided', 'invdesflow_al'):
         from torch_geometric.data import Batch, Data
-        batch = Batch.from_data_list([Data(atom_types=torch.tensor(row['atomic_numbers_input'], dtype=torch.long),
-                        num_atoms=row['num_atoms'], num_nodes=row['num_atoms']) for row in selected]).to('cuda:0')
+        inputs = []
+        for row in selected:
+            data = Data(num_atoms=row['num_atoms'], num_nodes=row['num_atoms'])
+            if card['task'] == 'CSP':
+                data.atom_types = torch.tensor(row['atomic_numbers_input'], dtype=torch.long)
+            inputs.append(data)
+        batch = Batch.from_data_list(inputs).to('cuda:0')
         if backend == 'classic_csp':
             from csp_classic_adapters_v1 import sample as native
             generated, trajectory = native(card['native_model'], model, runtime, batch, request['sampling_parameters'], seed)
@@ -135,6 +149,11 @@ def sample(request, model, runtime, selected, seed):
                                                  **request['sampling_parameters'])
         else:
             generated, trajectory = model.sample(batch, **request['sampling_parameters'])
+        if backend == 'invdesflow_al':
+            counts = generated['num_atoms'].reshape(-1)
+            if counts.tolist() != [row['num_atoms'] for row in selected]:
+                raise RuntimeError('InvDesFlow-AL changed the requested candidate or atom counts')
+            generated = dict(generated, num_atoms=counts, atom_types=generated['atom_types'].reshape(-1))
         rows = tensor_rows(generated)
         # Preserve tensors prior to any conversion/decoding.
         raw = {k: v.detach().cpu() if torch.is_tensor(v) else v for k, v in generated.items()}

@@ -572,6 +572,28 @@
         "Install the author Uni-Core runtime for the selected PyTorch/CUDA version. This is additional to the shared pip requirements."
       ],
       "runtime_reference": "csp-extension"
+    },
+    "InvDesFlow-AL": {
+      "papers": [
+        {
+          "title": "InvDesFlow-AL: active learning-based workflow for inverse design of functional materials",
+          "authors": [
+            "Xiao-Qi Han",
+            "Peng-Jie Guo",
+            "Ze-Feng Gao",
+            "Hao Sun",
+            "Zhong-Yi Lu"
+          ],
+          "doi": "10.1038/s41524-025-01830-z",
+          "doi_type": "publication",
+          "url": "https://doi.org/10.1038/s41524-025-01830-z"
+        }
+      ],
+      "runtime_reference": "diffcsp",
+      "runtime_notes": [
+        "The listed DiffCSP runtime is a reference for setting up the backend interpreter.",
+        "Set the source path to a DiffCSP checkout that provides the model classes and configuration expected by the checkpoint."
+      ]
     }
   },
   "training_dataset_overrides": {
@@ -599,7 +621,11 @@
     "dao_mp20_guided_dedup": "Choose the author finetune_mp_20 files. Also use the deduplicated DAO-P checkpoint under dao_p_dedup/. Preserve the directory layout shown below.",
     "dao_mpts52": "Choose the author finetune_mpts_52 files. Copy its last.ckpt and hparams.yaml to the bundle root.",
     "dao_mpts52_guided": "Choose the author finetune_mpts_52 files. Also use the DAO-P checkpoint under dao_p/. Preserve the directory layout shown below.",
-    "dao_mpts52_guided_dedup": "Choose the author finetune_mpts_52 files. Also use the deduplicated DAO-P checkpoint under dao_p_dedup/. Preserve the directory layout shown below."
+    "dao_mpts52_guided_dedup": "Choose the author finetune_mpts_52 files. Also use the deduplicated DAO-P checkpoint under dao_p_dedup/. Preserve the directory layout shown below.",
+    "invdesflow_al_mp20": "Download CSP-mp20.ckpt from the InvDesFlow-AL Zenodo release and supply the file through --model-path. Use --source-path for the compatible DiffCSP source directory.",
+    "invdesflow_al_mpts52": "Download CSP-mpts52.ckpt from the InvDesFlow-AL Zenodo release and supply the file through --model-path. Use --source-path for the compatible DiffCSP source directory.",
+    "invdesflow_al_perov5": "Download CSP-perov5.ckpt from the InvDesFlow-AL Zenodo release and supply the file through --model-path. Use --source-path for the compatible DiffCSP source directory.",
+    "invdesflow_al_dng": "Download PretrainGenerationModel.ckpt from the InvDesFlow-AL Zenodo release and supply the file through --model-path. Use --source-path for the compatible DiffCSP source directory."
   },
   "parameter_descriptions": {
     "step_lr": "Step size used by the native diffusion sampler.",

@@ -11,7 +11,7 @@ InvDesTool requires Python 3.10 or later. Pin a version for reproducibility. [Py
 ```bash
 python -m pip install InvDesTool
 # Or pin a version for reproducibility.
-python -m pip install "InvDesTool==0.2.0"
+python -m pip install "InvDesTool==0.2.1"
 
 python -c "import invdestool; print(invdestool.__version__)"
 invdestool models --runnable
@@ -21,18 +21,18 @@ On a CPU-only machine, you can browse models, preview generation requests, and m
 
 ## Features
 
-- **Run models through a common interface.** InvDesTool provides 58 integrated configurations (28 CSP and 30 DNG) and lists nine additional DNG research candidates. Model cards document papers, DOIs, input conditions, and default parameters. [Model reference][models]
+- **Run models through a common interface.** InvDesTool registers 62 configurations (31 CSP and 31 DNG) and lists nine additional DNG research candidates. Model cards document papers, DOIs, input conditions, and default parameters. [Model reference][models]
 - **Use your own datasets.** Generate candidates in batches from JSON files or Python lists, with optional per-sample candidate counts. Include reference crystal structures to evaluate structural matches. [Dataset format][datasets]
 - **Manage weights and runtime environments.** Use a local model library, download assets on demand, resume interrupted transfers, and reuse shared files. You can select a separate Python interpreter for each model. [Runtime configuration][environments]
 - **Trace generation results.** Each run records its configuration, exports successful structures as CIF files, and logs every candidate attempt. [Release validation][validation]
 
 ## Additional Generators and Inverse-Design Workflows
 
-The upstream catalog uses the 2026-12-01 snapshot. It covers Orbitol, CrystalREPA, PLaID++, TFMat, InvDesFlow, InvDesFlow-AL, MatInvent, OMatG-IRL, Chemeleon2, CrystalFormer-RL, matgen-BO and MatAgent. Each entry lists reference source, papers, required settings and upstream assets.
+The upstream catalog uses the 2026-12-01 snapshot. It covers Orbitol, CrystalREPA, PLaID++, TFMat, InvDesFlow, MatInvent, OMatG-IRL, Chemeleon2, CrystalFormer-RL, matgen-BO and MatAgent. Each entry lists reference source, papers, required settings and upstream assets.
 
 ```bash
 invdestool upstream-list
-invdestool upstream-info invdesflow-al-csp
+invdestool upstream-info invdesflow
 ```
 
 Use `--source-path` for a local upstream checkout and `--set NAME=/path/to/asset` for the files or directories listed by `upstream-info`. InvDesTool uses the paths supplied and checks them before launching the upstream command. Dry runs resolve the command and report missing paths. To execute with prepared assets, omit `--dry-run` and use `--gpu` to select the visible GPU when needed. Supply additional upstream command-line tokens with repeated `--arg=TOKEN` options. The run directory stores the request, process log and exit status. Each entry uses its upstream data and output formats.
@@ -60,8 +60,6 @@ invdestool upstream-run invdesflow \
   --set alignn_python=/path/to/alignn/bin/python \
   --set alignn_archive=./jv_supercon_tc_alignn.zip --dry-run
 ```
-
-The `invdesflow-al-csp` and `invdesflow-al-dng` entries use [InvDesFlow-AL's released checkpoints](https://zenodo.org/records/15469341) and an upstream source checkout with the corresponding model classes. Set `checkpoint` to the downloaded file and supply `formula` for CSP or `atom_count` for DNG.
 
 MatAgent accepts `--api-url` or `OPENAI_BASE_URL` for an OpenAI-compatible endpoint. Load the key into `OPENAI_API_KEY` or pass another environment variable name via `--api-key-env`. The launcher passes the key to the child process through its environment.
 
@@ -169,7 +167,11 @@ invdestool download crystalite_mp20 \
   --source-path /your/repos/crystalite
 ```
 
-Assets for 42 configurations can be downloaded automatically. The other 16 integrated configurations include manual steps, with the upstream location, version, filename, and destination listed in the model card. If a transfer is interrupted, InvDesTool keeps the `.part` file and reports how many bytes it received. Repeat the same command with the same cache to resume when the server supports HTTP Range requests. InvDesTool verifies the SHA-256 checksum after receiving the full file.
+Assets for 42 configurations can be downloaded automatically. The other 20 configurations include manual steps, with the upstream location, version, filename, and destination listed in the model card. If a transfer is interrupted, InvDesTool keeps the `.part` file and reports how many bytes it received. Repeat the same command with the same cache to resume when the server supports HTTP Range requests. InvDesTool verifies the SHA-256 checksum after receiving the full file.
+
+### InvDesFlow-AL checkpoints
+
+Use `invdestool generate` with `invdesflow_al_mp20`, `invdesflow_al_mpts52`, or `invdesflow_al_perov5` for CSP, or `invdesflow_al_dng` for DNG. Pass the downloaded checkpoint through `--model-path` and provide a compatible DiffCSP model implementation through `--source-path`. CSP takes `--formula` and DNG takes `--num-atoms`. The model cards list the file for each checkpoint and the validation status. [Released checkpoints](https://zenodo.org/records/15469341)
 
 Configurations that use the same cache reuse release archives, weights, configuration files, and data by SHA-256. They also reuse source archives by pinned download URL. Each configuration directory contains the files it needs.
 

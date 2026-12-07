@@ -43,7 +43,7 @@ class PackageTests(unittest.TestCase):
     def test_catalog_and_no_optional_imports(self):
         rows = list_models()
         self.assertEqual(len({r['id'] for r in rows}), len(rows))
-        self.assertEqual(len([r for r in rows if r['runnable']]), 58)
+        self.assertEqual(len([r for r in rows if r['runnable']]), 62)
         self.assertFalse(get_model('dng_flowmm')['runnable'])
         self.assertEqual(get_model('mat2seq')['id'], 'mat2seq_recovered')
         self.assertNotIn('torch', sys.modules)
@@ -51,6 +51,26 @@ class PackageTests(unittest.TestCase):
         self.assertTrue(all(m['task']=='CSP' for m in list_models(task='csp')))
         with self.assertRaises(ConfigurationError):
             get_model('not-a-model')
+
+    def test_invdesflow_al_checkpoints_use_generation_interface(self):
+        checkpoints = {
+            'invdesflow_al_mp20': 'CSP-mp20.ckpt',
+            'invdesflow_al_mpts52': 'CSP-mpts52.ckpt',
+            'invdesflow_al_perov5': 'CSP-perov5.ckpt',
+            'invdesflow_al_dng': 'PretrainGenerationModel.ckpt',
+        }
+        self.assertEqual({card['id'] for card in list_models(family='InvDesFlow-AL')}, set(checkpoints))
+        for model_id, filename in checkpoints.items():
+            with self.subTest(model=model_id):
+                path = self.root / filename
+                path.touch()
+                model = self.model(model_id, model_path=path)
+                mode = {'num_atoms': 6} if model_id.endswith('_dng') else {'compositions': 'Ti2O4'}
+                plan = model.generate(**mode, num_samples=2, dry_run=True)
+                self.assertEqual(plan['model']['checkpoint'], filename)
+                self.assertEqual(Path(plan['model_path']) / filename, path)
+                self.assertEqual([row['num_atoms'] for row in plan['attempts']], [6, 6])
+        self.assertNotIn('InvDesFlow-AL', {row['name'] for row in idt.list_upstream()['entries']})
 
     def test_public_exceptions_share_a_base(self):
         for error in (idt.ConfigurationError, idt.DownloadError, idt.InferenceError):
@@ -346,7 +366,11 @@ class PackageTests(unittest.TestCase):
                 plan=model.plan(**inputs,conditions=conditions)
                 self.assertEqual(len(plan['attempts']),1)
                 self.assertTrue(card['files'])
-                self.assertTrue(all(len(a['sha256'])==64 for a in card['files']))
+                for asset in card['files']:
+                    if card['backend'] == 'invdesflow_al':
+                        self.assertRegex(asset['md5'], r'^[a-f0-9]{32}$')
+                    else:
+                        self.assertRegex(asset['sha256'], r'^[a-f0-9]{64}$')
 
     def test_subprocess_timeout_preserves_unknown_and_releases_child(self):
         source=self.root/'source';source.mkdir()

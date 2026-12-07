@@ -30,6 +30,10 @@ The model library uses `family/training_dataset/task/configuration_id`. Save the
 | [equicsp_mp20](#equicsp_mp20) | EquiCSP | CSP | Integrated | legacy-cu121 | Manual steps required |
 | [equicsp_mpts52](#equicsp_mpts52) | EquiCSP | CSP | Integrated | legacy-cu121 | Manual steps required |
 | [gemsdiff](#gemsdiff) | GemsDiff | CSP | Integrated | legacy-cu121 | Automatic |
+| [invdesflow_al_mp20](#invdesflow_al_mp20) | InvDesFlow-AL | CSP | Integrated | legacy-cu121 | Manual steps required |
+| [invdesflow_al_mpts52](#invdesflow_al_mpts52) | InvDesFlow-AL | CSP | Integrated | legacy-cu121 | Manual steps required |
+| [invdesflow_al_perov5](#invdesflow_al_perov5) | InvDesFlow-AL | CSP | Integrated | legacy-cu121 | Manual steps required |
+| [invdesflow_al_dng](#invdesflow_al_dng) | InvDesFlow-AL | DNG | Integrated | legacy-cu121 | Manual steps required |
 | [mat2seq_recovered](#mat2seq_recovered) | Mat2Seq | CSP | Integrated | legacy-cu121 | Manual steps required |
 | [omatg](#omatg) | OMatG | CSP | Integrated | modern-cu126 | Automatic |
 | [uflowcsp](#uflowcsp) | uFlowCSP | CSP | Integrated | legacy-cu121 | Automatic |
@@ -1273,6 +1277,194 @@ invdestool generate gemsdiff --formula Li2O --gpu 0 --output run01 --dry-run
 ```
 
 - Adapter extracted from benchmark-tested inference code; this package revision has not yet had a new GPU smoke test.
+
+## invdesflow_al_mp20
+
+InvDesFlow-AL · CSP
+
+### Papers and Authors
+
+- InvDesFlow-AL: active learning-based workflow for inverse design of functional materials. Xiao-Qi Han, Peng-Jie Guo, Ze-Feng Gao, Hao Sun, Zhong-Yi Lu. DOI `10.1038/s41524-025-01830-z`. [Read the paper](https://doi.org/10.1038/s41524-025-01830-z)
+
+### Environment and Inputs
+
+Training dataset: **MP20**. Relative path in the model library: `invdesflow-al/mp20/csp/invdesflow_al_mp20`.
+Proposed environment: `legacy-cu121` (Python 3.10). Default batch size: `8`.
+Run `invdestool envs --export ./runtime-recipes` to export the core dependencies. You can save a Python interpreter for the environment group or configure one for this model alone. [Environment setup](environments.md)
+
+Core versions from the original runtime: Python `3.10.19`, `torch==2.4.1`, `numpy==1.26.4`, `pymatgen==2023.8.10`, `pytorch-lightning==1.9.5`, `torch-geometric==2.5.3`, `torch-scatter==2.1.2+pt24cu121`.
+
+- The listed DiffCSP runtime is a reference for setting up the backend interpreter.
+- Set the source path to a DiffCSP checkout that provides the model classes and configuration expected by the checkpoint.
+
+Supply an exact composition with integer element counts.
+
+### Sampling Parameters
+
+| Parameter | Default | Type and constraints | Description |
+|---|---|---|---|
+| `step_lr` | `1e-05` | number `exclusive_minimum=0` | Step size for the predictor-corrector sampler. |
+
+### Files and Downloads
+
+Download CSP-mp20.ckpt from the InvDesFlow-AL Zenodo release and supply the file through --model-path. Use --source-path for the compatible DiffCSP source directory.
+
+| Asset | Download mode | File or resource | Default location |
+|---|---|---|---|
+| model | Manual | [`CSP-mp20.ckpt`](https://zenodo.org/records/15469341/files/CSP-mp20.ckpt?download=1) | `$CACHE/models/invdesflow-al/mp20/csp/invdesflow_al_mp20/CSP-mp20.ckpt` |
+| source | Manual | [`Upstream source directory`](https://github.com/xqh19970407/InvDesFlow/tree/8011b41e134396c7b29265c8154716fb058da5d1/DiffCSP) | `$CACHE/sources/InvDesFlow-AL-local` |
+
+The source directory must contain `diffcsp/pl_modules/diffusion.py`.
+
+```bash
+invdestool info invdesflow_al_mp20
+invdestool download invdesflow_al_mp20 --dry-run
+invdestool generate invdesflow_al_mp20 --formula Li2O --gpu 0 --output run01 --dry-run
+```
+
+- The worker loads the checkpoint state strictly in the configured backend.
+- Checkpoint compatibility and GPU sampling with the published weights still require verification.
+
+## invdesflow_al_mpts52
+
+InvDesFlow-AL · CSP
+
+### Papers and Authors
+
+- InvDesFlow-AL: active learning-based workflow for inverse design of functional materials. Xiao-Qi Han, Peng-Jie Guo, Ze-Feng Gao, Hao Sun, Zhong-Yi Lu. DOI `10.1038/s41524-025-01830-z`. [Read the paper](https://doi.org/10.1038/s41524-025-01830-z)
+
+### Environment and Inputs
+
+Training dataset: **MPTS52**. Relative path in the model library: `invdesflow-al/mpts52/csp/invdesflow_al_mpts52`.
+Proposed environment: `legacy-cu121` (Python 3.10). Default batch size: `8`.
+Run `invdestool envs --export ./runtime-recipes` to export the core dependencies. You can save a Python interpreter for the environment group or configure one for this model alone. [Environment setup](environments.md)
+
+Core versions from the original runtime: Python `3.10.19`, `torch==2.4.1`, `numpy==1.26.4`, `pymatgen==2023.8.10`, `pytorch-lightning==1.9.5`, `torch-geometric==2.5.3`, `torch-scatter==2.1.2+pt24cu121`.
+
+- The listed DiffCSP runtime is a reference for setting up the backend interpreter.
+- Set the source path to a DiffCSP checkout that provides the model classes and configuration expected by the checkpoint.
+
+Supply an exact composition with integer element counts.
+
+### Sampling Parameters
+
+| Parameter | Default | Type and constraints | Description |
+|---|---|---|---|
+| `step_lr` | `1e-05` | number `exclusive_minimum=0` | Step size for the predictor-corrector sampler. |
+
+### Files and Downloads
+
+Download CSP-mpts52.ckpt from the InvDesFlow-AL Zenodo release and supply the file through --model-path. Use --source-path for the compatible DiffCSP source directory.
+
+| Asset | Download mode | File or resource | Default location |
+|---|---|---|---|
+| model | Manual | [`CSP-mpts52.ckpt`](https://zenodo.org/records/15469341/files/CSP-mpts52.ckpt?download=1) | `$CACHE/models/invdesflow-al/mpts52/csp/invdesflow_al_mpts52/CSP-mpts52.ckpt` |
+| source | Manual | [`Upstream source directory`](https://github.com/xqh19970407/InvDesFlow/tree/8011b41e134396c7b29265c8154716fb058da5d1/DiffCSP) | `$CACHE/sources/InvDesFlow-AL-local` |
+
+The source directory must contain `diffcsp/pl_modules/diffusion.py`.
+
+```bash
+invdestool info invdesflow_al_mpts52
+invdestool download invdesflow_al_mpts52 --dry-run
+invdestool generate invdesflow_al_mpts52 --formula Li2O --gpu 0 --output run01 --dry-run
+```
+
+- The worker loads the checkpoint state strictly in the configured backend.
+- Checkpoint compatibility and GPU sampling with the published weights still require verification.
+
+## invdesflow_al_perov5
+
+InvDesFlow-AL · CSP
+
+### Papers and Authors
+
+- InvDesFlow-AL: active learning-based workflow for inverse design of functional materials. Xiao-Qi Han, Peng-Jie Guo, Ze-Feng Gao, Hao Sun, Zhong-Yi Lu. DOI `10.1038/s41524-025-01830-z`. [Read the paper](https://doi.org/10.1038/s41524-025-01830-z)
+
+### Environment and Inputs
+
+Training dataset: **Perov-5**. Relative path in the model library: `invdesflow-al/perov-5/csp/invdesflow_al_perov5`.
+Proposed environment: `legacy-cu121` (Python 3.10). Default batch size: `8`.
+Run `invdestool envs --export ./runtime-recipes` to export the core dependencies. You can save a Python interpreter for the environment group or configure one for this model alone. [Environment setup](environments.md)
+
+Core versions from the original runtime: Python `3.10.19`, `torch==2.4.1`, `numpy==1.26.4`, `pymatgen==2023.8.10`, `pytorch-lightning==1.9.5`, `torch-geometric==2.5.3`, `torch-scatter==2.1.2+pt24cu121`.
+
+- The listed DiffCSP runtime is a reference for setting up the backend interpreter.
+- Set the source path to a DiffCSP checkout that provides the model classes and configuration expected by the checkpoint.
+
+Supply an exact composition with integer element counts.
+
+### Sampling Parameters
+
+| Parameter | Default | Type and constraints | Description |
+|---|---|---|---|
+| `step_lr` | `1e-05` | number `exclusive_minimum=0` | Step size for the predictor-corrector sampler. |
+
+### Files and Downloads
+
+Download CSP-perov5.ckpt from the InvDesFlow-AL Zenodo release and supply the file through --model-path. Use --source-path for the compatible DiffCSP source directory.
+
+| Asset | Download mode | File or resource | Default location |
+|---|---|---|---|
+| model | Manual | [`CSP-perov5.ckpt`](https://zenodo.org/records/15469341/files/CSP-perov5.ckpt?download=1) | `$CACHE/models/invdesflow-al/perov-5/csp/invdesflow_al_perov5/CSP-perov5.ckpt` |
+| source | Manual | [`Upstream source directory`](https://github.com/xqh19970407/InvDesFlow/tree/8011b41e134396c7b29265c8154716fb058da5d1/DiffCSP) | `$CACHE/sources/InvDesFlow-AL-local` |
+
+The source directory must contain `diffcsp/pl_modules/diffusion.py`.
+
+```bash
+invdestool info invdesflow_al_perov5
+invdestool download invdesflow_al_perov5 --dry-run
+invdestool generate invdesflow_al_perov5 --formula Li2O --gpu 0 --output run01 --dry-run
+```
+
+- The worker loads the checkpoint state strictly in the configured backend.
+- Checkpoint compatibility and GPU sampling with the published weights still require verification.
+
+## invdesflow_al_dng
+
+InvDesFlow-AL · DNG
+
+### Papers and Authors
+
+- InvDesFlow-AL: active learning-based workflow for inverse design of functional materials. Xiao-Qi Han, Peng-Jie Guo, Ze-Feng Gao, Hao Sun, Zhong-Yi Lu. DOI `10.1038/s41524-025-01830-z`. [Read the paper](https://doi.org/10.1038/s41524-025-01830-z)
+
+### Environment and Inputs
+
+Training dataset: **Pretrained**. Relative path in the model library: `invdesflow-al/pretrained/dng/invdesflow_al_dng`.
+Proposed environment: `legacy-cu121` (Python 3.10). Default batch size: `8`.
+Run `invdestool envs --export ./runtime-recipes` to export the core dependencies. You can save a Python interpreter for the environment group or configure one for this model alone. [Environment setup](environments.md)
+
+Core versions from the original runtime: Python `3.10.19`, `torch==2.4.1`, `numpy==1.26.4`, `pymatgen==2023.8.10`, `pytorch-lightning==1.9.5`, `torch-geometric==2.5.3`, `torch-scatter==2.1.2+pt24cu121`.
+
+- The listed DiffCSP runtime is a reference for setting up the backend interpreter.
+- Set the source path to a DiffCSP checkout that provides the model classes and configuration expected by the checkpoint.
+
+Supply the target atom count per structure and the number of sampling attempts.
+
+### Sampling Parameters
+
+| Parameter | Default | Type and constraints | Description |
+|---|---|---|---|
+| `step_lr` | `1e-05` | number `exclusive_minimum=0` | Step size for the predictor-corrector sampler. |
+
+### Files and Downloads
+
+Download PretrainGenerationModel.ckpt from the InvDesFlow-AL Zenodo release and supply the file through --model-path. Use --source-path for the compatible DiffCSP source directory.
+
+| Asset | Download mode | File or resource | Default location |
+|---|---|---|---|
+| model | Manual | [`PretrainGenerationModel.ckpt`](https://zenodo.org/records/15469341/files/PretrainGenerationModel.ckpt?download=1) | `$CACHE/models/invdesflow-al/pretrained/dng/invdesflow_al_dng/PretrainGenerationModel.ckpt` |
+| source | Manual | [`Upstream source directory`](https://github.com/xqh19970407/InvDesFlow/tree/8011b41e134396c7b29265c8154716fb058da5d1/DiffCSP) | `$CACHE/sources/InvDesFlow-AL-local` |
+
+The source directory must contain `diffcsp/pl_modules/diffusion_w_type.py`.
+
+```bash
+invdestool info invdesflow_al_dng
+invdestool download invdesflow_al_dng --dry-run
+invdestool generate invdesflow_al_dng --num-atoms 8 --gpu 0 --output run01 --dry-run
+```
+
+- The worker loads the checkpoint state strictly in the configured backend.
+- Checkpoint compatibility and GPU sampling with the published weights still require verification.
 
 ## mat2seq_recovered
 

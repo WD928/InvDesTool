@@ -14,7 +14,7 @@ from urllib.parse import unquote, urlparse
 from urllib.request import Request, urlopen
 import zipfile
 
-from ._io import cache_root, inside, sha256, write_json
+from ._io import cache_root, inside, md5, sha256, write_json
 from .errors import DownloadError
 
 
@@ -33,9 +33,13 @@ def file_lock(path):
 
 
 def _verify(path, asset):
-    return (path.is_file()
-            and (asset.get("bytes") is None or path.stat().st_size == asset["bytes"])
-            and (asset.get("sha256") is None or sha256(path) == asset["sha256"]))
+    if not path.is_file() or (asset.get("bytes") is not None and path.stat().st_size != asset["bytes"]):
+        return False
+    if asset.get("sha256"):
+        return sha256(path) == asset["sha256"]
+    if asset.get("md5"):
+        return md5(path) == asset["md5"]
+    return True
 
 
 def _response_sizes(response, offset, expected):

@@ -6,7 +6,14 @@ import tempfile
 
 
 def sha256(path):
-    digest = hashlib.sha256()
+    return _file_digest(path, hashlib.sha256())
+
+
+def md5(path):
+    return _file_digest(path, hashlib.md5(usedforsecurity=False))
+
+
+def _file_digest(path, digest):
     with Path(path).open("rb") as stream:
         for block in iter(lambda: stream.read(1024 * 1024), b""):
             digest.update(block)

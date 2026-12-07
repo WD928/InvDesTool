@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "InvDesTool"
-version = "0.2.0"
+version = "0.2.1"
 description = "InvDesTool for inverse materials design with crystal structure prediction and de novo generation"
 authors = [{name = "InvDesToolTeam"}]
 maintainers = [{name = "InvDesToolTeam"}]

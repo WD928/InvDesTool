@@ -10,7 +10,7 @@ import subprocess
 import sys
 import tempfile
 
-from ._io import cache_root, inside, sha256, write_json
+from ._io import cache_root, inside, md5, sha256, write_json
 from .catalog import get_model, parameters as validate_parameters
 from .download import download_model
 from .environments import (check_dependency_python, dependency_plan, download_dependencies, environment_plan,
@@ -157,14 +157,18 @@ class Model:
                 valid = path.stat().st_size == asset['bytes']
             if valid and verify_hashes and asset.get('sha256'):
                 valid = sha256(path) == asset['sha256']
+            elif valid and verify_hashes and asset.get('md5'):
+                valid = md5(path) == asset['md5']
             add(asset['path'], valid, path)
         for relative in self.card.get('data_files', []):
             path = inside(self.data_path, relative.removeprefix('data/'))
             add(relative, path.is_file(), path)
         if check_runtime and checks[1]['ok']:
             modules = ['torch', 'numpy', 'pymatgen']
-            if self.card.get('backend') in ('hydra_csp', 'classic_csp', 'dao_guided', 'diffcsp', 'crystalflow', 'diffcsp_carbon', 'con_conditions', 'cond_pressure'):
+            if self.card.get('backend') in ('hydra_csp', 'classic_csp', 'dao_guided', 'diffcsp', 'crystalflow', 'diffcsp_carbon', 'con_conditions', 'cond_pressure', 'invdesflow_al'):
                 modules += ['hydra', 'omegaconf', 'torch_geometric']
+            if self.card.get('backend') == 'invdesflow_al':
+                modules += ['pytorch_lightning', 'torch_scatter']
             if self.card.get('backend') == 'crystaldit':
                 modules += ['timm', 'matplotlib', 'scipy', 'tqdm']
             if self.card['family'] == 'CrystalFormer':

@@ -2199,6 +2199,230 @@
       "environment_profile": "legacy-cu121"
     },
     {
+      "id": "invdesflow_al_mp20",
+      "family": "InvDesFlow-AL",
+      "task": "CSP",
+      "runnable": true,
+      "backend": "invdesflow_al",
+      "variant": "MP20",
+      "checkpoint": "CSP-mp20.ckpt",
+      "batch_size": 8,
+      "parameters": {
+        "step_lr": {
+          "type": "number",
+          "default": 1e-05,
+          "exclusive_minimum": 0,
+          "description": "Step size for the predictor-corrector sampler."
+        }
+      },
+      "fixed_parameters": {},
+      "inputs": {
+        "composition": true,
+        "num_atoms": false,
+        "required_conditions": [],
+        "optional_conditions": [],
+        "units": {}
+      },
+      "source": {
+        "repository": "https://github.com/xqh19970407/InvDesFlow",
+        "manual_url": "https://github.com/xqh19970407/InvDesFlow/tree/8011b41e134396c7b29265c8154716fb058da5d1/DiffCSP",
+        "required_files": [
+          "diffcsp/pl_modules/diffusion.py"
+        ]
+      },
+      "files": [
+        {
+          "path": "CSP-mp20.ckpt",
+          "role": "checkpoint",
+          "manual_url": "https://zenodo.org/records/15469341/files/CSP-mp20.ckpt?download=1",
+          "download_filename": "CSP-mp20.ckpt",
+          "md5": "d1ae96c7afd35bf9c2dfec76ab6d86a9",
+          "hash_provenance": "Zenodo release metadata"
+        }
+      ],
+      "data_files": [],
+      "data_assets": [],
+      "notes": [
+        "The worker loads the checkpoint state strictly in the configured backend.",
+        "Checkpoint compatibility and GPU sampling with the published weights still require verification."
+      ],
+      "validation": {
+        "upstream_adapter": "checkpoint-compatibility-unverified",
+        "package_gpu_smoke": false
+      },
+      "aliases": [],
+      "download_status": "partial_or_manual",
+      "environment_profile": "legacy-cu121"
+    },
+    {
+      "id": "invdesflow_al_mpts52",
+      "family": "InvDesFlow-AL",
+      "task": "CSP",
+      "runnable": true,
+      "backend": "invdesflow_al",
+      "variant": "MPTS52",
+      "checkpoint": "CSP-mpts52.ckpt",
+      "batch_size": 8,
+      "parameters": {
+        "step_lr": {
+          "type": "number",
+          "default": 1e-05,
+          "exclusive_minimum": 0,
+          "description": "Step size for the predictor-corrector sampler."
+        }
+      },
+      "fixed_parameters": {},
+      "inputs": {
+        "composition": true,
+        "num_atoms": false,
+        "required_conditions": [],
+        "optional_conditions": [],
+        "units": {}
+      },
+      "source": {
+        "repository": "https://github.com/xqh19970407/InvDesFlow",
+        "manual_url": "https://github.com/xqh19970407/InvDesFlow/tree/8011b41e134396c7b29265c8154716fb058da5d1/DiffCSP",
+        "required_files": [
+          "diffcsp/pl_modules/diffusion.py"
+        ]
+      },
+      "files": [
+        {
+          "path": "CSP-mpts52.ckpt",
+          "role": "checkpoint",
+          "manual_url": "https://zenodo.org/records/15469341/files/CSP-mpts52.ckpt?download=1",
+          "download_filename": "CSP-mpts52.ckpt",
+          "md5": "76a4574a06d1d0673fb059e8650de580",
+          "hash_provenance": "Zenodo release metadata"
+        }
+      ],
+      "data_files": [],
+      "data_assets": [],
+      "notes": [
+        "The worker loads the checkpoint state strictly in the configured backend.",
+        "Checkpoint compatibility and GPU sampling with the published weights still require verification."
+      ],
+      "validation": {
+        "upstream_adapter": "checkpoint-compatibility-unverified",
+        "package_gpu_smoke": false
+      },
+      "aliases": [],
+      "download_status": "partial_or_manual",
+      "environment_profile": "legacy-cu121"
+    },
+    {
+      "id": "invdesflow_al_perov5",
+      "family": "InvDesFlow-AL",
+      "task": "CSP",
+      "runnable": true,
+      "backend": "invdesflow_al",
+      "variant": "Perov-5",
+      "checkpoint": "CSP-perov5.ckpt",
+      "batch_size": 8,
+      "parameters": {
+        "step_lr": {
+          "type": "number",
+          "default": 1e-05,
+          "exclusive_minimum": 0,
+          "description": "Step size for the predictor-corrector sampler."
+        }
+      },
+      "fixed_parameters": {},
+      "inputs": {
+        "composition": true,
+        "num_atoms": false,
+        "required_conditions": [],
+        "optional_conditions": [],
+        "units": {}
+      },
+      "source": {
+        "repository": "https://github.com/xqh19970407/InvDesFlow",
+        "manual_url": "https://github.com/xqh19970407/InvDesFlow/tree/8011b41e134396c7b29265c8154716fb058da5d1/DiffCSP",
+        "required_files": [
+          "diffcsp/pl_modules/diffusion.py"
+        ]
+      },
+      "files": [
+        {
+          "path": "CSP-perov5.ckpt",
+          "role": "checkpoint",
+          "manual_url": "https://zenodo.org/records/15469341/files/CSP-perov5.ckpt?download=1",
+          "download_filename": "CSP-perov5.ckpt",
+          "md5": "2da9c905b0c6d5c750ce989a67aaf3d7",
+          "hash_provenance": "Zenodo release metadata"
+        }
+      ],
+      "data_files": [],
+      "data_assets": [],
+      "notes": [
+        "The worker loads the checkpoint state strictly in the configured backend.",
+        "Checkpoint compatibility and GPU sampling with the published weights still require verification."
+      ],
+      "validation": {
+        "upstream_adapter": "checkpoint-compatibility-unverified",
+        "package_gpu_smoke": false
+      },
+      "aliases": [],
+      "download_status": "partial_or_manual",
+      "environment_profile": "legacy-cu121"
+    },
+    {
+      "id": "invdesflow_al_dng",
+      "family": "InvDesFlow-AL",
+      "task": "DNG",
+      "runnable": true,
+      "backend": "invdesflow_al",
+      "variant": "Pretrained",
+      "checkpoint": "PretrainGenerationModel.ckpt",
+      "batch_size": 8,
+      "parameters": {
+        "step_lr": {
+          "type": "number",
+          "default": 1e-05,
+          "exclusive_minimum": 0,
+          "description": "Step size for the predictor-corrector sampler."
+        }
+      },
+      "fixed_parameters": {},
+      "inputs": {
+        "composition": false,
+        "num_atoms": true,
+        "required_conditions": [],
+        "optional_conditions": [],
+        "units": {}
+      },
+      "source": {
+        "repository": "https://github.com/xqh19970407/InvDesFlow",
+        "manual_url": "https://github.com/xqh19970407/InvDesFlow/tree/8011b41e134396c7b29265c8154716fb058da5d1/DiffCSP",
+        "required_files": [
+          "diffcsp/pl_modules/diffusion_w_type.py"
+        ]
+      },
+      "files": [
+        {
+          "path": "PretrainGenerationModel.ckpt",
+          "role": "checkpoint",
+          "manual_url": "https://zenodo.org/records/15469341/files/PretrainGenerationModel.ckpt?download=1",
+          "download_filename": "PretrainGenerationModel.ckpt",
+          "md5": "73d2550b2a06ff14e430c3298a85df5a",
+          "hash_provenance": "Zenodo release metadata"
+        }
+      ],
+      "data_files": [],
+      "data_assets": [],
+      "notes": [
+        "The worker loads the checkpoint state strictly in the configured backend.",
+        "Checkpoint compatibility and GPU sampling with the published weights still require verification."
+      ],
+      "validation": {
+        "upstream_adapter": "checkpoint-compatibility-unverified",
+        "package_gpu_smoke": false
+      },
+      "aliases": [],
+      "download_status": "partial_or_manual",
+      "environment_profile": "legacy-cu121"
+    },
+    {
       "id": "mat2seq_recovered",
       "family": "Mat2Seq",
       "task": "CSP",
