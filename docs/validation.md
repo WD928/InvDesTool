@@ -1,64 +1,42 @@
-# 开发版验证记录
+# Release Validation
 
-## 2026-11-29 · 0.1.0a13
+## 0.1.0
 
-- 56 项 CPU 测试通过，覆盖中断续传、完整传输后的 SHA256 校验、共用权重和压缩包的缓存复用，以及运行依赖的预下载入口。
-- 核对了 67 个模型配置、62 个自动下载资源和 16 个源码地址。从镜像下载并校验了 9 个 MatterGen 配置文件。大权重和发布压缩包按上游元数据、文件头或已有文件核对。
+- The first final release provides an English PyPI description, model reference, and user guides.
 
-## 2026-11-23 · 0.1.0a6
+## November 29, 2026 · 0.1.0a13
 
-- 38 项 CPU 测试通过。独立虚拟环境从 wheel 安装，通过 `pip check`，并离线预览了 CSP 和 DNG 批量实验。
-- 使用当时版本的 CLI 和 Crystalite MP20 环境，在 H100 上运行内置的 3 个 ICTS 样本，每样本 2 个候选，分 3 批。缩短到 8 步进行接口验收，采样共 3.95 秒，成功写出 6 个 CIF。
-- CPU 评测输出了 MR 上下界，其中两次结构匹配超时并计为未知。另用相同参考结构验证了匹配为真，归一化 RMSD 约为 `2.13e-6`。
-- wheel SHA256 为 `0add74e1f965a6b39706cbebda9c569d9f488df64c1f0902bc2314853a59a98b`。
+- Passed 56 CPU tests covering interrupted downloads, SHA256 checks after a complete transfer, cache reuse for shared weights and archives, and prefetching runtime dependencies.
+- Audited 67 model configurations, 62 automatic download assets, and 16 source URLs. Downloaded and verified nine MatterGen configuration files from a mirror. Checked large weights and archives using upstream metadata, file headers, or existing local files.
 
-## 2026-11-23 · 0.1.0a5
+## November 23, 2026 · 0.1.0a6
 
-- 34 项 CPU 测试通过。覆盖 58 个适配配置的离线调用示例、67 个配置的论文资料、下载预览、部分下载、分层模型库及旧目录兼容。
-- 新建独立虚拟环境，安装本地 wheel 并通过 `pip check`。离开源码目录后验证了当时版本的 Python 导入、两个 CLI 入口、运行环境绑定、模型库配置和离线预览。
-- wheel SHA256 为 `379308f01f04fce575f20d72b0ce5994f2fb28c93f12f8563382c4173c1a54a7`。本版本对外部权重的验证范围为下载清单和已有校验记录，运行验证范围为离线接口和 CPU 测试。两组共享环境的实际安装和逐模型 GPU 推理仍待验收。
+- Passed 38 CPU tests. Installed the wheel in an isolated virtual environment, passed `pip check`, and previewed CSP and DNG batch runs offline.
+- Ran the packaged CLI with Crystalite MP20 on an H100. The test used three built-in ICTS samples and two candidates per sample across three batches. The eight-step sampling run took 3.95 seconds and produced six CIFs.
+- CPU evaluation reported match-rate bounds after two matching timeouts were recorded as unknown. A separate check against the same reference structure returned a match with a normalized RMSD of about `2.13e-6`.
+- Wheel SHA256 was `0add74e1f965a6b39706cbebda9c569d9f488df64c1f0902bc2314853a59a98b`.
 
-## 2026-11-21 · 0.1.0a3
+## November 23, 2026 · 0.1.0a5
 
-- 本地 wheel 已在独立前端虚拟环境安装，Python 导入和离线预览通过。该版本的 CPU 测试共 29 项通过。
-- 通过当时版本的 `generate()` 和 CrystalDiT 运行环境，在 H100 上为 `dng_crystaldit_mp20` 执行了一次 GPU 推理。原生 1,000 步采样耗时 7.75 秒，成功生成一个 3 原子结构。
-- 验证对应的 wheel SHA256 为 `991fcd14360713f66abc4fdede2ad6cee182937f7d93c67c522a79503c246ce5`。本轮 GPU 验证覆盖上述单一配置、单个随机种子和已准备好的运行环境。
+- Passed 34 CPU tests covering offline examples for 58 integrated configurations, publication metadata for 67 configurations, download previews, partial transfers, the hierarchical model library, and compatibility with older directory layouts.
+- Installed the wheel in an isolated virtual environment and passed `pip check`. Verified the Python import, both CLI entry points available at the time, runtime and model library configuration, and offline previews from outside the source directory.
+- Checked weight manifests and existing verification records. The proposed shared environments and per-model GPU runs remained pending.
+- Wheel SHA256 was `379308f01f04fce575f20d72b0ce5994f2fb28c93f12f8563382c4173c1a54a7`.
 
-## 公开试用前的验收
+## November 21, 2026 · 0.1.0a3
 
-1. 选择常规 CSP、条件 CSP 和 DNG 各一个代表配置，从干净环境安装、配置权重和源码，并通过已安装的 Python 接口各生成至少一个结构。记录具体版本、输入、输出和验证状态。
-2. 用外部用户数据复核公开的 [自定义数据集流程](datasets.md)，覆盖相对 CIF 路径和批量结果追溯。
-3. 确定工具包许可证和发行名，核对分发内容，并验证从发布索引安装的流程。
+- Installed the wheel in an isolated virtual environment. Verified Python import and offline previews, and passed 29 CPU tests.
+- Generated one three-atom structure using `generate()` and an existing CrystalDiT runtime for `dng_crystaldit_mp20` on an H100. The native 1,000-step run took 7.75 seconds and covered one configuration and one seed.
+- Wheel SHA256 was `991fcd14360713f66abc4fdede2ad6cee182937f7d93c67c522a79503c246ce5`.
 
-## 2026-10-27 · 0.1.0a1
+## October 27, 2026 · 0.1.0a1
 
-这一版的代码、开发记录和构建产物均位于 `software_package/`。
+- Passed 24 CPU interface and execution tests covering model discovery, exact compositions, plans for 53 configurations, required conditions and crystal system codes, parameter validation, dry runs, local paths, configuration persistence, partial transfers, hashing, archive member handling, subprocess failures, and attempt records after timeouts.
+- Verified that the worker skips model imports and GPU access when all inputs are unsupported. Tests with missing runtime dependencies verified that the worker preserves attempt records on failure.
+- Installed the wheel in a clean virtual environment and verified the import, CLI, model discovery, and plans with `python -I` outside the source directory. Parsed the source with Python 3.10 syntax rules.
+- Checked local weight and configuration file sizes, source entry points, and data paths for 53 configurations. Verified hashes for nine original adapter scripts and their packaged copies. See [adapter provenance](adapter_provenance.json).
+- Checked CrystalFlow release metadata against the existing ZIP size and SHA256. Other download URLs came from existing asset records.
 
-### 已通过
+## Validation Scope
 
-- 24 项 CPU 合同与执行链测试：模型发现、精确计数、53 配置输入计划、条件必填与作者晶系编码、参数类型/范围、无副作用 dry-run、本地路径与配置持久化、断点续传、哈希校验、HTML/LFS 拒收、ZIP/TAR 指定成员、解压路径检查、子进程异常和墙钟超时后的原始尝试保留。
-- 真实 worker 在全不支持输入时不导入 Torch，不访问 GPU；无依赖运行环境的错误路径保留全部尝试。这是软件执行链测试，不是模型推理测试。
-- 独立新建的测试 venv 从本地 wheel 安装成功；使用 `python -I` 离开源码工作目录后，导入、模型发现、参数计划及 CLI 正常。核心无需 Torch/JAX，wheel 包含模型卡、环境方案与私有适配代码，不含权重或 benchmark 数据。
-- 源码按 Python 3.10 语法解析通过。
-- 本地 53 个配置的权重/配置文件大小、所需源码入口、数据表位置核对通过。详情见 `local_asset_audit.json`；未把本次大小检查等同于全权重新哈希或 GPU 验证。
-- 9 份原项目适配脚本的 SHA256 与抽取时一致；新包副本与 `adapter_provenance.json` 记录一致。
-- CrystalFlow 官方 release 元数据与已有 ZIP 大小/SHA256 一致，元数据记录在本目录。其余下载地址沿已有资产记录整理；未新下载大模型来测试外网传输。
-
-测试命令：
-
-```bash
-PYTHONPATH=src PYTHONDONTWRITEBYTECODE=1 INVDESTOOL_TEST_TMP=$PWD \
-  python -m unittest discover -s tests -q
-
-python -m pip wheel . --no-deps --no-build-isolation --no-cache-dir -w dist
-```
-
-### 验证边界
-
-没有真实模型的新 GPU smoke test，没有新推理、训练、MLFF、DFT 或基准实验。模型卡的 `package_gpu_smoke` 保持 false。已有适配器验证记录不自动证明新封装已逐模型通过。
-
-2 个共享推理环境是保留已用核心版本的合并目标。核心 requirements 已导出，完整依赖求解/空白安装/逐模型兼容验证尚未完成；必要时保留独立 JAX 环境作为 3 环境备选，且可继续指定原有各模型解释器。
-
-当前 63 张模型卡：53 个配置已抽取适配代码，10 个候选未接通。37 个配置有自动获取资源的路径，16 个依赖部分手动文件；未声称所有远端地址当前都可访问。`automatic` 表示有显式获取和校验实现，不是端到端下载及推理已验收。
-
-本次未修改活跃队列、已有环境、原冻结适配脚本、参考数据或实验结果，没有对后台进程发送信号。全部新开发与验证文件写在新目录中。
+Model cards describe adapter integration and record package-level GPU validation separately. The GPU results above apply to the named configurations, releases, environments, inputs, and seeds. Clean installation and representative model tests are still needed for the proposed shared runtimes. See [runtime environments](environments.md).

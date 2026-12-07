@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "InvDesTool"
-version = "0.1.0a13"
+version = "0.2.0"
 description = "InvDesTool for inverse materials design with crystal structure prediction and de novo generation"
 authors = [{name = "InvDesToolTeam"}]
 maintainers = [{name = "InvDesToolTeam"}]
@@ -13,7 +13,11 @@ requires-python = ">=3.10"
 license = "MIT AND CC-BY-4.0"
 license-files = ["LICENSE", "NOTICE"]
 dependencies = []
-classifiers = ["Development Status :: 3 - Alpha", "Programming Language :: Python :: 3", "Topic :: Scientific/Engineering :: Chemistry"]
+classifiers = ["Development Status :: 5 - Production/Stable", "Programming Language :: Python :: 3", "Topic :: Scientific/Engineering :: Chemistry"]
+
+[project.urls]
+Repository = "https://github.com/WD928/InvDesTool"
+Issues = "https://github.com/WD928/InvDesTool/issues"
 
 [project.scripts]
 invdestool = "invdestool.cli:main"

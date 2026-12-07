@@ -4,8 +4,9 @@ from .client import GenerationResult, Model, configure, configure_models_dir, ge
 from .environments import configure_runtime
 from .errors import InvDesToolError, DownloadError, ConfigurationError, InferenceError
 from .experiment import ExperimentResult, run
+from .upstream import list_upstream, run_upstream, upstream_info
 
-__version__ = "0.1.0a13"
+__version__ = "0.2.0"
 __all__ = ["ExperimentResult", "GenerationResult", "Model", "run", "configure", "configure_models_dir", "configure_runtime", "generate", "load_model",
-           "get_model", "list_models", "model_info", "InvDesToolError",
+           "get_model", "list_models", "model_info", "list_upstream", "upstream_info", "run_upstream", "InvDesToolError",
            "DownloadError", "ConfigurationError", "InferenceError"]

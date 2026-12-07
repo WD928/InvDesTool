@@ -10,6 +10,7 @@ from .client import Model, configure_models_dir, generation_example, model_info
 from .environments import configure_runtime, environment_plan, export_environments
 from .errors import InvDesToolError
 from .experiment import run
+from .upstream import list_upstream, run_upstream, upstream_info
 
 
 def emit(value):
@@ -152,6 +153,21 @@ def parser():
             command.add_argument('--no-cifs', action='store_true')
             command.add_argument('--download', action='store_true', help='Explicitly download required assets before generation')
             command.add_argument('--dry-run', action='store_true', help='Print plan only: no writes, downloads or GPU activity')
+    commands.add_parser('upstream-list', help='List additional model and workflow entries')
+    native_info = commands.add_parser('upstream-info', help='Show upstream settings, source and asset links')
+    native_info.add_argument('entry')
+    native = commands.add_parser('upstream-run', help='Plan or run an upstream model or workflow')
+    native.add_argument('entry')
+    native.add_argument('--source-path', required=True)
+    native.add_argument('--python', required=True)
+    native.add_argument('--output', required=True, type=Path)
+    native.add_argument('--set', action='append', default=[], metavar='NAME=VALUE')
+    native.add_argument('--arg', action='append', default=[], help='Additional upstream token; use --arg=TOKEN')
+    native.add_argument('--gpu')
+    native.add_argument('--api-url', help='OpenAI-compatible base URL for supported upstream clients')
+    native.add_argument('--api-key-env', help='Name of environment variable containing the API key')
+    native.add_argument('--timeout', type=float)
+    native.add_argument('--dry-run', action='store_true')
     envs = commands.add_parser('envs', help='Show shared environment plan and exact conflicts')
     envs.add_argument('--export', type=Path, help='Write recipes to a NEW directory; does not install')
     return main
@@ -162,6 +178,24 @@ def main(argv=None):
     arguments = command_parser.parse_args(argv)
     try:
         name = arguments.command
+        if name == 'upstream-list':
+            emit(list_upstream())
+            return 0
+        if name == 'upstream-info':
+            emit(upstream_info(arguments.entry))
+            return 0
+        if name == 'upstream-run':
+            pairs = [item.partition('=') for item in arguments.set]
+            if any(not key or not separator for key, separator, _ in pairs):
+                raise ValueError('--set requires NAME=VALUE')
+            settings = {key: value for key, _, value in pairs}
+            if len(settings) != len(pairs):
+                raise ValueError('Each --set setting may be supplied once')
+            emit(run_upstream(arguments.entry, source_path=arguments.source_path, python=arguments.python,
+                              output_dir=arguments.output, settings=settings, native_arguments=arguments.arg,
+                              gpu=arguments.gpu, api_url=arguments.api_url, api_key_env=arguments.api_key_env,
+                              timeout=arguments.timeout, dry_run=arguments.dry_run))
+            return 0
         if name == 'models':
             rows = list_models(arguments.task, arguments.family, True if arguments.runnable else None)
             if arguments.json:

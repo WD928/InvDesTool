@@ -11,7 +11,7 @@ InvDesTool requires Python 3.10 or later. Pin a version for reproducibility. [Py
 ```bash
 python -m pip install InvDesTool
 # Or pin a version for reproducibility.
-python -m pip install "InvDesTool==0.1.0"
+python -m pip install "InvDesTool==0.2.0"
 
 python -c "import invdestool; print(invdestool.__version__)"
 invdestool models --runnable
@@ -25,6 +25,45 @@ On a CPU-only machine, you can browse models, preview generation requests, and m
 - **Use your own datasets.** Generate candidates in batches from JSON files or Python lists, with optional per-sample candidate counts. Include reference crystal structures to evaluate structural matches. [Dataset format][datasets]
 - **Manage weights and runtime environments.** Use a local model library, download assets on demand, resume interrupted transfers, and reuse shared files. You can select a separate Python interpreter for each model. [Runtime configuration][environments]
 - **Trace generation results.** Each run records its configuration, exports successful structures as CIF files, and logs every candidate attempt. [Release validation][validation]
+
+## Additional Generators and Inverse-Design Workflows
+
+The upstream catalog uses the 2026-12-01 snapshot. It covers Orbitol, CrystalREPA, PLaID++, TFMat, InvDesFlow, InvDesFlow-AL, MatInvent, OMatG-IRL, Chemeleon2, CrystalFormer-RL, matgen-BO and MatAgent. Each entry lists reference source, papers, required settings and upstream assets.
+
+```bash
+invdestool upstream-list
+invdestool upstream-info invdesflow-al-csp
+```
+
+Use `--source-path` for a local upstream checkout and `--set NAME=/path/to/asset` for the files or directories listed by `upstream-info`. InvDesTool uses the paths supplied and checks them before launching the upstream command. Dry runs resolve the command and report missing paths. To execute with prepared assets, omit `--dry-run` and use `--gpu` to select the visible GPU when needed. Supply additional upstream command-line tokens with repeated `--arg=TOKEN` options. The run directory stores the request, process log and exit status. Each entry uses its upstream data and output formats.
+
+For MatInvent, select the `mattergen_base` directory containing `config.yaml` and `last.ckpt`. For DiffCSP, use `diffcsp_mp20` containing `hparams.yaml` and `last.ckpt`, and select `model=diffcsp`. Set `reference_path` to `reference_MP2020correction.gz` for the default structure filter. Download these files from the [MatInvent model repository](https://huggingface.co/jwchen25/MatInvent). If either path is omitted, the corresponding upstream loader can fetch the asset from Hugging Face. Some rewards have additional assets described in the upstream project.
+
+```bash
+invdestool upstream-run matinvent \
+  --source-path /path/to/matinvent --python /path/to/env/bin/python \
+  --output ./matinvent-hhi --set model=mattergen --set reward=hhi \
+  --set model_path=/path/to/mattergen_base \
+  --set reference_path=/path/to/reference_MP2020correction.gz --dry-run
+```
+
+PLaID++ accepts `checkpoint` for the local adapter and `qwen_dir` for a directory containing `qwen-local/Qwen2.5-7b` and `qwen-local/Qwen2.5-7b-tokenizer`. The two subdirectories can be symbolic links to existing local model and tokenizer folders. Supplying `qwen_dir` selects the upstream local-loading mode. TFMat DNG accepts `text_encoder` for a local MatSciBERT directory. Chemeleon2's reward-guided entry accepts `checkpoint` and `vae` for the latent diffusion and autoencoder files. MatAgent uses weights placed at the locations specified by its upstream checkout.
+
+The original [InvDesFlow](https://github.com/xqh19970407/InvDesFlow) workflow generates crystals with its DiffCSP backend and evaluates them with MEGNet for formation energy and ALIGNN for superconducting critical temperature. Install the three libraries in their respective environments. Supply a DiffCSP run directory with `hparams.yaml` and a generation checkpoint, the MEGNet model file and its adjacent `.json` configuration, and the ALIGNN `jv_supercon_tc_alignn` model archive. The workflow writes CIFs and `predictions.csv`. The default `mp_20` is an atom-count distribution and sampling preset. For a custom dataset, use the upstream instructions to prepare its distribution and set `dataset` to its name.
+
+```bash
+invdestool upstream-run invdesflow \
+  --source-path ./InvDesFlow --python /path/to/diffcsp/bin/python \
+  --output ./invdesflow-screening --set generator_bundle=./generator-run \
+  --set megnet_python=/path/to/megnet/bin/python \
+  --set megnet_model=./megnet_formation_energy.hdf5 \
+  --set alignn_python=/path/to/alignn/bin/python \
+  --set alignn_archive=./jv_supercon_tc_alignn.zip --dry-run
+```
+
+The `invdesflow-al-csp` and `invdesflow-al-dng` entries use [InvDesFlow-AL's released checkpoints](https://zenodo.org/records/15469341) and an upstream source checkout with the corresponding model classes. Set `checkpoint` to the downloaded file and supply `formula` for CSP or `atom_count` for DNG.
+
+MatAgent accepts `--api-url` or `OPENAI_BASE_URL` for an OpenAI-compatible endpoint. Load the key into `OPENAI_API_KEY` or pass another environment variable name via `--api-key-env`. The launcher passes the key to the child process through its environment.
 
 ## Python Quickstart
 

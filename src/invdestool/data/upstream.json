@@ -1,0 +1,713 @@
+{
+  "snapshot": "2026-12-01",
+  "entries": [
+    {
+      "id": "orbitol",
+      "name": "Orbitol",
+      "kind": "generator",
+      "task": "DNG",
+      "source": "https://github.com/stases/orbitol",
+      "revision": "6708a8a5af62a791c484090bcd01e79f41a59d4b",
+      "papers": [
+        "https://arxiv.org/abs/2610.30086"
+      ],
+      "assets": [
+        "https://huggingface.co/stases/orbitol"
+      ],
+      "required_file": "orbitol/sample.py",
+      "command": [
+        "-m",
+        "orbitol.sample",
+        "{checkpoint}",
+        "--n",
+        "{count}",
+        "--out",
+        "{output}/samples.pt",
+        "--cif-dir",
+        "{output}/cifs",
+        "--sample-num-steps",
+        "25"
+      ],
+      "settings": {
+        "checkpoint": {
+          "type": "file"
+        },
+        "data_dir": {
+          "type": "directory",
+          "required": false,
+          "environment_variable": "ORBITOL_DATA_HOME"
+        },
+        "count": {
+          "type": "positive_int",
+          "default": 8
+        }
+      },
+      "notes": "Use data_dir or ORBITOL_DATA_HOME to select the prepared local asset directory."
+    },
+    {
+      "id": "crystalrepa",
+      "name": "MatterGen + CrystalREPA",
+      "kind": "generator",
+      "task": "DNG",
+      "source": "https://github.com/Chengqian-Zhang/CrystalREPA",
+      "revision": "e92230cec5ef85b1b96e7e742f547fc63508603f",
+      "papers": [
+        "https://arxiv.org/abs/2605.08960"
+      ],
+      "assets": [
+        "https://huggingface.co/CyrilPKU/CrystalREPA-Models"
+      ],
+      "required_file": "scripts/mattergen.py",
+      "command": [
+        "scripts/mattergen.py",
+        "generate",
+        "--model_path={bundle}",
+        "--checkpoint_epoch=1899",
+        "--output_path={output}/structures",
+        "--batch_size={batch_size}",
+        "--num_batches={batches}",
+        "--record_trajectories=False"
+      ],
+      "settings": {
+        "bundle": {
+          "type": "directory"
+        },
+        "batch_size": {
+          "type": "positive_int",
+          "default": 8
+        },
+        "batches": {
+          "type": "positive_int",
+          "default": 1
+        }
+      },
+      "notes": "Select a released MatterGen variant directory with config.yaml and its epoch-1899 checkpoint."
+    },
+    {
+      "id": "plaid-pp",
+      "name": "PLaID++",
+      "kind": "generator",
+      "task": "DNG and property-conditioned generation",
+      "source": "https://github.com/andaero/PLaID",
+      "revision": "9ac91f07a263594bbaef1574efbf483a98152f0c",
+      "papers": [
+        "https://proceedings.mlr.press/v306/xu26l.html"
+      ],
+      "assets": [
+        "https://huggingface.co/HOPE-Lab-HMC/PLaID/tree/main/train_dpo"
+      ],
+      "required_file": "llm_sample.py",
+      "command": [
+        "llm_sample.py",
+        "--model_name",
+        "7b",
+        "--model_path",
+        "{checkpoint}",
+        "--num_samples",
+        "{count}",
+        "--batch_size",
+        "{batch_size}",
+        "--out_path",
+        "{output}/samples.csv",
+        "--qwen",
+        "--wyckoff",
+        "--online"
+      ],
+      "settings": {
+        "checkpoint": {
+          "type": "path"
+        },
+        "qwen_dir": {
+          "type": "directory",
+          "required": false
+        },
+        "count": {
+          "type": "positive_int",
+          "default": 8
+        },
+        "batch_size": {
+          "type": "positive_int",
+          "default": 1
+        }
+      },
+      "notes": "Set qwen_dir to the parent of qwen-local/Qwen2.5-7b and qwen-local/Qwen2.5-7b-tokenizer to use a local Qwen model and tokenizer. For property-conditioned generation, forward --conditions and --conditions_file using an absolute file path."
+    },
+    {
+      "id": "tfmat-csp",
+      "name": "CrystalFlow + TFMat",
+      "kind": "generator",
+      "task": "CSP",
+      "source": "https://github.com/littlepeachs/TFMat",
+      "revision": "4c99ce7374a5d42b2c5cd3eaa564f504229138ec",
+      "papers": [
+        "https://arxiv.org/abs/2609.01076"
+      ],
+      "assets": [
+        "https://huggingface.co/datasets/littlepeachs/TFMat/tree/9f563e6832102b08c00123942077c6b084c7a037"
+      ],
+      "required_file": "scripts/evaluate.py",
+      "command": [
+        "scripts/evaluate.py",
+        "--model_path",
+        "{bundle}",
+        "--dataset",
+        "{dataset}",
+        "--ode-int-steps",
+        "100",
+        "--anneal_coords",
+        "--anneal_slope",
+        "10",
+        "--label",
+        "invdestool",
+        "--test_dataset_path",
+        "{dataset_csv}",
+        "--test_dataset_save_path",
+        "{output}/dataset.pt",
+        "--test_text_embedding_path",
+        "{embeddings}",
+        "--num_evals",
+        "{count}"
+      ],
+      "settings": {
+        "bundle": {
+          "type": "directory"
+        },
+        "dataset": {
+          "type": "string",
+          "default": "mp_20",
+          "choices": [
+            "mp_20",
+            "carbon_24",
+            "perov_5"
+          ]
+        },
+        "dataset_csv": {
+          "type": "file"
+        },
+        "embeddings": {
+          "type": "file"
+        },
+        "count": {
+          "type": "positive_int",
+          "default": 1
+        }
+      },
+      "stage_bundle": "bundle",
+      "notes": "Use one extracted text-conditioned run directory from the official archive.",
+      "environment": {
+        "PROJECT_ROOT": "{source}",
+        "HYDRA_JOBS": "{output}"
+      }
+    },
+    {
+      "id": "tfmat-dng",
+      "name": "CrystalFlow + TFMat",
+      "kind": "generator",
+      "task": "DNG",
+      "source": "https://github.com/littlepeachs/TFMat",
+      "revision": "4c99ce7374a5d42b2c5cd3eaa564f504229138ec",
+      "papers": [
+        "https://arxiv.org/abs/2609.01076"
+      ],
+      "assets": [
+        "https://huggingface.co/datasets/littlepeachs/TFMat/tree/9f563e6832102b08c00123942077c6b084c7a037"
+      ],
+      "required_file": "scripts/generation.py",
+      "command": [
+        "scripts/generation.py",
+        "--model_path",
+        "{bundle}",
+        "--dataset",
+        "{dataset}",
+        "--ode-int-steps",
+        "100",
+        "--anneal_coords",
+        "--anneal_slope",
+        "10",
+        "--label",
+        "invdestool",
+        "--text",
+        "{prompt}",
+        "--num-samples",
+        "{count}",
+        "--seed",
+        "{seed}"
+      ],
+      "settings": {
+        "bundle": {
+          "type": "directory"
+        },
+        "dataset": {
+          "type": "string",
+          "default": "mp_20",
+          "choices": [
+            "mp_20"
+          ]
+        },
+        "prompt": {
+          "type": "string"
+        },
+        "text_encoder": {
+          "type": "directory",
+          "required": false,
+          "arguments": [
+            "--text-model-name",
+            "{text_encoder}"
+          ]
+        },
+        "count": {
+          "type": "positive_int",
+          "default": 8
+        },
+        "seed": {
+          "type": "nonnegative_int",
+          "default": 1020
+        }
+      },
+      "stage_bundle": "bundle",
+      "notes": "Use one extracted text-conditioned run directory from the official archive. Set text_encoder to a local MatSciBERT model and tokenizer directory.",
+      "environment": {
+        "PROJECT_ROOT": "{source}",
+        "HYDRA_JOBS": "{output}"
+      }
+    },
+    {
+      "id": "invdesflow",
+      "name": "InvDesFlow",
+      "kind": "workflow",
+      "task": "Crystal generation and superconductivity screening",
+      "source": "https://github.com/xqh19970407/InvDesFlow",
+      "revision": "8011b41e134396c7b29265c8154716fb058da5d1",
+      "papers": [
+        "https://doi.org/10.1088/0256-307X/42/4/047301"
+      ],
+      "assets": [
+        "https://zenodo.org/records/14587716",
+        "https://figshare.com/ndownloader/files/38789199"
+      ],
+      "required_file": "DiffCSP/scripts/generation.py",
+      "command": [
+        "_invdesflow.py",
+        "workflow",
+        "{source}",
+        "{output}",
+        "{generator_bundle}",
+        "{dataset}",
+        "{batch_size}",
+        "{batches}",
+        "{seed}",
+        "{megnet_python}",
+        "{megnet_model}",
+        "{alignn_python}",
+        "{alignn_archive}"
+      ],
+      "settings": {
+        "generator_bundle": {"type": "directory"},
+        "dataset": {"type": "string", "default": "mp_20"},
+        "batch_size": {"type": "positive_int", "default": 8},
+        "batches": {"type": "positive_int", "default": 1},
+        "seed": {"type": "nonnegative_int", "default": 1020},
+        "megnet_python": {"type": "executable"},
+        "megnet_model": {"type": "file"},
+        "alignn_python": {"type": "executable"},
+        "alignn_archive": {"type": "file"}
+      },
+      "internal_script": "_invdesflow.py",
+      "notes": "Point source-path to the original InvDesFlow checkout and python to its DiffCSP interpreter. Provide a local DiffCSP run directory with hparams.yaml and a generation checkpoint, a MEGNet .hdf5 file with its adjacent .json configuration, and the ALIGNN jv_supercon_tc_alignn archive. Configure the generation script's dataset and step-size presets as documented upstream. Outputs include CIFs and formation-energy and critical-temperature predictions."
+    },
+    {
+      "id": "invdesflow-al-csp",
+      "name": "InvDesFlow-AL",
+      "kind": "generator",
+      "task": "CSP",
+      "source": "https://github.com/xqh19970407/InvDesFlow-AL",
+      "revision": "e3565fdcd876df8b81b30c1e13c14b982bd9de53",
+      "papers": [
+        "https://doi.org/10.1088/0256-307X/42/4/047301",
+        "https://doi.org/10.1038/s41524-025-01830-z"
+      ],
+      "assets": [
+        "https://zenodo.org/records/15469341"
+      ],
+      "required_file": "diffcsp/pl_modules/diffusion.py",
+      "command": [
+        "_invdesflow_al.py",
+        "csp",
+        "{source}",
+        "{checkpoint}",
+        "{output}",
+        "{formula}",
+        "{count}",
+        "{batch_size}",
+        "{seed}"
+      ],
+      "settings": {
+        "checkpoint": {
+          "type": "file"
+        },
+        "formula": {
+          "type": "string"
+        },
+        "count": {
+          "type": "positive_int",
+          "default": 8
+        },
+        "batch_size": {
+          "type": "positive_int",
+          "default": 8
+        },
+        "seed": {
+          "type": "nonnegative_int",
+          "default": 1020
+        }
+      },
+      "internal_script": "_invdesflow_al.py",
+      "status": "experimental",
+      "notes": "Use a released MP-20, MPTS-52, or Perov-5 CSP checkpoint with a DiffCSP-style source directory that provides its model class and configuration. The adapter loads the checkpoint strictly. The original InvDesFlow source is a reference for this interface.",
+      "compatible_source": "https://github.com/xqh19970407/InvDesFlow/tree/8011b41e134396c7b29265c8154716fb058da5d1/DiffCSP"
+    },
+    {
+      "id": "invdesflow-al-dng",
+      "name": "InvDesFlow-AL",
+      "kind": "generator",
+      "task": "DNG",
+      "source": "https://github.com/xqh19970407/InvDesFlow-AL",
+      "revision": "e3565fdcd876df8b81b30c1e13c14b982bd9de53",
+      "papers": [
+        "https://doi.org/10.1088/0256-307X/42/4/047301",
+        "https://doi.org/10.1038/s41524-025-01830-z"
+      ],
+      "assets": [
+        "https://zenodo.org/records/15469341"
+      ],
+      "required_file": "diffcsp/pl_modules/diffusion_w_type.py",
+      "command": [
+        "_invdesflow_al.py",
+        "dng",
+        "{source}",
+        "{checkpoint}",
+        "{output}",
+        "{atom_count}",
+        "{count}",
+        "{batch_size}",
+        "{seed}"
+      ],
+      "settings": {
+        "checkpoint": {
+          "type": "file"
+        },
+        "atom_count": {
+          "type": "positive_int"
+        },
+        "count": {
+          "type": "positive_int",
+          "default": 8
+        },
+        "batch_size": {
+          "type": "positive_int",
+          "default": 8
+        },
+        "seed": {
+          "type": "nonnegative_int",
+          "default": 1020
+        }
+      },
+      "internal_script": "_invdesflow_al.py",
+      "status": "experimental",
+      "notes": "Use the released pretrained DNG checkpoint with a DiffCSP-style source directory that provides its model class and configuration. The adapter loads the checkpoint strictly. The original InvDesFlow source is a reference for this interface.",
+      "compatible_source": "https://github.com/xqh19970407/InvDesFlow/tree/8011b41e134396c7b29265c8154716fb058da5d1/DiffCSP"
+    },
+    {
+      "id": "matinvent",
+      "name": "MatInvent",
+      "kind": "workflow",
+      "task": "Property-guided reinforcement learning",
+      "source": "https://github.com/schwallergroup/matinvent",
+      "revision": "7b06d1bb1064e734a9bb1fc20dc6d5348d52d797",
+      "papers": [
+        "https://doi.org/10.1038/s42256-026-01334-5"
+      ],
+      "assets": [
+        "https://huggingface.co/jwchen25/MatInvent"
+      ],
+      "required_file": "main.py",
+      "command": [
+        "main.py",
+        "expname=invdestool",
+        "pipeline=mat_invent",
+        "model={model}",
+        "reward={reward}",
+        "logger=csv",
+        "hydra.run.dir={output}/hydra"
+      ],
+      "settings": {
+        "model": {
+          "type": "string",
+          "default": "mattergen",
+          "choices": [
+            "mattergen",
+            "diffcsp"
+          ]
+        },
+        "reward": {
+          "type": "string",
+          "default": "hhi"
+        },
+        "model_path": {
+          "type": "directory",
+          "required": false,
+          "hydra_override": "++model.model_path"
+        },
+        "reference_path": {
+          "type": "file",
+          "required": false,
+          "hydra_override": "++sample_cfg.filter.reference_path"
+        }
+      },
+      "notes": "Set model_path to a local model bundle directory. For mattergen use mattergen_base with config.yaml and last.ckpt. For diffcsp use diffcsp_mp20 with hparams.yaml and last.ckpt. Set reference_path to a local reference_MP2020correction.gz for the default structure filter. If omitted, official loaders can fetch the corresponding assets from Hugging Face. Prepare any additional assets required by the selected reward."
+    },
+    {
+      "id": "omatg-irl",
+      "name": "OMatG-IRL",
+      "kind": "workflow",
+      "task": "Reward-guided CSP and DNG",
+      "source": "https://github.com/FERMat-ML/OMatG",
+      "revision": "ed80cb86fd69d4f4d14164c6635b0a8d4939b34f",
+      "papers": [
+        "https://proceedings.mlr.press/v306/hollmer26a.html"
+      ],
+      "assets": [
+        "https://huggingface.co/OMatG"
+      ],
+      "required_file": "omg/omg_irl/main.py",
+      "command": [
+        "-m",
+        "omg.omg_irl.main",
+        "fit",
+        "--config={rl_config}",
+        "--trainer.default_root_dir={output}/trainer",
+        "omg",
+        "--config={config}",
+        "--ckpt_path={checkpoint}"
+      ],
+      "settings": {
+        "rl_config": {
+          "type": "file"
+        },
+        "config": {
+          "type": "file"
+        },
+        "checkpoint": {
+          "type": "file"
+        }
+      },
+      "notes": "Put extra OMatG-IRL (fit-side) parameters in rl_config. Forward base OMatG overrides as native arguments."
+    },
+    {
+      "id": "chemeleon2",
+      "name": "Chemeleon2",
+      "kind": "workflow",
+      "task": "Reward-guided DNG",
+      "source": "https://github.com/hspark1212/chemeleon2",
+      "revision": "918378075b6d1152167990db4ce5acbd2129ab6c",
+      "papers": [
+        "https://doi.org/10.1038/s42256-026-01262-4"
+      ],
+      "assets": [
+        "https://huggingface.co/hspark1212/chemeleon2-checkpoints"
+      ],
+      "required_file": "src/train_rl.py",
+      "command": [
+        "-m",
+        "src.train_rl",
+        "custom_reward={reward}",
+        "hydra.run.dir={output}/hydra"
+      ],
+      "settings": {
+        "reward": {
+          "type": "string",
+          "default": "rl_dng"
+        },
+        "checkpoint": {
+          "type": "file",
+          "required": false,
+          "hydra_override": "rl_module.ldm_ckpt_path"
+        },
+        "vae": {
+          "type": "file",
+          "required": false,
+          "hydra_override": "rl_module.vae_ckpt_path"
+        }
+      },
+      "notes": "Set checkpoint and vae to matching local latent diffusion and autoencoder checkpoints, or select them in the upstream experiment configuration."
+    },
+    {
+      "id": "chemeleon2-dng",
+      "name": "Chemeleon2",
+      "kind": "generator",
+      "task": "DNG",
+      "source": "https://github.com/hspark1212/chemeleon2",
+      "revision": "918378075b6d1152167990db4ce5acbd2129ab6c",
+      "papers": [
+        "https://doi.org/10.1038/s42256-026-01262-4"
+      ],
+      "assets": [
+        "https://huggingface.co/hspark1212/chemeleon2-checkpoints"
+      ],
+      "required_file": "src/sample.py",
+      "command": [
+        "-m",
+        "src.sample",
+        "--ldm_ckpt_path={checkpoint}",
+        "--vae_ckpt_path={vae}",
+        "--num_atom_distribution={dataset}",
+        "--num_samples={count}",
+        "--batch_size={batch_size}",
+        "--output_dir={output}/structures"
+      ],
+      "settings": {
+        "checkpoint": {
+          "type": "file"
+        },
+        "vae": {
+          "type": "file"
+        },
+        "dataset": {
+          "type": "string",
+          "default": "mp-20",
+          "choices": [
+            "mp-20",
+            "alex-mp-20"
+          ]
+        },
+        "count": {
+          "type": "positive_int",
+          "default": 8
+        },
+        "batch_size": {
+          "type": "positive_int",
+          "default": 8
+        }
+      }
+    },
+    {
+      "id": "crystalformer-rl",
+      "name": "CrystalFormer-RL",
+      "kind": "workflow",
+      "task": "Reward-guided CSP and DNG",
+      "source": "https://github.com/deepmodeling/CrystalFormer",
+      "revision": "31bb734a3fd006af49a021921839061e6184cbf1",
+      "papers": [
+        "https://doi.org/10.1103/45zh-44bg"
+      ],
+      "assets": [
+        "https://github.com/deepmodeling/CrystalFormer/blob/main/MODEL_CARD.md"
+      ],
+      "required_file": "crystalformer/cli/train_ppo.py",
+      "command": [
+        "-m",
+        "crystalformer.cli.train_ppo",
+        "--folder",
+        "{output}/training",
+        "--restore_path",
+        "{checkpoint}",
+        "--reward",
+        "ehull",
+        "--convex_path",
+        "{hull}",
+        "--mlff_path",
+        "{potential}"
+      ],
+      "settings": {
+        "checkpoint": {
+          "type": "path"
+        },
+        "hull": {
+          "type": "file"
+        },
+        "potential": {
+          "type": "file"
+        }
+      },
+      "notes": "Forward --formula and its value for CSP."
+    },
+    {
+      "id": "matgen-bo",
+      "name": "matgen-BO",
+      "kind": "workflow",
+      "task": "Surrogate-guided optimization",
+      "source": "https://github.com/sheikhahnaf/matgen-BO",
+      "revision": "190395884ec96a69d34ea3b552c32b71b5f19ce6",
+      "papers": [
+        "https://arxiv.org/abs/2606.28578"
+      ],
+      "assets": [
+        "https://huggingface.co/SheikhAhnaf/apu-synthesizability-checkpoints"
+      ],
+      "required_file": "src/cli.py",
+      "command": [
+        "-m",
+        "src.cli",
+        "phase3_rl",
+        "--config",
+        "{config}",
+        "--output-dir",
+        "{output}/optimization"
+      ],
+      "settings": {
+        "config": {
+          "type": "file"
+        }
+      },
+      "cwd": "02_closed_loop_bo",
+      "notes": "Set config to a local closed-loop phase 3 configuration with paths to your prepared oracle and diffusion assets."
+    },
+    {
+      "id": "matagent",
+      "name": "MatAgent",
+      "kind": "workflow",
+      "task": "Iterative composition and structure design",
+      "source": "https://github.com/izumitkhr/matagent",
+      "revision": "faeece2e8da0346df5528c88adb6081962f947b4",
+      "papers": [
+        "https://doi.org/10.1016/j.xcrp.2025.103019"
+      ],
+      "assets": [
+        "https://huggingface.co/izumitkh/matagent-retriever"
+      ],
+      "required_file": "agent4crys/scripts/inference.py",
+      "command": [
+        "-c",
+        "from agent4crys.scripts.inference import main; main()",
+        "--use_planning",
+        "--data_path",
+        "{dataset}",
+        "--n_init",
+        "{initializations}",
+        "--n_iterations",
+        "{iterations}",
+        "--target_value",
+        "{target}"
+      ],
+      "settings": {
+        "dataset": {
+          "type": "file"
+        },
+        "target": {
+          "type": "number"
+        },
+        "initializations": {
+          "type": "positive_int",
+          "default": 1
+        },
+        "iterations": {
+          "type": "positive_int",
+          "default": 16
+        }
+      },
+      "openai_environment": true,
+      "notes": "The official OpenAI SDK reads OPENAI_BASE_URL and OPENAI_API_KEY. Place the local structure, property, and optional retriever weights at the locations expected by the official checkout passed via --source-path.",
+      "run_in_output": true
+    }
+  ]
+}

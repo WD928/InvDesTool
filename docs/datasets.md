@@ -1,16 +1,16 @@
-# 批量实验与自定义数据集
+# Batch Runs and Custom Datasets
 
-安装后可直接预览内置样本。下面的命令为 3 个样本各计划 2 个候选，每次向模型提交最多 2 个候选。
+After installing InvDesTool, use its built-in dataset to preview a run. This command plans two candidates per sample for three samples and submits at most two candidates per batch.
 
 ```bash
 invdestool run crystalite_mp20 invdestool-demo --num-samples 2 --batch-size 2 --dry-run
 ```
 
-使用 `idt.run()` 或 `invdestool run` 提交整个数据集。实际生成使用指定的物理 GPU 和模型运行环境。`download=True` 或 `--download` 表示同意下载缺少的权重和源码。可将 `invdestool-demo` 替换为 JSON 文件路径，Python 接口也接受字典或样本列表。
+Submit a dataset with `idt.run()` or `invdestool run`. Generation uses the selected physical GPU and the model's runtime environment. Use `download=True` or `--download` to fetch missing weights and source code. Replace `invdestool-demo` with the path to your JSON file. The Python API also accepts a dictionary or a list of samples.
 
-## CSP 数据
+## CSP Datasets
 
-每个样本使用唯一字符串 `id`。`composition` 接受精确整数式或元素计数字典。带必需条件的模型在该样本中使用 `conditions`。把下面的样本保存为 `my-csp.json`。
+Give each sample a unique string `id`. Supply `composition` as an exact formula with integer element counts or as a dictionary of element counts. For models that require conditions, include them under `conditions` in each sample. Save this example as `my-csp.json`.
 
 ```json
 {
@@ -24,19 +24,19 @@ invdestool run crystalite_mp20 invdestool-demo --num-samples 2 --batch-size 2 --
 }
 ```
 
-在文件所在目录运行下列命令，预览生成计划。
+Run this command from the directory containing the file to preview the generation plan.
 
 ```bash
 invdestool run crystalite_mp20 my-csp.json --num-samples 9 --batch-size 5 --dry-run
 ```
 
-输出中的 `sample_num_samples` 为 `{"li2o": 2, "nacl": 5, "mgo": 5}`。`MgO` 沿用本批已填的最大值 5。三个样本合计 12 次尝试，每批最多 5 个候选，所以 `planned_batches` 为 3。
+The output reports `{"li2o": 2, "nacl": 5, "mgo": 5}` in `sample_num_samples`. The `MgO` sample inherits the largest explicit count in the dataset, which is five. The 12 planned attempts fit into three batches of at most five candidates, so `planned_batches` is three.
 
-如需在生成后进行 CPU 结构匹配，可以给样本添加 `reference`，例如 `"reference": "refs/li2o.cif"`。相对 CIF 路径以数据集文件所在目录为准。也可以传入由 `atomic_numbers`、`lattice`（Å）和 `frac_coords` 组成的字典。参考晶胞的元素计数应与输入组成一致。
+For CPU structure matching after generation, add a `reference` to the sample, such as `"reference": "refs/li2o.cif"`. Relative CIF paths are resolved from the dataset file's directory. A reference can also be a dictionary with `atomic_numbers`, `lattice` in ångströms, and `frac_coords`. Match the reference cell's element counts to the input composition.
 
-## DNG 数据
+## DNG Datasets
 
-支持指定原子数的模型可以在同次调用中为各样本指定不同 `num_atoms`。由模型决定原子数的配置使用 `id`、模型接受的可选条件和可选的候选数。
+Models that accept a target atom count can use a different `num_atoms` for each sample in a single run. For configurations that generate their own atom count, use `id` and any supported optional conditions or candidate count.
 
 ```python
 import invdestool as idt
@@ -46,13 +46,13 @@ plan = idt.run("dng_diffcsp_mp20", cases, num_samples=3, batch_size=4, dry_run=T
 print(plan["sample_num_samples"])
 ```
 
-两条 DNG 样本都没有设置逐样本数量，因此使用全局 `num_samples=3`。输出为 `{'size-6': 3, 'size-10': 3}`。
+Both DNG samples inherit the run-level `num_samples=3`, producing `{'size-6': 3, 'size-10': 3}`.
 
-## 逐样本候选数
+## Per-Sample Candidate Counts
 
-CSP 和 DNG 样本都可以填写正整数 `num_samples`。有填写的样本使用自己的值，空缺样本使用本批所有已填写值的最大值。只有整批都未填写时，才使用 `idt.run(..., num_samples=N)` 或 CLI 的 `--num-samples N`，默认每条 1 个。
+CSP and DNG samples can specify a positive integer `num_samples`. If any sample sets a count, samples without one inherit the largest explicit count in the dataset. If all samples omit the count, the run uses `idt.run(..., num_samples=N)` or `--num-samples N` from the CLI, with a default of one candidate per sample.
 
-Python 可以直接传入样本列表，得到与 CSP 命令行示例相同的候选数量。
+Pass a list of samples directly to Python to reproduce the candidate counts in the CSP command-line example.
 
 ```python
 import invdestool as idt
@@ -66,15 +66,15 @@ plan = idt.run("crystalite_mp20", cases, num_samples=9, batch_size=5, dry_run=Tr
 print(plan["sample_num_samples"])
 ```
 
-## 结果与指标
+## Results and Metrics
 
-- `samples.json` 以用户提供的样本 ID 归集候选、状态、CIF 路径和参考匹配结果。`attempts.json` 记录每个候选的完整结果和失败原因。
-- `dataset.json` 保存本次使用的输入和参考数据快照。`metrics.json` 保存汇总、种子、批大小和数据集快照的 SHA256。
-- `generation_rate` 为成功导出几何的候选比例，分母为所有样本计划候选数之和。`samples.json` 和 `dataset.json` 保存各样本最终采用的数量，`metrics.json` 的 `num_samples` 记录未填写样本采用的默认值。
-- 有参考结构的 CSP 样本计算 MR@1、MR@K 和匹配样本的平均最佳归一化 RMSD。`K` 取本批最大候选数。MR@K 的分母为有参考且计划候选数至少为 `K` 的样本数，分母为零时省略该项。失败尝试计入指标，匹配超时或采样中断导致的未知按上下界报告。匹配容差和时限随指标保存。
+- `samples.json` groups candidates, statuses, CIF paths, and reference matches by sample ID. `attempts.json` records every candidate's outcome and any failure reason.
+- `dataset.json` records the inputs and a snapshot of the references. `metrics.json` records the summary, seed, batch size, and SHA256 of the dataset snapshot.
+- `generation_rate` divides the number of candidates with successfully exported geometry by the total number of planned candidates. `samples.json` and `dataset.json` record the resolved count per sample. The `num_samples` field in `metrics.json` records the fallback count.
+- For CSP samples with references, the metrics include MR@1, MR@K, and the mean best normalized RMSD among matched samples. `K` is the largest candidate count in the dataset. MR@K counts only samples with a reference and at least `K` planned candidates and is omitted when none qualify. Failed attempts count toward the metrics. Unknown outcomes due to match timeouts or interrupted sampling are reported as lower and upper bounds. The metrics record matching tolerances and time limits.
 
-`batch_size` 限制每批候选数。该设置与随机种子一起影响生成复现。采样器若在一批中抛出错误，已完成批次保留，尚未执行的候选记为未知。
+`batch_size` caps the candidates per batch. Record it alongside the seed to reproduce a generation run. If the sampler fails in a batch, completed batches are retained and candidates from unexecuted batches are recorded as unknown.
 
-## 内置样本来源
+## Built-In Dataset Provenance
 
-`invdestool-demo` 选取 ICTS 条目 `v5_00083`、`v5_00184` 和 `v5_00020`，供检查安装后的调用流程。三项参考来自 Kamal Choudhary 的 NIST JARVIS-DFT 3D 数据集（2022-12-12 快照），以 CC BY 4.0 许可发布。InvDesTool将所选结构整理为精确组成和参考晶胞几何。上游 DOI、许可链接和记录 ID 随包保留。[样本与来源](../src/invdestool/data/invdestool-demo.json)
+`invdestool-demo` includes ICTS entries `v5_00083`, `v5_00184`, and `v5_00020` for checking the workflow after installation. The reference structures come from Kamal Choudhary's NIST JARVIS-DFT 3D dataset (December 12, 2022 snapshot), published under CC BY 4.0. InvDesTool represents the selected structures as exact compositions and reference cell geometries. The package retains the upstream DOI, license link, and record IDs. [Samples and provenance](../src/invdestool/data/invdestool-demo.json)
