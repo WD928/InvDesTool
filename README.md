@@ -1,5 +1,5 @@
 # InvDesTool
-
+<img src="https://raw.githubusercontent.com/WD928/InvDesTool/main/logo.png" alt="InvDesTool logo" width="300">
 InvDesTool is a Python toolkit for inverse materials design. It provides a common interface to pretrained inorganic crystal generators for crystal structure prediction (CSP) and de novo generation (DNG).
 
 **InvDesToolTeam** at the School of Physics, Renmin University of China, develops and maintains InvDesTool. CSP generates candidate crystal structures for a specified composition. DNG generates new structures using the inputs and conditions supported by the selected model. Both tasks use the same Python API and command-line interface.
