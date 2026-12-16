@@ -5,3 +5,6 @@ recursive-include environments *.txt
 include examples/con_full_inputs.json examples/csp_inputs.json examples/dng_inputs.json examples/discover_and_plan.py
 include tools/write_model_docs.py
 recursive-include tests *.py
+
+include docs/extensions.md logo.png
+include docs/validation-dec16.md docs/release-0.3.0.md

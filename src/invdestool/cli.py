@@ -104,6 +104,7 @@ def parser():
     main = argparse.ArgumentParser(description='InvDesTool inverse materials design with CSP and DNG')
     main.add_argument('--version', action='version', version=f'InvDesTool {__version__}')
     commands = main.add_subparsers(dest='command', required=True)
+    commands.add_parser('extensions', help='List local generation adapters')
     models = commands.add_parser('models', help='List model variants and integration status (offline)')
     models.add_argument('--task', choices=['CSP', 'DNG', 'csp', 'dng'])
     models.add_argument('--family')
@@ -178,6 +179,17 @@ def main(argv=None):
     arguments = command_parser.parse_args(argv)
     try:
         name = arguments.command
+        if name == 'download':
+            from .extensions import _MODELS, download_extension
+            if arguments.model in _MODELS:
+                emit(download_extension(arguments.model, model_path=arguments.model_path,
+                                        data_path=arguments.data_path,dry_run=arguments.dry_run,
+                                        timeout=arguments.timeout))
+                return 0
+        if name == 'extensions':
+            from .extensions import list_extensions
+            emit(list_extensions())
+            return 0
         if name == 'upstream-list':
             emit(list_upstream())
             return 0
@@ -207,7 +219,7 @@ def main(argv=None):
             return 0
         if name == 'info':
             card = model_info(arguments.model, **_model_paths(arguments))
-            if arguments.json:
+            if arguments.json or card.get('integration'):
                 emit(card)
             else:
                 print_model_info(card)
@@ -229,7 +241,8 @@ def main(argv=None):
                          **_model_paths(arguments), extra_env={'PYTHONPATH': arguments.pythonpath} if arguments.pythonpath else None)
             emit(result if arguments.dry_run else dict(result.metrics, output_dir=str(result.output_dir)))
             return 0
-        model = Model(arguments.model, **_model_paths(arguments),
+        if name != 'generate':
+            model = Model(arguments.model, **_model_paths(arguments),
                       extra_env={'PYTHONPATH': arguments.pythonpath} if arguments.pythonpath else None)
         if name == 'configure':
             emit(model.configure())
@@ -256,7 +269,10 @@ def main(argv=None):
             if arguments.conditions is not None:
                 values['conditions'] = arguments.conditions
             values.update(_sampling_options(arguments))
-            result = model.generate(output_dir=arguments.output, timeout=arguments.timeout, dry_run=arguments.dry_run,
+            from .client import generate
+            result = generate(arguments.model, **_model_paths(arguments),
+                              extra_env={'PYTHONPATH':arguments.pythonpath} if arguments.pythonpath else None,
+                              output_dir=arguments.output, timeout=arguments.timeout, dry_run=arguments.dry_run,
                                     download=arguments.download, **values)
             emit(result if arguments.dry_run else result.manifest)
         return 0

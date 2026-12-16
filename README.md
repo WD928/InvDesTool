@@ -1,8 +1,28 @@
 # InvDesTool
+
 <img src="https://raw.githubusercontent.com/WD928/InvDesTool/main/logo.png" alt="InvDesTool logo" width="300">
+
 InvDesTool is a Python toolkit for inverse materials design. It provides a common interface to pretrained inorganic crystal generators for crystal structure prediction (CSP) and de novo generation (DNG).
 
 **InvDesToolTeam** at the School of Physics, Renmin University of China, develops and maintains InvDesTool. CSP generates candidate crystal structures for a specified composition. DNG generates new structures using the inputs and conditions supported by the selected model. Both tasks use the same Python API and command-line interface.
+
+## What’s new in 0.3.0
+
+InvDesTool 0.3.0 brings **49 model families** to the same Python and command-line generation interface. Researchers can now try UniGenX and OPAL-CSP on a chosen composition or sample new crystals with DiffCSP++ and SGFM using the same `generate` command.
+
+- **21 newly listed models** — DiffCSP++, UniGenX, CrystalGRW, SGEquiDiff, SGFM, OPAL-CSP, CrystalReasoner, MiAD, CrystaLLM-π, ALM, WyFormer, Zatom-1, Zatom-2, LLaMat-2-CIF, LLaMat-3-CIF, OMatGRPO, CrysText, MatterGPT, Crys-JEPA, DiffCrysGen and MatterGen-E.
+- **6 projects with existing upstream launchers** now support `generate` directly — Orbitol, CrystalREPA, TFMat, Chemeleon2, PLaID++ and MatInvent.
+- **3 previously catalogued candidates** now have generation adapters — ADiT, SymmCD and FlowMM with community weights.
+
+| Generation interface | Families | CSP | DNG | Total entries |
+|---|---:|---:|---:|---:|
+| Core registry | 19 | 31 | 31 | 62 |
+| New adapters | 30 | 6 | 25 | 31 |
+| Total | 49 | 37 | 56 | 93 |
+
+CrystaLLM-π has separate entries for crystal structure prediction (CSP) and de novo generation (DNG). The totals exclude research-only listings and separate upstream commands. Family names follow the InvDesTool registry.
+
+[Release notes and validation results](https://github.com/WD928/InvDesTool/blob/main/docs/release-0.3.0.md)
 
 ## Install from PyPI
 
@@ -10,8 +30,8 @@ InvDesTool requires Python 3.10 or later. Pin a version for reproducibility. [Py
 
 ```bash
 python -m pip install InvDesTool
-# Or pin a version for reproducibility.
-python -m pip install "InvDesTool==0.2.1"
+# Pin this release for reproducibility.
+python -m pip install "InvDesTool==0.3.0"
 
 python -c "import invdestool; print(invdestool.__version__)"
 invdestool models --runnable
@@ -19,9 +39,19 @@ invdestool models --runnable
 
 On a CPU-only machine, you can browse models, preview generation requests, and manage downloads. To generate structures, set up the selected model's source code, weights, and runtime environment. [Runtime setup][environments]
 
+## Try a new model
+
+Use `invdestool extensions` to list the 31 new entries and `invdestool info unigenx --json` to inspect one. Preview a request before downloading weights or allocating a GPU. [Setup, asset layout and limitations](https://github.com/WD928/InvDesTool/blob/main/docs/extensions.md)
+
+```python
+import invdestool as idt
+plan = idt.generate("unigenx", "Ti2O4", num_samples=4, seed=1020, dry_run=True)
+print(plan["missing"])
+```
+
 ## Features
 
-- **Run models through a common interface.** InvDesTool registers 62 configurations (31 CSP and 31 DNG) and lists nine additional DNG research candidates. Model cards document papers, DOIs, input conditions, and default parameters. [Model reference][models]
+- **Run models through a common interface.** Choose from 62 core configurations and 31 extension entries. Model cards document papers, DOIs, input conditions, and default parameters. [Model reference][models]
 - **Use your own datasets.** Generate candidates in batches from JSON files or Python lists, with optional per-sample candidate counts. Include reference crystal structures to evaluate structural matches. [Dataset format][datasets]
 - **Manage weights and runtime environments.** Use a local model library, download assets on demand, resume interrupted transfers, and reuse shared files. You can select a separate Python interpreter for each model. [Runtime configuration][environments]
 - **Trace generation results.** Each run records its configuration, exports successful structures as CIF files, and logs every candidate attempt. [Release validation][validation]

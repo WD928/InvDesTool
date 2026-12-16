@@ -339,6 +339,9 @@ def generation_example(card):
 
 def model_info(model_id, **paths):
     """Return the model guide with resolved download paths and runtime recipe."""
+    from .extensions import _MODELS, extension_info
+    if model_id in _MODELS:
+        return extension_info(model_id)
     model = Model(model_id, **paths)
     profile = next((item for item in environment_plan()['profiles']
                     if item['id'] == model.card.get('environment_profile')), None)
@@ -359,6 +362,16 @@ def generate(model_id, compositions=None, *, num_atoms=None, num_samples=1, cond
     generate and return a ``GenerationResult``. Set ``download=True`` to allow
     fetching missing assets. The selected Python must have the model runtime.
     """
+    from .extensions import _MODELS, generate_extension
+    if model_id in _MODELS:
+        if parameters or batch_size is not None or num_atoms is not None:
+            raise ConfigurationError('Extensions use local assets and native sampler settings')
+        if isinstance(compositions,list) and len(compositions)==1:
+            compositions=compositions[0]
+        return generate_extension(model_id,compositions,download=download,num_samples=num_samples,conditions=conditions,
+                                  seed=seed,gpu=gpu,output_dir=output_dir,dry_run=dry_run,timeout=timeout,
+                                  model_path=model_path,source_path=source_path,data_path=data_path,
+                                  python=python,extra_env=extra_env,write_cifs=write_cifs)
     model = Model(model_id, model_path=model_path, source_path=source_path, data_path=data_path,
                   python=python, cache_dir=cache_dir, extra_env=extra_env)
     return model.generate(compositions=compositions, num_atoms=num_atoms, num_samples=num_samples,

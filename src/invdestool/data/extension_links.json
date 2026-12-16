@@ -1,0 +1,111 @@
+{
+  "opal_csp": [
+    "https://huggingface.co/gf-gonzalez/OPAL-CSP/tree/891e28548dc003ec939a739fd6e956608a2f678b",
+    "https://github.com/BCV-Uniandes/OPAL/tree/38af18f1836efb28b82b7bed2b7c137e3f99d8d4"
+  ],
+  "chemeleon2": [
+    "https://huggingface.co/hspark1212/chemeleon2-checkpoints/tree/8147e29a0d42697f3af6dd24615b9f036891bde4",
+    "https://github.com/hspark1212/chemeleon2/tree/918378075b6d1152167990db4ce5acbd2129ab6c"
+  ],
+  "adit": [
+    "https://huggingface.co/chaitjo/all-atom-diffusion-transformer/tree/49ee17be088855ffed4ab8145f194e7a3c8b8879"
+  ],
+  "symmetric_cd": [
+    "https://huggingface.co/dnllvy/symmcd/tree/9952d732429d552a679db029bead30081117c929"
+  ],
+  "wyformer": [
+    "https://huggingface.co/SymmetryAdvantage/WyFormer-LeMat/tree/192763796488f9e4f31b76922b374d54ff30667a"
+  ],
+  "crystalreasoner": [
+    "https://huggingface.co/CrystalReasoner/Qwen2.5-3B-CrysReas/tree/8c8386c66dbc79281093720da921f4b43c839704"
+  ],
+  "alm": [
+    "https://huggingface.co/LearningMatter/AtomisticLanguageModels/tree/2400b987372f50c2d61c3cc88a48cadda4e622b7",
+    "https://huggingface.co/Qwen/Qwen3-8B/tree/b968826d9c46dd6066d109eabc6255188de91218"
+  ],
+  "diffcsp_pp": [
+    "https://github.com/jiaor17/DiffCSP-PP/tree/e82e7ffa7cb2a383bde69b067a343ca137d73e47"
+  ],
+  "fairchem": [
+    "https://github.com/FAIR-Chem/fairchem/tree/f83d150b5fcb940b814f25043fb00914945b8708"
+  ],
+  "omatgrpo": [
+    "https://huggingface.co/paprakash/OMatGRPO/tree/2d38ebb6c0c94848270485d4cf6cf6c187f4fc05"
+  ],
+  "Zatom-2": [
+    "https://huggingface.co/Zatom-AI/Zatom-2/tree/4e0263b3fc39666f7c93c47035b76e952e5d7e91"
+  ],
+  "Zatom-1": [
+    "https://huggingface.co/Zatom-AI/Zatom-1/tree/9c8bade896a530c1e4fa047c035652aec0bc1db9"
+  ],
+  "llamat-2-cif": [
+    "https://huggingface.co/m3rg-iitd/llamat-2-cif/tree/896278c804dc0c0dea333e69cb032b83ec972d36"
+  ],
+  "llamat-3-cif": [
+    "https://huggingface.co/m3rg-iitd/llamat-3-cif/tree/847ed6cebdd4adff1fabe2ead1e04edc301ae63e"
+  ],
+  "crystalgrw": [
+    "https://zenodo.org/records/14948252"
+  ],
+  "mattergpt": [
+    "https://huggingface.co/xiaohang07/MatterGPT/tree/ee83624d85e5e60e6a8f48bc72bf2663f87273cd"
+  ],
+  "crystext": [
+    "https://huggingface.co/truptimohanty/CrysText/tree/2501a22276a38e42d5d9bd05083010b2dd8f571a",
+    "https://huggingface.co/truptimohanty/CrysText-RL/tree/96bae55747667049e473d75a232b0c052999899f",
+    "https://huggingface.co/truptimohanty/CrysText_Ehull_Mistral/tree/c2d327b97e908cf104ba8842c8b3b82e0406f975",
+    "https://huggingface.co/truptimohanty/CrysText_Ehull_LLaMA/tree/6b28a2bde6b06c2623ac71fe1bd991d4c628974c",
+    "https://huggingface.co/unsloth/mistral-7b-v0.3-bnb-4bit/tree/cd23ad17d3fbbd4fce2ad35e61ae612e6052b4b5",
+    "https://huggingface.co/unsloth/Meta-Llama-3.1-8B-bnb-4bit/tree/70d37f62f4f475a5a42dbbd5b7aad38f420e0960"
+  ],
+  "crystallm_pi_lemat_bulk": [
+    "https://huggingface.co/c-bone/CrystaLLM-pi_base/tree/09d52e3dfc49b614e4ddc534b70e653d675f6147"
+  ],
+  "crystalrepa": [
+    "https://huggingface.co/CyrilPKU/CrystalREPA-Models/tree/d99317b1783ca2726f4368db23319ab886d2be81"
+  ],
+  "crys_jepa": [
+    "https://huggingface.co/datasets/liun-online/Crys_JEPA/tree/ad9bdac5cfd49188174617a2c11de48baad1d329"
+  ],
+  "crystalite": [
+    "https://huggingface.co/datasets/joshrosie/crystalite-datasets/tree/3e88267c9b07a23a2b069bd94f29a351be858c21"
+  ],
+  "orbitol": [
+    "https://huggingface.co/stases/orbitol/tree/0df0e17ce04a39ab78fb6c3a74dcce4a05495a6c"
+  ],
+  "plaid": [
+    "https://huggingface.co/HOPE-Lab-HMC/PLaID/tree/91f3acacc43bbcc5256f50f1f92badfdcc323094"
+  ],
+  "matinvent": [
+    "https://huggingface.co/jwchen25/MatInvent/tree/b192d079a52d16403fcbbb26b73078d23f9e86c2",
+    "https://zenodo.org/records/22770457"
+  ],
+  "tfmat": [
+    "https://huggingface.co/datasets/littlepeachs/TFMat"
+  ],
+  "miad": [
+    "https://github.com/andrey-okhotin/miad"
+  ],
+  "sgfm": [
+    "https://github.com/omri1348/SGFM"
+  ],
+  "diffcrysgen": [
+    "https://github.com/SouravMal/DiffCrysGen"
+  ],
+  "mattergen_e": [
+    "https://github.com/nmdl-mizo/mattergen-e-"
+  ],
+  "flowmm_essflow": [
+    "https://github.com/Adhithyan8/essflow"
+  ],
+  "unigenx": [
+    "https://huggingface.co/unigenx/UniGenX",
+    "https://github.com/UniGenX-Team/UniGenX"
+  ],
+  "sgequidiff": [
+    "https://github.com/rees-c/sgequidiff"
+  ],
+  "crystallm_pi_mp20": [
+    "https://huggingface.co/c-bone/CrystaLLM-pi_mp_20_base"
+  ]
+}
