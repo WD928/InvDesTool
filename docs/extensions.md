@@ -1,11 +1,11 @@
 # Local generation adapters
 
-InvDesTool 0.3.0 adds 31 generation entries across 30 families. CrystaLLM-π has separate CSP and DNG modes. These adapters are available through Python and command-line generation. They have separate discovery and do not yet support dataset runs or environment provisioning.
+InvDesTool 0.3.0 adds 31 generation entries across 30 families. CrystaLLM-π has separate CSP and DNG modes. These adapters are available through Python and command-line generation. They have separate discovery and do not yet support dataset runs or automatic environment installation.
 
 Install the local wheel and select a Linux interpreter with the model's own dependencies. Install pymatgen in that environment for geometry validation and CIF export, and ASE for extended XYZ files. The frontend remains standard-library only. Use trusted source and checkpoint files. Each model runs as a subprocess with the selected GPU. A dry run does not import the model.
 
 ```bash
-python -m pip install ./invdestool-0.3.0-py3-none-any.whl
+python -m pip install ./invdestool-0.3.1-py3-none-any.whl
 invdestool extensions
 invdestool info unigenx --json
 invdestool generate unigenx --formula Ti2O4 --num-samples 4 --seed 1020 \
@@ -26,6 +26,40 @@ print(plan["assets"], plan["missing"])
 ```
 
 Each CSP request takes one unreduced composition. DNG uses the backend's distribution. The extension interface accepts a count and a requested seed. Native code controls batching, and individual upstream libraries may use their own randomness. The records in `attempts.json` retain sampler failures. Converted structures are under `cifs/`. Inspect `native/` for the original output, including native representations and property data. A count discrepancy raises an error. A successful dry run or a check of saved files does not demonstrate GPU inference.
+
+## Check a model's environment
+
+Before downloading weights, check the recommended Python version and dependencies for your model. These commands run on a CPU with InvDesTool 0.3.1 or later.
+
+```bash
+# Look up the requirements
+invdestool envs --model unigenx
+
+# Check the Python environment running InvDesTool
+invdestool doctor unigenx --runtime
+```
+
+Replace `unigenx` with the model ID. Find IDs with `invdestool models --runnable` and `invdestool extensions`. To check another interpreter, append `--python /path/to/bin/python` to the doctor command.
+
+- **Extension entries** — Check `missing_packages`, `version_conflicts` and `python_matches_recipe`. If `runtime_ready` is true but `ready` is false, inspect `missing_assets` and `corrupt_files`. The `install` field lists setup commands.
+- **Core configurations** — Review `checks` for model-specific issues. Differences in `shared_profile_comparison` are advisory because the profile includes packages for other models.
+
+A missing checkpoint can cause exit code 1 even when the environment checks pass. These checks do not run GPU inference.
+
+### Set up UniGenX in a new environment
+
+Look up the packages for a model before downloading its weights. The 62 core configurations have two shared profiles. The 31 extension entries have individual dependency lists and eight candidate groups for users who want to share environments.
+
+```bash
+invdestool envs --export ./runtime-recipes
+python3.10 -m venv .venv-unigenx
+.venv-unigenx/bin/python -m pip install --upgrade pip
+.venv-unigenx/bin/python -m pip install -r runtime-recipes/unigenx.requirements.txt -c runtime-recipes/transformers440.constraints.txt
+.venv-unigenx/bin/python -m pip check
+invdestool doctor unigenx --runtime --python .venv-unigenx/bin/python
+```
+
+Use a new export directory. The last command reports missing source and weight paths until you supply the assets. Check `runtime_ready` separately. Pass the same `--python`, `--source-path`, `--model-path` and `--data-path` to doctor and generate. The [runtime guide](https://github.com/WD928/InvDesTool/blob/main/docs/runtime-setup.md) lists the groups, prerequisites and verification limits.
 
 ## Scope and preparation
 

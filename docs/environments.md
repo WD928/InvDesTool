@@ -1,6 +1,10 @@
 # Model Runtime Environments
 
+Start with `invdestool envs --model unigenx` and `invdestool doctor unigenx --runtime`. Replace `unigenx` with your model ID. [Read the diagnostic results](runtime-setup.md).
+
 InvDesTool uses separate Python runtimes for model execution. The proposed recipes come from a read-only survey of existing interpreters using `importlib.metadata`. See [the environment inventory](environment_inventory.json) for installed versions and dependency metadata, or run `invdestool envs` to inspect the bundled recipes.
+
+For the 31 extension entries see [runtime setup](runtime-setup.md). The two profiles below cover core entries only.
 
 ## Proposed Shared Environments
 

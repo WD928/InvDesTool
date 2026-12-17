@@ -6,7 +6,49 @@ InvDesTool is a Python toolkit for inverse materials design. It provides a commo
 
 **InvDesToolTeam** at the School of Physics, Renmin University of China, develops and maintains InvDesTool. CSP generates candidate crystal structures for a specified composition. DNG generates new structures using the inputs and conditions supported by the selected model. Both tasks use the same Python API and command-line interface.
 
-## What’s new in 0.3.0
+## Install from PyPI
+
+Use Python 3.10 or later for the InvDesTool front end. Each model can use its own Python interpreter.
+
+```bash
+python -m pip install --upgrade InvDesTool
+```
+
+## Check a model's environment
+
+Before downloading weights, check the recommended Python version and dependencies for your model. These commands run on a CPU with InvDesTool 0.3.1 or later.
+
+```bash
+# Look up the requirements
+invdestool envs --model unigenx
+
+# Check the Python environment running InvDesTool
+invdestool doctor unigenx --runtime
+```
+
+Replace `unigenx` with the model ID. Find IDs with `invdestool models --runnable` and `invdestool extensions`. To check another interpreter, append `--python /path/to/bin/python` to the doctor command.
+
+- **Extension entries** — Check `missing_packages`, `version_conflicts` and `python_matches_recipe`. If `runtime_ready` is true but `ready` is false, inspect `missing_assets` and `corrupt_files`. The `install` field lists setup commands.
+- **Core configurations** — Review `checks` for model-specific issues. Differences in `shared_profile_comparison` are advisory because the profile includes packages for other models.
+
+A missing checkpoint can cause exit code 1 even when the environment checks pass. These checks do not run GPU inference.
+
+### Set up UniGenX in a new environment
+
+Look up the packages for a model before downloading its weights. The 62 core configurations have two shared profiles. The 31 extension entries have individual dependency lists and eight candidate groups for users who want to share environments.
+
+```bash
+invdestool envs --export ./runtime-recipes
+python3.10 -m venv .venv-unigenx
+.venv-unigenx/bin/python -m pip install --upgrade pip
+.venv-unigenx/bin/python -m pip install -r runtime-recipes/unigenx.requirements.txt -c runtime-recipes/transformers440.constraints.txt
+.venv-unigenx/bin/python -m pip check
+invdestool doctor unigenx --runtime --python .venv-unigenx/bin/python
+```
+
+Use a new export directory. The last command reports missing source and weight paths until you supply the assets. Check `runtime_ready` separately. Pass the same `--python`, `--source-path`, `--model-path` and `--data-path` to doctor and generate. The [runtime guide](https://github.com/WD928/InvDesTool/blob/main/docs/runtime-setup.md) lists the groups, prerequisites and verification limits.
+
+## Model coverage
 
 InvDesTool 0.3.0 brings **49 model families** to the same Python and command-line generation interface. Researchers can now try UniGenX and OPAL-CSP on a chosen composition or sample new crystals with DiffCSP++ and SGFM using the same `generate` command.
 
@@ -23,21 +65,6 @@ InvDesTool 0.3.0 brings **49 model families** to the same Python and command-lin
 CrystaLLM-π has separate entries for crystal structure prediction (CSP) and de novo generation (DNG). The totals exclude research-only listings and separate upstream commands. Family names follow the InvDesTool registry.
 
 [Release notes and validation results](https://github.com/WD928/InvDesTool/blob/main/docs/release-0.3.0.md)
-
-## Install from PyPI
-
-InvDesTool requires Python 3.10 or later. Pin a version for reproducibility. [PyPI project page](https://pypi.org/project/InvDesTool/)
-
-```bash
-python -m pip install InvDesTool
-# Pin this release for reproducibility.
-python -m pip install "InvDesTool==0.3.0"
-
-python -c "import invdestool; print(invdestool.__version__)"
-invdestool models --runnable
-```
-
-On a CPU-only machine, you can browse models, preview generation requests, and manage downloads. To generate structures, set up the selected model's source code, weights, and runtime environment. [Runtime setup][environments]
 
 ## Try a new model
 
@@ -205,7 +232,7 @@ Use `invdestool generate` with `invdesflow_al_mp20`, `invdesflow_al_mpts52`, or 
 
 Configurations that use the same cache reuse release archives, weights, configuration files, and data by SHA-256. They also reuse source archives by pinned download URL. Each configuration directory contains the files it needs.
 
-Install runtime dependencies in separate environments. Run `invdestool envs --export ./runtime-recipes` to export the requirements for two candidate environments. Use `configure-runtime` to save a Python interpreter for a group or `configure MODEL --python` to override it for one model. You can also point InvDesTool to an existing compatible environment. [Runtime setup][environments]
+Install runtime dependencies in separate environments. Run `invdestool envs --export ./runtime-recipes` to export the requirements for core and extension environments. Use `configure-runtime` to save a Python interpreter for a group or `configure MODEL --python` to override it for one model. You can also point InvDesTool to an existing compatible environment. [Runtime setup][environments]
 
 On Linux x86_64, use a matching Python interpreter with `invdestool download MODEL --with-deps` or `model.download(with_deps=True)` to download prebuilt wheels for the shared runtime. InvDesTool saves the wheels and `requirements.txt` under `runtimes/<profile>/` in the cache for later installation. Follow the model card for model-specific source dependencies. On macOS, you can download model assets and inspect the runtime requirements offline with `invdestool download MODEL --dry-run`.
 

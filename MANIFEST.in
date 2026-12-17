@@ -8,3 +8,4 @@ recursive-include tests *.py
 
 include docs/extensions.md logo.png
 include docs/validation-dec16.md docs/release-0.3.0.md
+include docs/runtime-setup.md

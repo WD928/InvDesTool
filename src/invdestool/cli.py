@@ -170,6 +170,7 @@ def parser():
     native.add_argument('--timeout', type=float)
     native.add_argument('--dry-run', action='store_true')
     envs = commands.add_parser('envs', help='Show shared environment plan and exact conflicts')
+    envs.add_argument('--model', help='Print a single runtime recipe and installation commands')
     envs.add_argument('--export', type=Path, help='Write recipes to a NEW directory; does not install')
     return main
 
@@ -179,6 +180,16 @@ def main(argv=None):
     arguments = command_parser.parse_args(argv)
     try:
         name = arguments.command
+        if name == "doctor":
+            from .extensions import _MODELS
+            if arguments.model in _MODELS:
+                from .runtime_recipes import doctor_extension
+                paths = _model_paths(arguments)
+                paths.pop("cache_dir")
+                result = doctor_extension(arguments.model, **paths, pythonpath=arguments.pythonpath,
+                                          check_runtime=arguments.runtime, verify_hashes=arguments.verify_hashes)
+                emit(result)
+                return 0 if result["ready"] else 1
         if name == 'download':
             from .extensions import _MODELS, download_extension
             if arguments.model in _MODELS:
@@ -231,7 +242,17 @@ def main(argv=None):
             emit(configure_models_dir(arguments.models_dir, cache_dir=arguments.cache_dir))
             return 0
         if name == 'envs':
-            emit(environment_plan())
+            if arguments.model:
+                from .runtime_recipes import RECIPES, recipe
+                if arguments.model in RECIPES:
+                    emit(recipe(arguments.model))
+                else:
+                    profile = model_info(arguments.model)["runtime"]["profile"]
+                    if not profile:
+                        raise ValueError("No runtime recipe for this entry")
+                    emit(profile)
+            else:
+                emit(environment_plan())
             if arguments.export:
                 export_environments(arguments.export)
             return 0

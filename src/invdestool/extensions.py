@@ -203,6 +203,8 @@ def extension_info(model):
         if card["files"]:
             card["download"]="weights"
 
+        from .runtime_recipes import recipe
+        card["runtime"] = recipe(model)
         card["required_conditions"] = {"tfmat": ["material_id"], "crystext": ["space_group"]}.get(model, [])
         return card
     except KeyError:

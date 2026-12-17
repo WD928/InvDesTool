@@ -11,7 +11,12 @@ from .errors import ConfigurationError, DownloadError
 
 
 def environment_plan():
-    return json.loads(files('invdestool').joinpath('data/environments.json').read_text())
+    from .runtime_recipes import RECIPES, recipe
+    plan = json.loads(files('invdestool').joinpath('data/environments.json').read_text())
+    plan["extensions"] = {key: recipe(key) for key in RECIPES}
+    from .runtime_recipes import groups
+    plan["extension_groups"] = {name: item["models"][:] for name, item in groups().items()}
+    return plan
 
 
 def _runtime_path(profile, cache_dir):
@@ -94,4 +99,13 @@ def export_environments(destination):
         text += '\n'.join(profile['pip_requirements'])+'\n'
         (destination/f'{name}.requirements.txt').write_text(text)
         (destination/f'{name}.README.txt').write_text(profile['setup_notes']+'\n')
+    for name, recipe in plan["extensions"].items():
+        (destination / f"{name}.requirements.txt").write_text("\n".join(recipe["pip_requirements"]) + "\n")
+        (destination / f"{name}.README.txt").write_text(recipe["status"] + "\n" + "\n".join(recipe["install"]) + "\n")
+    from .runtime_recipes import groups
+    for name, group in groups().items():
+        flags = sorted({x for key in group["models"] for x in plan["extensions"][key]["pip_requirements"]
+                        if x.startswith("--")})
+        (destination / f"{name}.constraints.txt").write_text("\n".join(group["pins"]) + "\n")
+        (destination / f"{name}.requirements.txt").write_text("\n".join(flags + group["pins"]) + "\n")
     return destination

@@ -163,6 +163,7 @@ class Model:
         for relative in self.card.get('data_files', []):
             path = inside(self.data_path, relative.removeprefix('data/'))
             add(relative, path.is_file(), path)
+        diagnostics = {}
         if check_runtime and checks[1]['ok']:
             modules = ['torch', 'numpy', 'pymatgen']
             if self.card.get('backend') in ('hydra_csp', 'classic_csp', 'dao_guided', 'diffcsp', 'crystalflow', 'diffcsp_carbon', 'con_conditions', 'cond_pressure', 'invdesflow_al'):
@@ -183,7 +184,16 @@ class Model:
                 add('runtime_modules', result.returncode == 0 and all(detail['modules'].values()), detail)
             except (OSError, subprocess.TimeoutExpired, ValueError, IndexError) as exc:
                 add('runtime_modules', False, exc)
-        return {'model': self.card['id'], 'ready': all(c['ok'] for c in checks), 'checks': checks,
+            plan = dependency_plan(self.card.get('environment_profile'), self.python, self.cache_dir)
+            if plan:
+                from .runtime_recipes import inspect_runtime
+                # Shared profiles include optional packages for other backends.
+                # Report differences separately from the model-specific checks.
+                diagnostics = inspect_runtime(plan["requirements"], self.python, environment.get("PYTHONPATH"))
+                diagnostics.update(recommended_python=plan["python_version"],
+                                   requirements=plan["requirements"],
+                                   scope="Advisory comparison with the complete shared profile")
+        return {'shared_profile_comparison': diagnostics, 'model': self.card['id'], 'ready': all(c['ok'] for c in checks), 'checks': checks,
                 'environment_profile': self.card.get('environment_profile'), 'python_origin': self.python_origin,
                 'gpu_checked': False, 'hashes_checked': verify_hashes,
                 'note': 'Module presence is not an inference smoke test. See model card validation status.'}
