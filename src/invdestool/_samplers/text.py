@@ -12,7 +12,6 @@ sys.path[:0] = ["deps/plaid_peft", "deps/plaid", "deps/public_20261211"]
 from pymatgen.core import Structure, Lattice, Composition, Element
 from collections import Counter
 from transformers import AutoModelForCausalLM, AutoTokenizer
-from peft import PeftModel
 
 mode, output = sys.argv[1:3]
 check = output == "check"
@@ -27,6 +26,8 @@ def model():
         return MatterGPTWrapper.from_pretrained("weights/mattergpt").eval(), SimpleTokenizer(
             "weights/mattergpt/Voc_prior"
         )
+    from peft import PeftModel
+
     c = mode == "crystext"
     base = "weights/crystext/base/mistral-7b-v0.3-bnb-4bit" if c else "weights/llamat/" + mode
     adapter = "weights/crystext/CrysText" if c else base + "/adapter_ckpt"
@@ -87,6 +88,8 @@ def generate():
                     raw=tok.decode(s.tolist()), eform=-1.0, bandgap=2.0, status="slices_pending_decode"
                 )
         return
+    from peft import PeftModel
+
     c = mode == "crystext"
     if c:
         sg = {"input": int(os.environ.get("IDT_SG", "1"))}

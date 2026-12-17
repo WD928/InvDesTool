@@ -14,6 +14,8 @@ Use Python 3.10 or later for the InvDesTool front end. Each model can use its ow
 python -m pip install --upgrade InvDesTool
 ```
 
+**0.3.2 dependency fix.** The LLaMat-2-CIF and LLaMat-3-CIF recipes include `peft==0.15.2`. MatterGPT can load without PEFT. Re-export old recipes to pick up the changes.
+
 ## Check a model's environment
 
 Before downloading weights, check the recommended Python version and dependencies for your model. These commands run on a CPU with InvDesTool 0.3.1 or later.

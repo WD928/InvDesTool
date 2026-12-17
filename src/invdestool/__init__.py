@@ -8,7 +8,7 @@ from .upstream import list_upstream, run_upstream, upstream_info
 
 from .extensions import download_extension, list_extensions, extension_info, generate_extension
 
-__version__ = "0.3.1"
+__version__ = "0.3.2"
 __all__ = ["download_extension", "list_extensions", "extension_info", "generate_extension", "ExperimentResult", "GenerationResult", "Model", "run", "configure", "configure_models_dir", "configure_runtime", "generate", "load_model",
            "get_model", "list_models", "model_info", "list_upstream", "upstream_info", "run_upstream", "InvDesToolError",
            "DownloadError", "ConfigurationError", "InferenceError"]

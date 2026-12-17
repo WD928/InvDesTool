@@ -56,3 +56,20 @@ class Recipes(unittest.TestCase):
             report = doctor_extension("unigenx",model_path=td,source_path=td,verify_hashes=True)
             self.assertEqual(report["corrupt_files"],[str(path)])
             self.assertFalse(report["ready"])
+
+class TextDependencies(unittest.TestCase):
+    def test_peft_recipes(self):
+        for key in ("llamat_2_cif", "llamat_3_cif", "crystext"):
+            runtime = idt.model_info(key)["runtime"]
+            self.assertIn("peft==0.15.2", runtime["packages"])
+            self.assertIn("peft==0.15.2", groups()[runtime["group"]]["pins"])
+        self.assertFalse(any(x.startswith("peft") for x in idt.model_info("mattergpt")["runtime"]["packages"]))
+
+    def test_no_eager_peft_import(self):
+        import ast
+        source = Path(idt.__file__).parent / "_samplers" / "text.py"
+        for node in ast.parse(source.read_text()).body:
+            if isinstance(node, ast.ImportFrom):
+                self.assertNotEqual(node.module, "peft")
+            if isinstance(node, ast.Import):
+                self.assertNotIn("peft", [name.name for name in node.names])

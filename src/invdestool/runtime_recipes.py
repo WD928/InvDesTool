@@ -29,7 +29,7 @@ GROUPS = {
     "wyformer": "wyckoff-transformer==2.4.0",
     "zatom_1": f"{GRAPH} {HYDRA} lightning torchmetrics torchvision==0.22.1 lovely-tensors einops jaxtyping beartype environs rdkit",
     "zatom_2": "zatom-nucleus==1.0.6",
-    "llamat_2_cif llamat_3_cif": LANG,
+    "llamat_2_cif llamat_3_cif": f"{LANG} peft==0.15.2",
     "omatgrpo": f"{GRAPH} lightning torchdiffeq torchsde lmdb loguru smact wandb matminer PyYAML",
     "crystext": f"{LANG} peft==0.15.2 bitsandbytes",
     "mattergpt": "transformers==4.48.0 tokenizers==0.21.4",

@@ -5,7 +5,7 @@ InvDesTool 0.3.0 adds 31 generation entries across 30 families. CrystaLLM-π has
 Install the local wheel and select a Linux interpreter with the model's own dependencies. Install pymatgen in that environment for geometry validation and CIF export, and ASE for extended XYZ files. The frontend remains standard-library only. Use trusted source and checkpoint files. Each model runs as a subprocess with the selected GPU. A dry run does not import the model.
 
 ```bash
-python -m pip install ./invdestool-0.3.1-py3-none-any.whl
+python -m pip install ./invdestool-0.3.2-py3-none-any.whl
 invdestool extensions
 invdestool info unigenx --json
 invdestool generate unigenx --formula Ti2O4 --num-samples 4 --seed 1020 \
